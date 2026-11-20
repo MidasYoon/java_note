@@ -1,12 +1,25 @@
 # 1-1. JAVA 프로그램 작성
 
-# 코드 작성 및 컴파일
+## 코드 작성 및 컴파일
 
-## **프로그램의 작성과 실행**
+### 프로그램의 작성과 실행
 
 - 텍스트 에디터로 Java 코드를 입력한다 → 소스 파일을 만든다.
     
-    ![](1-1-JAVA-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EC%9E%91%EC%84%B1/e219b807-b722-4048-abf6-a245155e12c0.png)
+    ```java
+    // ★ 이 소스를 HelloJava.java 파일로 저장한 뒤 javac로 컴파일
+    class HelloJava {
+        public static void main(String[] args) { // ★ 프로그램 실행 시작점(main 메서드)
+            System.out.println("Hello, Java");
+        }
+    }
+    ```
+    
+    **실행 결과**
+    
+    ```text
+    Hello, Java
+    ```
     
 - 컴파일러 실행 : ‘javac <원본 파일 이름.java>을 입력하여 컴파일러를 작동시킨다. → 클래스 파일이 만들어진다.
     
@@ -19,7 +32,7 @@
     ![](1-1-JAVA-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EC%9E%91%EC%84%B1/ee9c6df8-f2a9-492d-a904-6995fa31d6a6.png)
     
 
-## **자바 프로그램의 구성 요소**
+### 자바 프로그램의 구성 요소
 
 - 클래스, 메서드
     
