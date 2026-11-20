@@ -15,7 +15,7 @@
     }
     ```
     
-    **실행 결과**
+    ↳ 실행 결과
     
     ```text
     Hello, Java
@@ -43,6 +43,8 @@
     ![](1-1-JAVA-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EC%9E%91%EC%84%B1/b5cd3ddb-f70b-4879-b34d-43ecff4a2849.png)
     
     > 💡 main이라는 이름의 메서드 : 프로그램의 실행 시작점이 되는 메서드
+    > 
+    > 💡 class, public, static, void, String[] args의 의미는 3장에서 배운다. 지금은 프로그램마다 쓰는 고정 틀로 익혀 두면 된다.
     > 
 - 단어 : 키워드(keyword), 식별자(identifier), 상수를 표현하는 단어
     
