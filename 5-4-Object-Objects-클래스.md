@@ -4,7 +4,7 @@
 
 ### toString 메서드
 
-객체의 값을 문자열(또는 [클래스명@16진수해시코드](mailto:%ED%81%B4%EB%9E%98%EC%8A%A4%EB%AA%85@16%EC%A7%84%EC%88%98%ED%95%B4%EC%8B%9C%EC%BD%94%EB%93%9C))로 만들어서 리턴
+객체의 값을 문자열(또는 클래스명@16진수해시코드)로 만들어서 리턴
 
 ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/9600dfed-1e2e-44d4-acf4-5344fb41d90c.png)
 
@@ -133,7 +133,7 @@
 
 ### equals 메서드
 
-객체가 가지고 있는 값을 비교, 비교 연산자인 ==과 동일한 결과를 리턴
+두 객체가 같은지 비교, Object 클래스의 기본 equals()는 비교 연산자 ==과 똑같이 번지를 비교함(값을 비교하려면 재정의해야 함)
 
 ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/5dcb015c-4fa8-4483-9fc4-524095c23b59.png)
 
@@ -745,7 +745,7 @@ java.lang.Object@2d363fb3
 | --- | --- | --- |
 | int | compare(T a, T b, Comparator c) | 두 객체 a와 b를 Comparator를 사용해서 비교 |
 | boolean | deepEquals(Object a, Object b) | 두 객체의 깊은 비교(배열의 항목까지 비교) |
-| boolean | equals(Object a, Object b) | 두 객체의 얕은 비교(번지만 비교) |
+| boolean | equals(Object a, Object b) | 두 객체가 같은지 비교(a.equals(b)의 결과, 둘 다 null이면 true) |
 | int | hash(Object... values) | 매개값이 저장된 배열의 해시코드 생성 |
 | int | hashCode(Object o) | 객체의 해시코드 생성 |
 | boolean | isNull(Object obj) | 객체가 null인지 조사 |
