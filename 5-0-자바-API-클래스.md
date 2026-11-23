@@ -21,9 +21,10 @@ Object
 ├─ [java.lang]
 │   ├─ Class
 │   ├─ Math
-│   ├─ Number ─┬─ Byte, Short, Character
-│   │          ├─ Integer, Float, Double
-│   │          └─ Boolean
+│   ├─ Number ─┬─ Byte, Short, Integer, Long
+│   │          └─ Float, Double
+│   ├─ Character
+│   ├─ Boolean
 │   ├─ String
 │   ├─ StringBuffer
 │   └─ StringBuilder
@@ -46,7 +47,7 @@ Object
 
 > [ ] 안은 클래스가 들어 있는 패키지 이름이다.
 
-| 클래스 | 하위 클래스 | 용도 |
+| 클래스 | 포함되는 클래스 | 용도 |
 | --- | --- | --- |
 | Object |  | 자바 클래스의 최상위 클래스로 사용 |
 | System |  | 표준 입력 장치(키보드)로부터 데이터를 입력받을 때 사용, 표준 출력 장치(모니터)로 출력하기 위해 사용, 자바 가상 기계를 종료시킬 때 사용, 쓰레기 수집기를 실행 요청할 때 사용 |
@@ -54,7 +55,7 @@ Object
 | String |  | 문자열을 저장하고 여러 가지 정보를 얻을 때 사용 |
 | StringBuffer, StringBuilder |  | 문자열을 저장하고 내부 문자열을 조작할 때 사용 |
 | Math |  | 수학 함수를 이용할 때 사용 |
-| Wrapper | Byte, Short, Character, Integer, Float, Double, Boolean | 기본 타입의 데이터를 갖는 객체를 만들 때 사용, 문자열을 기본 타입으로 변환할 때 사용, 입력값 검사에 사용 |
+| Wrapper(포장) 클래스 | Byte, Short, Character, Integer, Long, Float, Double, Boolean | 기본 타입의 데이터를 갖는 객체를 만들 때 사용, 문자열을 기본 타입으로 변환할 때 사용, 입력값 검사에 사용 |
 
 | 클래스 | 용도 |
 | --- | --- |

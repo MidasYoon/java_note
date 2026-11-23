@@ -24,15 +24,17 @@ Integer obj = new Integer(12000); // Boxing
 int num = obj.intValue(); // Unboxing
 ```
 
+> new Integer(...) 같은 Wrapper 클래스의 생성자는 Java 9부터 사용을 권장하지 않는다(deprecated). 컴파일할 때 경고가 나올 수 있으며, 지금은 Integer.valueOf(...)나 아래 「자동 Boxing과 자동 Unboxing」을 쓴다.
+
 - 박싱 : 기본 타입의 값을 래퍼 객체로 만드는 과정
     - 기본 타입의 값을 줄 경우
         
         ![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/0a72c998-8800-47f9-88fb-ee5a6f62d9dd.png)
         
         ```java
-        Byte obj = new Byte(10);
+        Byte obj = new Byte((byte) 10);
         Character obj = new Character('가');
-        Short obj = new Short(100);
+        Short obj = new Short((short) 100);
         Integer obj = new Integer(1000);
         Long obj = new Long(10000);
         Float obj = new Float(2.5F);

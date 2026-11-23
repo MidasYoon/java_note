@@ -10,6 +10,8 @@
 
 - 호출 방법
     
+    > 💡 File(java.io 패키지)은 파일·폴더의 경로를 나타내는 클래스로 입출력에서 배운다. 여기서는 toString()이 경로 문자열을 리턴한다는 것만 보자.
+    
     ```java
     // toString 메서드의 사용 예 (1)
     import java.io.File;
@@ -278,6 +280,8 @@ public class Sungjuk {
     
     ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/741029b1-64bc-43fc-96dc-056cf96289e4.png)
     
+    > 💡 printf의 %tF는 날짜 객체(Calendar, Date)를 yyyy-MM-dd 형식으로 출력하는 형식 문자다.
+    
     ```java
     // clone 메서드의 호출 예
     import java.util.GregorianCalendar;
@@ -419,7 +423,7 @@ public class Sungjuk {
             System.out.println("password: " + cloned.password);
             System.out.println("age: " + cloned.age);
             System.out.println("adult: " + cloned.adult);
-            System.out.println("goodsCode : " + cloned.goodsStock);
+            System.out.println("goodsStock: " + cloned.goodsStock);
     
             System.out.println();
     
@@ -429,7 +433,7 @@ public class Sungjuk {
             System.out.println("password: " + original.password);
             System.out.println("age: " + original.age);
             System.out.println("adult: " + original.adult);
-            System.out.println("goodsCode : " + original.goodsStock);
+            System.out.println("goodsStock: " + original.goodsStock);
         }
     }
     ```
@@ -443,7 +447,7 @@ public class Sungjuk {
     password: 67890
     age: 25
     adult: true
-    goodsCode : 상품코드:Integer 재고수량:50
+    goodsStock: 상품코드:Integer 재고수량:50
     
     [원본 객체의 필드값]
     id: blue
@@ -451,10 +455,12 @@ public class Sungjuk {
     password: 12345
     age: 25
     adult: true
-    goodsCode : 상품코드:Integer 재고수량:50
+    goodsStock: 상품코드:Integer 재고수량:50
     ```
     
 - 깊은 복제 : 참조하고 있는 객체도 같이 복제, Object의 clone() 메서드를 재정의해서 참조 객체를 복제하는 코드를 직접 작성해야 한다.
+    
+    > 💡 Arrays.copyOf(배열, 길이)는 배열을 새로 복사해 리턴하는 메서드로, 5-7 「Arrays 클래스」에서 배운다.
     
     ```java
     // 파일: Member.java
@@ -563,6 +569,8 @@ public class Sungjuk {
 
 ### finalize 메서드
 
+> finalize()는 Java 9부터 사용을 권장하지 않는다(deprecated). 동작 원리를 이해하는 용도로 살펴보자.
+
 객체가 제거되기 전에 자동으로 호출되는 메서드, 객체 제거 명령문은 없음 객체가 참조를 잃어버리면 가비지 컬렉터가 자동으로 수거해감.
 
 - 객체를 생성하면 힙(heap)에 저장됩니다.
@@ -593,6 +601,8 @@ public class Counter {
     }
 }
 ```
+
+> 💡 System.gc()는 가비지 컬렉터를 실행해 달라고 요청하는 메서드로, 5-6 「System 클래스」에서 배운다.
 
 ```java
 // 파일: FinalizeExample.java
@@ -847,6 +857,8 @@ public class CompareExample {
 | null | not null | false |
 | not null | null | false |
 | null | null | true |
+
+> 💡 Integer o1 = 1000;은 int 값을 Integer 객체로 자동 변환(자동 박싱)해 저장하는 문법으로, 5-5 「Wrapper 클래스」에서 배운다. Arrays.deepEquals()는 5-7 「Arrays 클래스」에서 배운다.
 
 ```java
 import java.util.Arrays;

@@ -22,6 +22,8 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
 
 표준 입력 필드 (타입은 InputStream)
 
+> 💡 InputStream, InputStreamReader, BufferedReader는 키보드 같은 장치에서 데이터를 읽어 오는 입출력 스트림 클래스(java.io 패키지)로 뒤에서 배운다. 여기서는 System.in을 이렇게 감싸서 읽는다는 것만 알아 두자.
+
 - 키보드로 입력을 받는 방법
     1. System.in 필드를 가지고 InputStreamReader 객체를 생성합니다.
         
@@ -293,9 +295,9 @@ public class SystemEnvExample {
 
 | 키(key) | 설명 | 값(value) |
 | --- | --- | --- |
-| java.version | 자바의 버전 | 1.8.0_20 |
-| java.home | 사용하는 JRE의 파일 경로 | <jdk 설치경로>\jre |
-| os.name | Operating system name | Windows 7 |
+| java.version | 자바의 버전 | 11.0.12 |
+| java.home | 사용하는 JRE의 파일 경로 | C:\Program Files\Java\jdk-11.0.12 |
+| os.name | Operating system name | Windows 10 |
 | file.separator | File separator ("/" on UNIX) | \ |
 | user.name | 사용자의 이름 | 사용자계정 |
 | user.home | 사용자의 홈 디렉토리 | C:\Users\사용자계정 |
@@ -494,6 +496,8 @@ public class ExitExample {
 5
 ```
 
+> JDK 11에서 실행한 결과다. SecurityManager는 Java 17부터 사용을 권장하지 않는 기능(deprecated)이 되어, JDK 18 이상에서는 기본 설정으로 이 예제가 실행되지 않는다.
+
 ### gc() 메서드
 
 가비지 컬렉터가 더 빨리 일하도록 만드는 메서드
@@ -520,7 +524,7 @@ class SystemExample8 {
         ResourceUser obj = new ResourceUser();
         obj.use();
         obj = null; // ★ 참조를 끊어 객체를 가비지 컬렉션 대상으로 만듦
-        System.gc(); // ★ 가비지 컬렉터 실행을 요청 → finalize()가 호출됨
+        System.gc(); // ★ 가비지 컬렉터 실행을 요청할 뿐, 실제 실행 시점은 보장되지 않음
     }
 }
 ```
@@ -533,9 +537,13 @@ class SystemExample8 {
 시스템 자원의 할당을 해제합니다.
 ```
 
+> 가비지 컬렉터가 바로 실행되지 않으면 세 번째 줄이 출력되지 않을 수도 있음(5-4 「finalize 메서드」 참고)
+
 ### runFinalization 메서드
 
 불필요한 객체들의 finalize 메서드가 더 빨리 호출되도록 만드는 메서드
+
+> runFinalization()과 finalize()는 사용을 권장하지 않는 기능(deprecated)이다.
 
 ![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/35082db2-7a33-4d4f-b5c9-7bd0b2672f3e.png)
 
@@ -647,7 +655,7 @@ public class SystemTimeExample {
     public static void main(String[] args) {
         long time1 = System.nanoTime(); // ★ 나노초(10억분의 1초) 단위의 시각을 읽음
 
-        int sum = 0;
+        long sum = 0; // ★ 합이 int 범위(약 21억)를 넘으므로 long으로 저장
         for (int i = 1; i <= 1000000; i++) {
             sum += i;
         }
@@ -663,7 +671,7 @@ public class SystemTimeExample {
 ↳ 실행 결과
 
 ```text
-1~1000000까지의 합: 1784293664
+1~1000000까지의 합: 500000500000
 계산에 2033200 나노초가 소요되었습니다.
 ```
 

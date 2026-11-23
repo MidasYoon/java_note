@@ -2,6 +2,8 @@
 
 ### Class 객체 얻기 getClass(), forName()
 
+Class 객체는 클래스의 이름, 패키지, 생성자·필드·메서드 같은 정보를 담고 있는 객체다. 객체의 getClass() 메서드로 얻거나, 패키지를 포함한 클래스 이름 문자열을 Class.forName()에 주어 얻는다.
+
 > 💡 try { ... } catch (...) { ... }와 throws는 예외 처리 문법으로 뒤에서 배운다. Class.forName(), newInstance()는 이 형태로 써야 컴파일된다는 것만 알아 두자.
 
 ```java
@@ -51,6 +53,8 @@ example
 ```
 
 ### 동적 객체 생성 newInstance()
+
+Class 객체의 newInstance()를 호출하면 클래스 이름(문자열)만으로 그 클래스의 객체를 만들 수 있다. 어떤 클래스의 객체를 만들지를 코드를 작성할 때가 아니라 실행할 때 정할 수 있다.
 
 ```java
 // 파일: example/Action.java
@@ -115,7 +119,11 @@ public class NewInstanceExample {
 데이터를 보냅니다.
 ```
 
+> newInstance()는 Java 9부터 사용을 권장하지 않는다(deprecated). 지금은 clazz.getDeclaredConstructor().newInstance()로 쓴다.
+
 ### 리플렉션 getDeclaredConstructors(), getDeclaredFields(), getDeclaredMethods()
+
+리플렉션은 실행 중에 클래스의 생성자, 필드, 메서드 정보를 알아내는 기능이다. getDeclaredConstructors(), getDeclaredFields(), getDeclaredMethods()는 각각 Constructor[], Field[], Method[] 배열(java.lang.reflect 패키지)로 정보를 리턴한다.
 
 ```java
 // 파일: example/Car.java
