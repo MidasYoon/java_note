@@ -2,7 +2,16 @@
 
 프리미티브 타입을 데이터를 감싸는 역할을 하는 클래스
 
-![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/8c197793-07f2-4d23-9b20-4f33e8d810a9.png)
+| 클래스 이름 | 해당 프리미티브 타입 |
+| --- | --- |
+| Byte | byte |
+| Short | short |
+| **Integer** (이름에 주의) | int |
+| Long | long |
+| **Character** (이름에 주의) | char |
+| Float | float |
+| Double | double |
+| Boolean | boolean |
 
 ![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/fd77662f-819e-4c10-a472-57e3350ef17a.png)
 
@@ -10,7 +19,10 @@
 
 ![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/3b74627f-9c92-4689-a580-12bf1f75eac8.png)
 
-![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/63b9ccba-689e-4ec0-b39d-dfb3807bbe52.png)
+```java
+Integer obj = new Integer(12000); // Boxing
+int num = obj.intValue(); // Unboxing
+```
 
 - 박싱 : 기본 타입의 값을 래퍼 객체로 만드는 과정
     - 기본 타입의 값을 줄 경우
@@ -141,11 +153,20 @@
 
 - 프리미티브 타입의 비트 패턴을 문자열로 리턴하는 메서드
     
-    ![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/ad75c99c-caac-460c-8156-c29fc654ad7a.png)
+    ```java
+    String str1 = Integer.toBinaryString(9); // "1001"을 리턴
+    // "101111101011110000100000000"을 리턴
+    String str2 = Long.toBinaryString(100000000L);
+    ```
     
 - 부동소수점수와 똑같은 비트 패턴을 갖는 정수를 리턴하는 메서드
     
-    ![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/1d505b04-c38a-4e04-b3c4-2038a8f50c8e.png)
+    ```java
+    // 1.5f와 똑같은 비트 패턴의 int 값을 리턴
+    int num1 = Float.floatToRawIntBits(1.5f);
+    // 1.0005와 똑같은 비트 패턴의 long 값을 리턴
+    long num2 = Double.doubleToRawLongBits(1.0005);
+    ```
     
 - 문자열을 프리미티브 타입으로 바꾸는 메서드
     
