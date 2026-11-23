@@ -221,7 +221,7 @@
 연습문제 소스
 
 ```java
-class ObjectExample5 {
+class SungjukExample {
     public static void main(String[] args) {
         Sungjuk obj1 = new Sungjuk("A001", "이기자", 88, 88, 88);
         Sungjuk obj2 = new Sungjuk("A001", "이기자", 88, 88, 88);
@@ -494,7 +494,7 @@ public class Sungjuk {
         }
     }
     
-    public class MemberExample {
+    public class MemberDeepCloneExample {
         public static void main(String[] args) {
             Member original = new Member("홍길동", 25, new int[] {90, 90}, new Car("소나타"));
     

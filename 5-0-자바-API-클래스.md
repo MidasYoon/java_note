@@ -4,17 +4,17 @@
 
 JDK에 포함된 미리 만들어진 소프트웨어(클래스&인터페이스)들의 모음
 
-![](5-%EC%9E%90%EB%B0%94-API-%ED%81%B4%EB%9E%98%EC%8A%A4/8de27b6a-6dec-4613-8a61-2c3edd706654.png)
+![](5-0-%EC%9E%90%EB%B0%94-API-%ED%81%B4%EB%9E%98%EC%8A%A4/8de27b6a-6dec-4613-8a61-2c3edd706654.png)
 
 ### JDK 라이브러리에 대한 API
 
 [http://docs.oracle.com/javase/8/docs/api/index.html](http://docs.oracle.com/javase/8/docs/api/index.html)
 
-![](5-%EC%9E%90%EB%B0%94-API-%ED%81%B4%EB%9E%98%EC%8A%A4/6aeb2ba4-4448-4e77-a709-b77cf62ce82f.png)
+![](5-0-%EC%9E%90%EB%B0%94-API-%ED%81%B4%EB%9E%98%EC%8A%A4/6aeb2ba4-4448-4e77-a709-b77cf62ce82f.png)
 
 ### 자바 클래스의 상속 계층 구조
 
-![](5-%EC%9E%90%EB%B0%94-API-%ED%81%B4%EB%9E%98%EC%8A%A4/0a76ec3f-f5b3-45a8-a11e-13a4b725ae55.png)
+![](5-0-%EC%9E%90%EB%B0%94-API-%ED%81%B4%EB%9E%98%EC%8A%A4/0a76ec3f-f5b3-45a8-a11e-13a4b725ae55.png)
 
 | Object | Class | java.lang |  |
 | --- | --- | --- | --- |

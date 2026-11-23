@@ -206,7 +206,46 @@ int num = obj.intValue(); // Unboxing
     ![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/42eb233c-2251-483c-bfca-8ee2b3597da2.png)
     
 - Wrapper 클래스에 선언되어 있는 상수들
-- - 내용 보충 필요 (클로드 도움 필요)
+    
+    | 상수 | 의미 | 예 (실제 값) |
+    | --- | --- | --- |
+    | MIN_VALUE | 그 타입이 저장할 수 있는 가장 작은 값 | Byte.MIN_VALUE → -128, Integer.MIN_VALUE → -2147483648 |
+    | MAX_VALUE | 그 타입이 저장할 수 있는 가장 큰 값 | Byte.MAX_VALUE → 127, Integer.MAX_VALUE → 2147483647 |
+    | SIZE | 값을 저장하는 데 쓰는 비트 수 | Integer.SIZE → 32 |
+    | BYTES | 값을 저장하는 데 쓰는 바이트 수 | Integer.BYTES → 4 |
+    | POSITIVE_INFINITY, NEGATIVE_INFINITY | 양의 무한대, 음의 무한대 (Float, Double) | 1.0 / 0 → Infinity |
+    | NaN | 숫자가 아님(Not a Number) (Float, Double) | 0.0 / 0 → NaN |
+    | TRUE, FALSE | true, false 값을 가진 Boolean 객체 | Boolean.TRUE |
+    
+    > Float.MIN_VALUE, Double.MIN_VALUE는 음수 최솟값이 아니라 0보다 큰 가장 작은 양수다(Double.MIN_VALUE → 4.9E-324).
+    
+    ```java
+    // Wrapper 클래스의 상수 사용 예
+    class WrapperConstantExample {
+        public static void main(String[] args) {
+            System.out.println("byte 범위: " + Byte.MIN_VALUE + " ~ " + Byte.MAX_VALUE); // ★ -128 ~ 127
+            System.out.println("int 범위: " + Integer.MIN_VALUE + " ~ " + Integer.MAX_VALUE);
+            System.out.println("long 최댓값: " + Long.MAX_VALUE);
+            System.out.println("int 크기: " + Integer.SIZE + "비트, " + Integer.BYTES + "바이트"); // ★ 32비트 = 4바이트
+            System.out.println("char 범위: " + (int) Character.MIN_VALUE + " ~ " + (int) Character.MAX_VALUE);
+            System.out.println("double의 가장 작은 양수: " + Double.MIN_VALUE); // ★ 4.9E-324: 음수 최솟값이 아님
+            System.out.println("1.0 / 0: " + (1.0 / 0)); // ★ 결과는 Double.POSITIVE_INFINITY
+        }
+    }
+    ```
+    
+    ↳ 실행 결과
+    
+    ```text
+    byte 범위: -128 ~ 127
+    int 범위: -2147483648 ~ 2147483647
+    long 최댓값: 9223372036854775807
+    int 크기: 32비트, 4바이트
+    char 범위: 0 ~ 65535
+    double의 가장 작은 양수: 4.9E-324
+    1.0 / 0: Infinity
+    ```
+    
 
 ### 자동 Boxing과 자동 Unboxing
 
