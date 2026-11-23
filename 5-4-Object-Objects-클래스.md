@@ -354,6 +354,7 @@ public class Sungjuk {
 - 얕은 복제 : 단순히 필드값을 복사해서 객체를 복제(기본타입: 값 복사, 참조타입: 번지 복사)
     
     ```java
+    // 파일: Member.java
     public class Member implements Cloneable {
         public String id;
         public String name;
@@ -382,7 +383,10 @@ public class Sungjuk {
             return cloned;
         }
     }
+    ```
     
+    ```java
+    // 파일: GoodsStock.java
     public class GoodsStock {
         String goodsCode;
         int stockNum;
@@ -395,7 +399,10 @@ public class Sungjuk {
             return str;
         }
     }
+    ```
     
+    ```java
+    // 파일: MemberExample.java
     public class MemberExample {
         public static void main(String[] args) {
             Member original = new Member("blue", "홍길동", "12345", 25, true,
@@ -450,6 +457,7 @@ public class Sungjuk {
 - 깊은 복제 : 참조하고 있는 객체도 같이 복제, Object의 clone() 메서드를 재정의해서 참조 객체를 복제하는 코드를 직접 작성해야 한다.
     
     ```java
+    // 파일: Member.java
     import java.util.Arrays;
     
     public class Member implements Cloneable { // 1. Cloneable 인터페이스를 구현
@@ -486,14 +494,20 @@ public class Sungjuk {
             return cloned;
         }
     }
+    ```
     
+    ```java
+    // 파일: Car.java
     public class Car {
         public String model;
         public Car(String model) {
             this.model = model;
         }
     }
+    ```
     
+    ```java
+    // 파일: MemberDeepCloneExample.java
     public class MemberDeepCloneExample {
         public static void main(String[] args) {
             Member original = new Member("홍길동", 25, new int[] {90, 90}, new Car("소나타"));
@@ -565,6 +579,7 @@ public class Sungjuk {
     
 
 ```java
+// 파일: Counter.java
 public class Counter {
     private int no;
 
@@ -577,7 +592,10 @@ public class Counter {
         System.out.println(no + "번 객체의 finalize()가 실행됨");
     }
 }
+```
 
+```java
+// 파일: FinalizeExample.java
 public class FinalizeExample {
     public static void main(String[] args) {
         Counter counter = null;
@@ -671,6 +689,7 @@ class Rectangle {
 객체 해시코드, 객체의 메모리 번지를 이용해서 해시코드를 만들어 리턴
 
 ```java
+// 파일: Key.java
 public class Key {
     public int number;
 
@@ -683,7 +702,10 @@ public class Key {
         return number;
     }
 }
+```
 
+```java
+// 파일: KeyExample.java
 import java.util.HashMap;
 
 public class KeyExample {

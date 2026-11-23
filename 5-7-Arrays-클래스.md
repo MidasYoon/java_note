@@ -17,6 +17,7 @@
 > 💡 Comparable<Member>는 객체끼리 크기를 비교하는 기준(compareTo 메서드)을 정하는 인터페이스로, Arrays.sort()가 이 기준으로 객체 배열을 정렬한다. <Member> 같은 꺾쇠 표기는 제네릭으로 뒤에서 배운다.
 
 ```java
+// 파일: Member.java
 public class Member implements Comparable<Member> {
     String name;
 
@@ -29,7 +30,10 @@ public class Member implements Comparable<Member> {
         return name.compareTo(o.name); // ★ 이름(문자열) 순서를 정렬 기준으로 사용
     }
 }
+```
 
+```java
+// 파일: SortExample.java
 import java.util.Arrays;
 
 public class SortExample {

@@ -5,9 +5,13 @@
 > 💡 try { ... } catch (...) { ... }와 throws는 예외 처리 문법으로 뒤에서 배운다. Class.forName(), newInstance()는 이 형태로 써야 컴파일된다는 것만 알아 두자.
 
 ```java
+// 파일: Car.java
 public class Car {
 }
+```
 
+```java
+// 파일: ClassExample.java
 public class ClassExample {
     public static void main(String[] args) {
         Car car = new Car();
@@ -45,24 +49,34 @@ goback2u
 ### 동적 객체 생성 newInstance()
 
 ```java
+// 파일: Action.java
 public interface Action {
     public void execute();
 }
+```
 
+```java
+// 파일: SendAction.java
 public class SendAction implements Action {
     @Override
     public void execute() {
         System.out.println("데이터를 보냅니다.");
     }
 }
+```
 
+```java
+// 파일: ReceiveAction.java
 public class ReceiveAction implements Action {
     @Override
     public void execute() {
         System.out.println("데이터를 받습니다.");
     }
 }
+```
 
+```java
+// 파일: NewInstanceExample.java
 public class NewInstanceExample {
     public static void main(String[] args) {
         try {
@@ -92,6 +106,7 @@ public class NewInstanceExample {
 ### 리플렉션 getDeclaredConstructors(), getDeclaredFields(), getDeclaredMethods()
 
 ```java
+// 파일: Car.java
 public class Car {
     private String model;
     public String owner;
@@ -119,7 +134,10 @@ public class Car {
         return owner;
     }
 }
+```
 
+```java
+// 파일: ReflectionExample.java
 import java.lang.reflect.*;
 
 public class ReflectionExample {
