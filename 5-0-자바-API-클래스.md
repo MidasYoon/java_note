@@ -16,26 +16,35 @@ JDK에 포함된 미리 만들어진 소프트웨어(클래스&인터페이스)�
 
 ![](5-0-%EC%9E%90%EB%B0%94-API-%ED%81%B4%EB%9E%98%EC%8A%A4/0a76ec3f-f5b3-45a8-a11e-13a4b725ae55.png)
 
-| Object | Class | java.lang |  |
-| --- | --- | --- | --- |
-|  | Math | Byte, Short, Character |  |
-|  | Number | Integer, Float, Double |  |
-|  | String | Boolean |  |
-|  | StringBuffer |  |  |
-|  | StringBuilder |  |  |
-|  | Arrays | java.util |  |
-|  | Calendar | GregorianCalendar |  |
-|  | Objects |  |  |
-|  | StringTokenizer |  |  |
-|  | Random |  |  |
-|  |  |  | java.text |
-|  |  | NumberFormat | DecimalFormat |
-|  | Format | DateFormat | SimpleDateFormat |
-|  |  | MessageFormat |  |
-|  | LocalDate | java.time |  |
-|  | LocalTime |  |  |
-|  | LocalDateTime |  |  |
-|  | ZonedDateTime |  |  |
+```text
+Object
+├─ [java.lang]
+│   ├─ Class
+│   ├─ Math
+│   ├─ Number ─┬─ Byte, Short, Character
+│   │          ├─ Integer, Float, Double
+│   │          └─ Boolean
+│   ├─ String
+│   ├─ StringBuffer
+│   └─ StringBuilder
+├─ [java.util]
+│   ├─ Arrays
+│   ├─ Calendar ─── GregorianCalendar
+│   ├─ Objects
+│   ├─ StringTokenizer
+│   └─ Random
+├─ [java.text]
+│   └─ Format ─┬─ NumberFormat ─── DecimalFormat
+│              ├─ DateFormat ───── SimpleDateFormat
+│              └─ MessageFormat
+└─ [java.time]
+    ├─ LocalDate
+    ├─ LocalTime
+    ├─ LocalDateTime
+    └─ ZonedDateTime
+```
+
+> [ ] 안은 클래스가 들어 있는 패키지 이름이다.
 
 | 클래스 | 하위 클래스 | 용도 |
 | --- | --- | --- |
