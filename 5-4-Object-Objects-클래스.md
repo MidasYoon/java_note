@@ -686,58 +686,82 @@ class Rectangle {
 
 ### hashCode 메서드
 
-객체 해시코드, 객체의 메모리 번지를 이용해서 해시코드를 만들어 리턴
-
-```java
-// 파일: Key.java
-public class Key {
-    public int number;
-
-    public Key(int number) {
-        this.number = number;
+- 객체 해시코드, 객체의 메모리 번지를 이용해서 해시코드를 만들어 리턴
+    
+    ```java
+    // 파일: KeyExample.java
+    public class KeyExample {
+        public static void main(String[] args) {
+            Object obj1 = new Object();
+            Object obj2 = obj1;
+            Object obj3 = new Object();
+    
+            System.out.println(obj1);
+            System.out.println(obj1.hashCode());
+    
+            System.out.println(obj2);
+            System.out.println(obj2.hashCode()); // ★ obj1과 같은 객체를 참조 → 해시코드도 obj1과 같음
+    
+            System.out.println(obj3);
+            System.out.println(obj3.hashCode()); // ★ 새로 만든 다른 객체 → 해시코드가 다름
+        }
     }
-
-    @Override
-    public int hashCode() {
-        return number;
+    ```
+    
+    ↳ 실행 결과
+    
+    ```text
+    java.lang.Object@123772c4
+    305623748
+    java.lang.Object@123772c4
+    305623748
+    java.lang.Object@2d363fb3
+    758529971
+    ```
+    
+    > 실행할 때마다 값이 달라질 수 있음
+    
+- hashCode()를 재정의한 Key 클래스는 number 값을 해시코드로 리턴하므로, number가 같으면 서로 다른 객체라도 해시코드가 같다.
+    
+    ```java
+    // 파일: Key.java
+    public class Key {
+        public int number;
+    
+        public Key(int number) {
+            this.number = number;
+        }
+    
+        @Override
+        public int hashCode() {
+            return number;
+        }
     }
-}
-```
-
-```java
-// 파일: KeyExample.java
-import java.util.HashMap;
-
-public class KeyExample {
-    public static void main(String[] args) {
-        Object obj1 = new Object();
-        Object obj2 = obj1;
-        Object obj3 = new Object();
-
-        System.out.println(obj1);
-        System.out.println(obj1.hashCode());
-
-        System.out.println(obj2);
-        System.out.println(obj2.hashCode()); // ★ obj1과 같은 객체를 참조 → 해시코드도 obj1과 같음
-
-        System.out.println(obj3);
-        System.out.println(obj3.hashCode()); // ★ 새로 만든 다른 객체 → 해시코드가 다름
+    ```
+    
+    ```java
+    // 파일: KeyHashCodeExample.java
+    // 재정의한 hashCode()를 호출하는 프로그램
+    public class KeyHashCodeExample {
+        public static void main(String[] args) {
+            Key key1 = new Key(1);
+            Key key2 = new Key(1);
+            Key key3 = new Key(2);
+    
+            System.out.println(key1.hashCode()); // ★ 재정의한 hashCode()가 number 값 1을 리턴
+            System.out.println(key2.hashCode()); // ★ key1과 다른 객체지만 number가 같아 해시코드도 1
+            System.out.println(key3.hashCode());
+        }
     }
-}
-```
-
-↳ 실행 결과
-
-```text
-java.lang.Object@123772c4
-305623748
-java.lang.Object@123772c4
-305623748
-java.lang.Object@2d363fb3
-758529971
-```
-
-> 실행할 때마다 값이 달라질 수 있음
+    ```
+    
+    ↳ 실행 결과
+    
+    ```text
+    1
+    1
+    2
+    ```
 
 ## Objects 클래스
 

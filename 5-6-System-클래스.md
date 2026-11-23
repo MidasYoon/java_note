@@ -236,7 +236,7 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
             for (int cnt = 0; cnt < arr1.length; cnt++) {
                 if (arr2[cnt] != 0) {
                     int result = arr1[cnt] / arr2[cnt];
-                    System.out.printf("%d /%d =%d%n", arr1[cnt], arr2[cnt], result);
+                    System.out.printf("%d / %d = %d%n", arr1[cnt], arr2[cnt], result);
                 } else {
                     // ★ System.err는 System.out과 같은 방법으로 쓰되 표준 에러로 출력
                     System.err.println("잘못된 연산입니다. (index=" + cnt + ")");
@@ -249,16 +249,16 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
     ↳ 실행 결과
     
     ```text
-    77 /7 =11
+    77 / 7 = 11
     잘못된 연산입니다. (index=1)
-    99 /3 =33
+    99 / 3 = 33
     잘못된 연산입니다. (index=3)
-    -27 /-1 =27
-    0 /2 =0
-    42 /11 =3
-    -35 /5 =-7
+    -27 / -1 = 27
+    0 / 2 = 0
+    42 / 11 = 3
+    -35 / 5 = -7
     잘못된 연산입니다. (index=8)
-    72 /9 =8
+    72 / 9 = 8
     ```
     
 
@@ -626,7 +626,7 @@ class SystemExample11 {
         double pi = total * 4;
         long time2 = System.currentTimeMillis();
         System.out.println("result = " + pi);
-        System.out.printf("계산에%d ms가 소요되었습니다.", time2 - time1); // ★ 두 시각의 차이가 계산에 걸린 시간
+        System.out.printf("계산에 %d ms가 소요되었습니다.%n", time2 - time1); // ★ 두 시각의 차이가 계산에 걸린 시간
     }
 }
 ```
@@ -635,7 +635,7 @@ class SystemExample11 {
 
 ```text
 result = 3.141592651589258
-계산에598 ms가 소요되었습니다.
+계산에 598 ms가 소요되었습니다.
 ```
 
 > 실행할 때마다 값이 달라질 수 있음

@@ -5,13 +5,17 @@
 > 💡 try { ... } catch (...) { ... }와 throws는 예외 처리 문법으로 뒤에서 배운다. Class.forName(), newInstance()는 이 형태로 써야 컴파일된다는 것만 알아 두자.
 
 ```java
-// 파일: Car.java
+// 파일: example/Car.java
+package example;
+
 public class Car {
 }
 ```
 
 ```java
-// 파일: ClassExample.java
+// 파일: example/ClassExample.java
+package example;
+
 public class ClassExample {
     public static void main(String[] args) {
         Car car = new Car();
@@ -23,7 +27,7 @@ public class ClassExample {
 
         try {
             // ★ 패키지를 포함한 전체 클래스 이름(문자열)으로 Class 객체 얻기
-            Class clazz2 = Class.forName("goback2u.Car");
+            Class clazz2 = Class.forName("example.Car");
             System.out.println(clazz2.getName());
             System.out.println(clazz2.getSimpleName());
             System.out.println(clazz2.getPackage().getName());
@@ -37,26 +41,30 @@ public class ClassExample {
 ↳ 실행 결과
 
 ```text
-goback2u.Car
+example.Car
 Car
-goback2u
+example
 
-goback2u.Car
+example.Car
 Car
-goback2u
+example
 ```
 
 ### 동적 객체 생성 newInstance()
 
 ```java
-// 파일: Action.java
+// 파일: example/Action.java
+package example;
+
 public interface Action {
     public void execute();
 }
 ```
 
 ```java
-// 파일: SendAction.java
+// 파일: example/SendAction.java
+package example;
+
 public class SendAction implements Action {
     @Override
     public void execute() {
@@ -66,7 +74,9 @@ public class SendAction implements Action {
 ```
 
 ```java
-// 파일: ReceiveAction.java
+// 파일: example/ReceiveAction.java
+package example;
+
 public class ReceiveAction implements Action {
     @Override
     public void execute() {
@@ -76,13 +86,15 @@ public class ReceiveAction implements Action {
 ```
 
 ```java
-// 파일: NewInstanceExample.java
+// 파일: example/NewInstanceExample.java
+package example;
+
 public class NewInstanceExample {
     public static void main(String[] args) {
         try {
-            Class clazz = Class.forName("goback2u.SendAction");
+            Class clazz = Class.forName("example.SendAction");
             // 비교: 위 줄 대신 아래 줄을 쓰면 ReceiveAction 객체가 생성되어 "데이터를 받습니다."가 출력됨
-            // Class clazz = Class.forName("goback2u.ReceiveAction");
+            // Class clazz = Class.forName("example.ReceiveAction");
             // ★ 실행 중에 문자열로 지정한 클래스(SendAction)의 객체를 생성
             Action action = (Action) clazz.newInstance();
             action.execute();
@@ -106,7 +118,9 @@ public class NewInstanceExample {
 ### 리플렉션 getDeclaredConstructors(), getDeclaredFields(), getDeclaredMethods()
 
 ```java
-// 파일: Car.java
+// 파일: example/Car.java
+package example;
+
 public class Car {
     private String model;
     public String owner;
@@ -137,12 +151,14 @@ public class Car {
 ```
 
 ```java
-// 파일: ReflectionExample.java
+// 파일: example/ReflectionExample.java
+package example;
+
 import java.lang.reflect.*;
 
 public class ReflectionExample {
     public static void main(String[] args) throws Exception {
-        Class clazz = Class.forName("goback2u.Car");
+        Class clazz = Class.forName("example.Car");
 
         System.out.println("[클래스 이름]");
         System.out.println(clazz.getName());
@@ -190,11 +206,11 @@ public class ReflectionExample {
 
 ```text
 [클래스 이름]
-goback2u.Car
+example.Car
 
 [생성자 정보]
-goback2u.Car()
-goback2u.Car(java.lang.String)
+example.Car()
+example.Car(java.lang.String)
 
 [필드 정보]
 String model

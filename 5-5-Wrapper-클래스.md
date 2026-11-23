@@ -258,7 +258,8 @@ class WrapperExample4 {
     public static void main(String[] args) {
         Integer obj = new Integer("10");
         int sum = obj + 20; // ★ 연산 시 자동 Unboxing: 10 + 20 = 30
-        System.out.println(obj); // 대입시 자동 Unboxing
+        int value = obj; // ★ 대입 시 자동 Unboxing: Integer 객체 → int 10
+        System.out.println(value);
         System.out.println(sum);
     }
 }
