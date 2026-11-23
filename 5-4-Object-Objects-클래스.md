@@ -1,17 +1,17 @@
-# 5-4. Object,  Objects 클래스
+# 5-4. Object, Objects 클래스
 
-# Object 클래스
+## Object 클래스
 
-### toString 메소드
+### toString 메서드
 
 객체의 값을 문자열(또는 [클래스명@16진수해시코드](mailto:%ED%81%B4%EB%9E%98%EC%8A%A4%EB%AA%85@16%EC%A7%84%EC%88%98%ED%95%B4%EC%8B%9C%EC%BD%94%EB%93%9C))로 만들어서 리턴
 
-![](5-4%20Object%2C%20Objects%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080a1b25ec2db2e8a3ab1/9600dfed-1e2e-44d4-acf4-5344fb41d90c.png)
+![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/9600dfed-1e2e-44d4-acf4-5344fb41d90c.png)
 
 - 호출 방법
     
     ```java
-    // toString 메소드의 사용 예 (1)
+    // toString 메서드의 사용 예 (1)
     import java.io.File;
     import java.util.Date;
     class ObjectExample1 {
@@ -49,7 +49,7 @@
     
     > 실행할 때마다 값이 달라질 수 있음
     
-- toString 메소드의 오버라이딩
+- toString 메서드의 오버라이딩
     
     ```java
     class ObjectExample2 {
@@ -83,7 +83,7 @@
     
 - 문자열 연결 연산자 ‘+’, System.out.println(obj)에 의해 자동 호출됨
     
-    ![](5-4%20Object%2C%20Objects%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080a1b25ec2db2e8a3ab1/60641556-f852-475b-8adf-ab11f0c01d3b.png)
+    ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/60641556-f852-475b-8adf-ab11f0c01d3b.png)
     
     ```java
     // 상품 재고 클래스
@@ -109,7 +109,7 @@
         }
     }
     
-    // System.out.println 메소드에 의해 자동 호출되는 예
+    // System.out.println 메서드에 의해 자동 호출되는 예
     class ObjectExample4 {
         public static void main(String[] args) {
             GoodsStock obj = new GoodsStock("73527", 200);
@@ -131,11 +131,11 @@
     ```
     
 
-### equals 메소드
+### equals 메서드
 
 객체가 가지고 있는 값을 비교, 비교 연산자인 ==과 동일한 결과를 리턴
 
-![](5-4%20Object%2C%20Objects%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080a1b25ec2db2e8a3ab1/5dcb015c-4fa8-4483-9fc4-524095c23b59.png)
+![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/5dcb015c-4fa8-4483-9fc4-524095c23b59.png)
 
 - 호출 방법
     
@@ -189,10 +189,10 @@
     다름
     ```
     
-- equals 메소드의 오버라이딩
+- equals 메서드의 오버라이딩
     
     ```java
-    // 같음이라는 결과를 보려면 equals() 메소드를 재정의한다 (위 ObjectExample6과 함께 실행)
+    // 같음이라는 결과를 보려면 equals() 메서드를 재정의한다 (위 ObjectExample6과 함께 실행)
     class Circle {
         int radius;
         Circle(int radius) {
@@ -246,7 +246,7 @@ public class Sungjuk {
         this.math = math;
     }
 
-    // 재정의된 equals() 메소드
+    // 재정의된 equals() 메서드
     public boolean equals(Object obj) {
         if (!(obj instanceof Sungjuk)) {
             return false;
@@ -270,16 +270,16 @@ public class Sungjuk {
 같음
 ```
 
-### clone 메소드
+### clone 메서드
 
-객체를 복사하는 메소드, 클래스의 복제 가능 여부는 Clonable 인터페이스의 구현 여부로 결정됨
+객체를 복사하는 메서드, 클래스의 복제 가능 여부는 Cloneable 인터페이스의 구현 여부로 결정됨
 
 - 호출 방법
     
-    ![](5-4%20Object%2C%20Objects%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080a1b25ec2db2e8a3ab1/741029b1-64bc-43fc-96dc-056cf96289e4.png)
+    ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/741029b1-64bc-43fc-96dc-056cf96289e4.png)
     
     ```java
-    // clone 메소드의 호출 예
+    // clone 메서드의 호출 예
     import java.util.GregorianCalendar;
     class ObjectExample7 {
         public static void main(String[] args) {
@@ -300,23 +300,23 @@ public class Sungjuk {
     ```
     
 - 복제 가능한 클래스 만드는 방법
-    - Cloneable 인터페이스를 구현하고 clone 메소드를 오버라이드하도록 만든다
+    - Cloneable 인터페이스를 구현하고 clone 메서드를 오버라이드하도록 만든다
         
-        ![](5-4%20Object%2C%20Objects%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080a1b25ec2db2e8a3ab1/35ee28b6-b0ca-419e-8082-55477ced3025.png)
+        ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/35ee28b6-b0ca-419e-8082-55477ced3025.png)
         
-    - clone 메소드 안에서 Object 클래스의 clone 메소드를 호출
+    - clone 메서드 안에서 Object 클래스의 clone 메서드를 호출
         
-        ![](5-4%20Object%2C%20Objects%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080a1b25ec2db2e8a3ab1/30b0f059-3f76-49f3-884d-bb2ab5bdd3c0.png)
+        ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/30b0f059-3f76-49f3-884d-bb2ab5bdd3c0.png)
         
-    - clone 메소드 호출 부분을 try 문으로 묶어서 CloneNotSupportedException을 처리
+    - clone 메서드 호출 부분을 try 문으로 묶어서 CloneNotSupportedException을 처리
         
-        ![](5-4%20Object%2C%20Objects%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080a1b25ec2db2e8a3ab1/fadfb135-6a1c-4c43-946a-cad9324c33b5.png)
+        ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/fadfb135-6a1c-4c43-946a-cad9324c33b5.png)
         
     
     > 💡 try { ... } catch (CloneNotSupportedException e) { ... }는 예외 처리 문법으로 뒤에서 배운다. super.clone()을 호출할 때는 이 형태로 써야 컴파일된다는 것만 알아 두자.
     
     ```java
-    // clone 메소드의 오버라이딩 예
+    // clone 메서드의 오버라이딩 예
     // 복제 가능한 직사각형 클래스
     class Rectangle implements Cloneable { // ★ Cloneable을 구현해야 복제 가능한 클래스가 됨
         int width, height;
@@ -447,7 +447,7 @@ public class Sungjuk {
     goodsCode : 상품코드:Integer 재고수량:50
     ```
     
-- 깊은 복제 : 참조하고 있는 객체도 같이 복제, Object의 clone() 메소드를 재정의해서 참조 객체를 복제하는 코드를 직접 작성해야 한다.
+- 깊은 복제 : 참조하고 있는 객체도 같이 복제, Object의 clone() 메서드를 재정의해서 참조 객체를 복제하는 코드를 직접 작성해야 한다.
     
     ```java
     import java.util.Arrays;
@@ -465,9 +465,9 @@ public class Sungjuk {
             this.car = car;
         }
     
-        @Override // 2. clone 메소드를 오버라이드
+        @Override // 2. clone 메서드를 오버라이드
         protected Object clone() throws CloneNotSupportedException {
-            // 3. clone 메소드 안에서 Object 클래스의 clone 메소드를 호출
+            // 3. clone 메서드 안에서 Object 클래스의 clone 메서드를 호출
             Member cloned = (Member) super.clone(); // name, age를 복제(얕은)
             // ★ 배열을 새로 복사 → 복제본 scores[0] = 100이 원본(90)에 영향 없음
             cloned.scores = Arrays.copyOf(this.scores, this.scores.length);
@@ -477,7 +477,7 @@ public class Sungjuk {
     
         public Member getMember() {
             Member cloned = null;
-            // 4. clone 메소드 호출 부분을 try 문으로 묶어서 CloneNotSupportedException을 처리
+            // 4. clone 메서드 호출 부분을 try 문으로 묶어서 CloneNotSupportedException을 처리
             try {
                 cloned = (Member) clone();
             } catch (CloneNotSupportedException e) {
@@ -547,21 +547,21 @@ public class Sungjuk {
     ```
     
 
-### finalize 메소드
+### finalize 메서드
 
-객체가 제거되기 전에 자동으로 호출되는 메소드, 객체 제거 명령문은 없음 객체가 참조를 잃어버리면 가비지 컬렉터가 자동으로 수거해감.
+객체가 제거되기 전에 자동으로 호출되는 메서드, 객체 제거 명령문은 없음 객체가 참조를 잃어버리면 가비지 컬렉터가 자동으로 수거해감.
 
 - 객체를 생성하면 힙(heap)에 저장됩니다.
     
-    ![](5-4%20Object%2C%20Objects%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080a1b25ec2db2e8a3ab1/e486b03b-40ef-4ddc-ad95-bb7a0a1bb8f1.png)
+    ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/e486b03b-40ef-4ddc-ad95-bb7a0a1bb8f1.png)
     
-- 참조값을 잃은 객체는 객체는 더 이상 사용될 수 없습니다.
+- 참조값을 잃은 객체는 더 이상 사용될 수 없습니다.
     
-    ![](5-4%20Object%2C%20Objects%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080a1b25ec2db2e8a3ab1/d7e5a43e-2d83-4a76-a4da-60e996f0f7dc.png)
+    ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/d7e5a43e-2d83-4a76-a4da-60e996f0f7dc.png)
     
 - 가비지 컬렉터가 주기적으로 그런 객체들을 제거합니다.
     
-    ![](5-4%20Object%2C%20Objects%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080a1b25ec2db2e8a3ab1/4dd2a29a-0aba-4776-9edb-79af0b7c9750.png)
+    ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/4dd2a29a-0aba-4776-9edb-79af0b7c9750.png)
     
 
 ```java
@@ -598,19 +598,19 @@ public class FinalizeExample {
 
 > 실행할 때마다 결과가 달라질 수 있음. 가비지 컬렉터와 finalize()가 언제 실행될지는 정해져 있지 않아, 일부 번호의 메시지가 순서 없이 출력되기도 하고 이번 실행(JDK 11)처럼 프로그램이 먼저 끝나 아무것도 출력되지 않기도 한다.
 
-### getClass 메소드
+### getClass 메서드
 
-객체가 속하는 클래스의 정보를 알아내는 메소드
+객체가 속하는 클래스의 정보를 알아내는 메서드
 
-- getClass 메소드를 호출합니다.
+- getClass 메서드를 호출합니다.
     
-    ![](5-4%20Object%2C%20Objects%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080a1b25ec2db2e8a3ab1/44ca164c-387d-45d2-b28b-a5f23258588f.png)
+    ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/44ca164c-387d-45d2-b28b-a5f23258588f.png)
     
-- 리턴된 Class 객체에 대해 get-메소드를 호출합니다.
+- 리턴된 Class 객체에 대해 get-메서드를 호출합니다.
     
-    ![](5-4%20Object%2C%20Objects%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080a1b25ec2db2e8a3ab1/d6cce676-131f-4c75-9512-922c8288867c.png)
+    ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/d6cce676-131f-4c75-9512-922c8288867c.png)
     
-    ![](5-4%20Object%2C%20Objects%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080a1b25ec2db2e8a3ab1/f49091a1-8bf9-4276-81f2-9b842cf8c4d3.png)
+    ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/f49091a1-8bf9-4276-81f2-9b842cf8c4d3.png)
     
 
 > 💡 Field, Method(java.lang.reflect 패키지)는 클래스의 필드·메서드 정보를 담는 객체로, 5-8 Class 클래스의 「리플렉션」에서 배운다.
@@ -636,7 +636,7 @@ class ObjectExample9 {
             System.out.println("   " + field[cnt]);
 
         Method[] method = cls.getDeclaredMethods();
-        System.out.println("메소드: ");
+        System.out.println("메서드: ");
         for (int cnt = 0; cnt < method.length; cnt++)
             System.out.println("   " + method[cnt]);
     }
@@ -662,7 +662,7 @@ class Rectangle {
 필드: 
    int Rectangle.width
    int Rectangle.height
-메소드: 
+메서드: 
    int Rectangle.getArea()
 ```
 
@@ -717,20 +717,20 @@ java.lang.Object@2d363fb3
 
 > 실행할 때마다 값이 달라질 수 있음
 
-# Objects 클래스
+## Objects 클래스
 
-| 리턴 타입 | 메소드(매개 변수) | 설명 |
+| 리턴 타입 | 메서드(매개 변수) | 설명 |
 | --- | --- | --- |
 | int | compare(T a, T b, Comparator c) | 두 객체 a와 b를 Comparator를 사용해서 비교 |
 | boolean | deepEquals(Object a, Object b) | 두 객체의 깊은 비교(배열의 항목까지 비교) |
 | boolean | equals(Object a, Object b) | 두 객체의 얕은 비교(번지만 비교) |
-| int | hash(Object… values) | 매개값이 저장된 배열의 해시코드 생성 |
+| int | hash(Object... values) | 매개값이 저장된 배열의 해시코드 생성 |
 | int | hashCode(Object o) | 객체의 해시코드 생성 |
 | boolean | isNull(Object obj) | 객체가 null인지 조사 |
 | boolean | nonNull(Object obj) | 객체가 null이 아닌지 조사 |
 | T | requireNonNull(T obj) | 객체가 null인 경우 예외 발생 |
 | T | requireNonNull(T obj, String message) | 객체가 null인 경우 예외 발생(주어진 예외 메시지 포함) |
-| T | requireNonNull(T obj, Supplier messageSupplier) | 객체가 null인 경우 예외 발생(람다식이 만든 예외 메시지 포함 |
+| T | requireNonNull(T obj, Supplier messageSupplier) | 객체가 null인 경우 예외 발생(람다식이 만든 예외 메시지 포함) |
 | String | toString(Object o) | 객체의 toString() 리턴값 리턴 |
 | String | toString(Object o, String nullDefault) | 객체의 toString() 리턴값 리턴, 첫 번째 매개값이 null일 경우 두 번째 매개값 리턴 |
 

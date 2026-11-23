@@ -147,7 +147,7 @@ public class ReflectionExample {
         }
         System.out.println();
 
-        System.out.println("[메소드 정보]");
+        System.out.println("[메서드 정보]");
         Method[] methods = clazz.getDeclaredMethods(); // ★ private 메서드(setOwner)도 포함
         for (Method method : methods) {
             System.out.print(method.getName() + "(");
@@ -182,7 +182,7 @@ goback2u.Car(java.lang.String)
 String model
 String owner
 
-[메소드 정보]
+[메서드 정보]
 getOwner()
 setModel(java.lang.String)
 setOwner(java.lang.String)

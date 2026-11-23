@@ -2,20 +2,20 @@
 
 프리미티브 타입을 데이터를 감싸는 역할을 하는 클래스
 
-![](5-5%20Wrapper%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080d3b209dcd55538adec/8c197793-07f2-4d23-9b20-4f33e8d810a9.png)
+![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/8c197793-07f2-4d23-9b20-4f33e8d810a9.png)
 
-![](5-5%20Wrapper%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080d3b209dcd55538adec/fd77662f-819e-4c10-a472-57e3350ef17a.png)
+![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/fd77662f-819e-4c10-a472-57e3350ef17a.png)
 
 ### 박싱과 언박싱
 
-![](5-5%20Wrapper%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080d3b209dcd55538adec/3b74627f-9c92-4689-a580-12bf1f75eac8.png)
+![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/3b74627f-9c92-4689-a580-12bf1f75eac8.png)
 
-![](5-5%20Wrapper%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080d3b209dcd55538adec/63b9ccba-689e-4ec0-b39d-dfb3807bbe52.png)
+![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/63b9ccba-689e-4ec0-b39d-dfb3807bbe52.png)
 
 - 박싱 : 기본 타입의 값을 래퍼 객체로 만드는 과정
     - 기본 타입의 값을 줄 경우
         
-        ![](5-5%20Wrapper%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080d3b209dcd55538adec/0a72c998-8800-47f9-88fb-ee5a6f62d9dd.png)
+        ![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/0a72c998-8800-47f9-88fb-ee5a6f62d9dd.png)
         
         ```java
         Byte obj = new Byte(10);
@@ -48,7 +48,7 @@
         
     - 문자열을 줄 경우
         
-        ![](5-5%20Wrapper%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080d3b209dcd55538adec/9cf800e8-efd8-4426-a632-4f6c67eef21b.png)
+        ![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/9cf800e8-efd8-4426-a632-4f6c67eef21b.png)
         
         ```java
         Byte obj = new Byte("10");
@@ -84,8 +84,9 @@
 - 언박싱 : 래퍼 객체 안에 있는 기본 타입의 값을 얻어내는 과정
     
     
-    | byte | num = obj.byteValue(); | long | num = obj.longValue(); |
+    | 타입 | 언박싱 코드 | 타입 | 언박싱 코드 |
     | --- | --- | --- | --- |
+    | byte | num = obj.byteValue(); | long | num = obj.longValue(); |
     | char | ch = obj.charValue(); | float | num = obj.floatValue(); |
     | short | num = obj.shortValue(); | double | num = obj.doubleValue(); |
     | int | num = obj.intValue(); | boolean | bool = obj.booleanValue(); |
@@ -136,25 +137,26 @@
     ```
     
 
-### Wrapper 클래스의 정적 메소드와 상수
+### Wrapper 클래스의 정적 메서드와 상수
 
-- 프리미티브 타입의 비트 패턴을 문자열로 리턴하는 메소드
+- 프리미티브 타입의 비트 패턴을 문자열로 리턴하는 메서드
     
-    ![](5-5%20Wrapper%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080d3b209dcd55538adec/ad75c99c-caac-460c-8156-c29fc654ad7a.png)
+    ![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/ad75c99c-caac-460c-8156-c29fc654ad7a.png)
     
-- 부동소수점수와 똑같은 비트 패턴을 갖는 정수를 리턴하는 메소드
+- 부동소수점수와 똑같은 비트 패턴을 갖는 정수를 리턴하는 메서드
     
-    ![](5-5%20Wrapper%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080d3b209dcd55538adec/1d505b04-c38a-4e04-b3c4-2038a8f50c8e.png)
+    ![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/1d505b04-c38a-4e04-b3c4-2038a8f50c8e.png)
     
-- 문자열을 프리미티브 타입으로 바꾸는 메소드
+- 문자열을 프리미티브 타입으로 바꾸는 메서드
     
-    ![](5-5%20Wrapper%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080d3b209dcd55538adec/c2d3c6b7-d6c3-472a-a2ce-ae5b9aa2b00a.png)
+    ![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/c2d3c6b7-d6c3-472a-a2ce-ae5b9aa2b00a.png)
     
-    | byte | num = Byte.parseByte(“10”); | float | num = Float.parseFloat(“2.5F”); |
+    | 타입 | 문자열을 기본 타입으로 변환 | 타입 | 문자열을 기본 타입으로 변환 |
     | --- | --- | --- | --- |
-    | short | num = Short.parseShort(“100”); | double | num = Double.parseDouble(“3.5”); |
-    | int | num = Integer.parseInt(“1000”); | boolean | bool = Boolean.parseBoolean(“true”); |
-    | long | num = Long.parseLong(“10000”); |  |  |
+    | byte | num = Byte.parseByte("10"); | float | num = Float.parseFloat("2.5F"); |
+    | short | num = Short.parseShort("100"); | double | num = Double.parseDouble("3.5"); |
+    | int | num = Integer.parseInt("1000"); | boolean | bool = Boolean.parseBoolean("true"); |
+    | long | num = Long.parseLong("10000"); |  |  |
     
     ```java
     public class StringToPrimitiveValueExample {
@@ -180,7 +182,7 @@
     
 - Wrapper 클래스의 생성자를 대신하는 메서드
     
-    ![](5-5%20Wrapper%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080d3b209dcd55538adec/42eb233c-2251-483c-bfca-8ee2b3597da2.png)
+    ![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/42eb233c-2251-483c-bfca-8ee2b3597da2.png)
     
 - Wrapper 클래스에 선언되어 있는 상수들
 - - 내용 보충 필요 (클로드 도움 필요)
@@ -188,7 +190,7 @@
 ### 자동 Boxing과 자동 Unboxing
 
 - 자동 Boxing : 래퍼 객체를 써야할 자리에 프리미티브 값을 썼을 때 일어나는 래퍼 객체로의 자동 변환
-- 자동 Unoxing : 프리미티브 값을 써야할 자리에 래퍼 객체를 썼을 때 일어나는 프리미티브 값으로의 자동 변환
+- 자동 Unboxing : 프리미티브 값을 써야할 자리에 래퍼 객체를 썼을 때 일어나는 프리미티브 값으로의 자동 변환
 
 ```java
 // 자동 Unboxing이 일어나는 경우

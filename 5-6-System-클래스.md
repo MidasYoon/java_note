@@ -1,14 +1,14 @@
 # 5-6. System 클래스
 
-운영체제와의 상호작용에 필요한 여러 기능들을 모아놓은 클래스, 정적 필드와 정적 메소드로만 구성되어 객체를 만들지 않고 사용
+운영체제와의 상호작용에 필요한 여러 기능들을 모아놓은 클래스, 정적 필드와 정적 메서드로만 구성되어 객체를 만들지 않고 사용
 
-![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/154de7b7-e59f-4520-82e6-04681c4ccb74.png)
+![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/154de7b7-e59f-4520-82e6-04681c4ccb74.png)
 
-# System 클래스의 필드 (표준 입출력)
+## System 클래스의 필드 (표준 입출력)
 
 System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 사용됨
 
-![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/84c730e4-54a9-45f4-9293-8573fc84cb67.png)
+![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/84c730e4-54a9-45f4-9293-8573fc84cb67.png)
 
 ### System.in
 
@@ -17,11 +17,11 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
 - 키보드로 입력을 받는 방법
     1. System.in 필드를 가지고 InputStreamReader 객체를 생성합니다.
         
-        ![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/d7b7cc2e-b6dc-4efa-9d01-8c412b629b72.png)
+        ![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/d7b7cc2e-b6dc-4efa-9d01-8c412b629b72.png)
         
-    2. InputStreamReader 객체에 대해 read 메소드를 호출합니다
+    2. InputStreamReader 객체에 대해 read 메서드를 호출합니다
         
-        ![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/7ccc948c-a298-45ea-8d66-60c0554bd463.png)
+        ![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/7ccc948c-a298-45ea-8d66-60c0554bd463.png)
         
     
     ```java
@@ -73,10 +73,10 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
                     System.out.println("예금 조회를 선택하셨습니다.");
                     break;
                 case '2':
-                    System.out.println("예금 출금를 선택하셨습니다.");
+                    System.out.println("예금 출금을 선택하셨습니다.");
                     break;
                 case '3':
-                    System.out.println("예금 입금를 선택하셨습니다.");
+                    System.out.println("예금 입금을 선택하셨습니다.");
                     break;
                 case '4':
                     System.out.println("종료 하기를 선택하셨습니다.");
@@ -96,7 +96,7 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
     4. 종료 하기
     메뉴를 선택하세요:
     2⏎
-    예금 출금를 선택하셨습니다.
+    예금 출금을 선택하셨습니다.
     ```
     
     ---
@@ -113,12 +113,12 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
             int nameBytes = is.read(datas); // ★ 입력된 바이트들을 배열에 담고, 읽은 바이트 수를 반환
             String name = new String(datas, 0, nameBytes - 2); // ★ 끝의 Enter(\r\n) 2바이트를 빼고 문자열로 변환
     
-            System.out.print("하고 싶은말: ");
+            System.out.print("하고 싶은 말: ");
             int commentBytes = is.read(datas);
             String comment = new String(datas, 0, commentBytes - 2);
     
             System.out.println("입력한 이름: " + name);
-            System.out.println("입력한 하고 싶은말: " + comment);
+            System.out.println("입력한 하고 싶은 말: " + comment);
         }
     }
     ```
@@ -127,19 +127,19 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
     
     ```text
     이름: 김삼순⏎
-    하고 싶은말: 내 이름은 김삼순⏎
+    하고 싶은 말: 내 이름은 김삼순⏎
     입력한 이름: 김삼순
-    입력한 하고 싶은말: 내 이름은 김삼순
+    입력한 하고 싶은 말: 내 이름은 김삼순
     ```
     
 - 행 단위로 표준 입력을 받는 방법
     1. System.in 필드를 가지고 BufferedReader 객체를 생성합니다.
         
-        ![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/b4873ca7-dab0-4905-a29b-15ae416b41b1.png)
+        ![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/b4873ca7-dab0-4905-a29b-15ae416b41b1.png)
         
-    2. BufferedReader 객체에 대해 readLine 메소드를 호출합니다.
+    2. BufferedReader 객체에 대해 readLine 메서드를 호출합니다.
         
-        ![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/117e5b49-6ea2-48c1-8343-b5a5b02e423b.png)
+        ![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/117e5b49-6ea2-48c1-8343-b5a5b02e423b.png)
         
     
     ```java
@@ -168,11 +168,11 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
 
 ### System.out 필드
 
-표준 촐력 필드 (타입은 PrintStream, OutputStream의 서브서브클래스)
+표준 출력 필드 (타입은 PrintStream, OutputStream의 서브서브클래스)
 
-- 모니터로 출력을 하는 방법 : System.out 필드에 대해 println, print, printf 메소드를 호출
+- 모니터로 출력을 하는 방법 : System.out 필드에 대해 println, print, printf 메서드를 호출
     
-    ![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/41afa198-ca58-4c78-8595-b3a7289deaf4.png)
+    ![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/41afa198-ca58-4c78-8595-b3a7289deaf4.png)
     
     ```java
     import java.io.OutputStream;
@@ -214,7 +214,7 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
 
 - err 필드의 사용 방법 : out 필드의 사용 방법과 동일
     
-    ![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/c9553fdc-b4b9-4d26-8b57-3f079eb161f3.png)
+    ![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/c9553fdc-b4b9-4d26-8b57-3f079eb161f3.png)
     
     ```java
     class SystemExample3 {
@@ -250,13 +250,13 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
     ```
     
 
-# System 클래스의 메서드
+## System 클래스의 메서드
 
 ### getenv() 메서드
 
 환경 변수를 읽음
 
-![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/b8f4aabb-3e43-4b31-b404-e386c0814e07.png)
+![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/b8f4aabb-3e43-4b31-b404-e386c0814e07.png)
 
 ```java
 public class SystemEnvExample {
@@ -284,21 +284,22 @@ public class SystemEnvExample {
 | java.version | 자바의 버전 | 1.8.0_20 |
 | java.home | 사용하는 JRE의 파일 경로 | <jdk 설치경로>\jre |
 | os.name | Operating system name | Windows 7 |
-| file.separator | File separator (“/” on UNIX) | \ |
+| file.separator | File separator ("/" on UNIX) | \ |
 | user.name | 사용자의 이름 | 사용자계정 |
 | user.home | 사용자의 홈 디렉토리 | C:\Users\사용자계정 |
 | user.dir | 사용자가 현재 작업 중인 디렉토리 경로 | 다양 |
+
 - 모든 시스템 프로퍼티 한꺼번에 읽기
     - System.getProperties 메서드를 호출해서 Properties 객체를 얻음
     - Properties 객체에 대해 list 메서드를 호출
     
-    ![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/c2417a63-206e-4b1a-949b-121dd9bdef1e.png)
+    ![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/c2417a63-206e-4b1a-949b-121dd9bdef1e.png)
     
-    ![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/483f58ec-e682-4b37-8580-c0476c224108.png)
+    ![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/483f58ec-e682-4b37-8580-c0476c224108.png)
     
 - 특정 시스템 프로퍼티 읽기 : 시스템 프로퍼티 이름을 가지고 System.getProperty 메서드 호출
     
-    ![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/6b208889-e42f-48b5-be83-247ba20a25b1.png)
+    ![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/6b208889-e42f-48b5-be83-247ba20a25b1.png)
     
     > 💡 Properties는 키와 값을 문자열 쌍으로 저장하는 클래스이고, Set은 값을 중복 없이 모아 두는 컬렉션이다. 컬렉션은 뒤에서 배운다.
     
@@ -402,7 +403,7 @@ public class SystemEnvExample {
 
 자바 프로그램의 실행을 끝내는 메서드
 
-![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/7378721a-3ac2-4bc5-886d-968113fd36c1.png)
+![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/7378721a-3ac2-4bc5-886d-968113fd36c1.png)
 
 ```java
 class SystemExample7 {
@@ -485,7 +486,7 @@ public class ExitExample {
 
 가비지 컬렉터가 더 빨리 일하도록 만드는 모듈
 
-![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/599d7ceb-6928-461a-b244-07c926f584e0.png)
+![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/599d7ceb-6928-461a-b244-07c926f584e0.png)
 
 ```java
 class ResourceUser {
@@ -524,16 +525,16 @@ class SystemExample8 {
 
 불필요한 객체들의 finalize 메서드가 더 빨리 호출되도록 만드는 메서드
 
-![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/35082db2-7a33-4d4f-b5c9-7bd0b2672f3e.png)
+![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/35082db2-7a33-4d4f-b5c9-7bd0b2672f3e.png)
 
-### arraycopy 메소드
+### arraycopy 메서드
 
-배열의 일부/전부를 일괄 복사하는 메소드
+배열의 일부/전부를 일괄 복사하는 메서드
 
-![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/dd04a789-798c-4367-8b9b-3c09762c8f49.png)
+![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/dd04a789-798c-4367-8b9b-3c09762c8f49.png)
 
 ```java
-// arraycopy 메소드의 사용 예 (1)
+// arraycopy 메서드의 사용 예 (1)
 class SystemExample9 {
     public static void main(String[] args) {
         char[] arr1 = { '가', '나', '다', '라', '마', '바', '사', '아', '자', '차', '카', '타', '파', '하' };
@@ -563,10 +564,10 @@ k
 
 - 같은 배열 내의 항목들을 복사하는 것도 가능
     
-    ![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/121e45ff-b650-4d43-a7fe-4dfab9a212e4.png)
+    ![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/121e45ff-b650-4d43-a7fe-4dfab9a212e4.png)
     
     ```java
-    // arraycopy 메소드의 사용 예 (2)
+    // arraycopy 메서드의 사용 예 (2)
     class SystemExample10 {
         public static void main(String[] args) {
             int[] arr = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
@@ -594,11 +595,11 @@ k
     ```
     
 
-### currentTimeMillis, nanoTime() 메소드
+### currentTimeMillis, nanoTime() 메서드
 
-시스템 시계로부터 현재 시각을 읽는 메소드
+시스템 시계로부터 현재 시각을 읽는 메서드
 
-![](5-6%20System%20%ED%81%B4%EB%9E%98%EC%8A%A4%204081d90137a080dea179d73cc2a81ec7/dd22a728-dd27-44bb-8958-cd3476616795.png)
+![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/dd22a728-dd27-44bb-8958-cd3476616795.png)
 
 ```java
 class SystemExample11 {
