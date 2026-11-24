@@ -4,7 +4,7 @@
 
 Class 객체는 클래스의 이름, 패키지, 생성자·필드·메서드 같은 정보를 담고 있는 객체다. 객체의 getClass() 메서드로 얻거나, 패키지를 포함한 클래스 이름 문자열을 Class.forName()에 주어 얻는다.
 
-> 💡 try { ... } catch (...) { ... }와 throws는 예외 처리 문법으로 뒤에서 배운다. Class.forName(), newInstance()는 이 형태로 써야 컴파일된다는 것만 알아 두자.
+> 💡 try { ... } catch (...) { ... }와 throws는 예외 처리 문법으로 6장에서 배운다. Class.forName(), newInstance()는 이 형태로 써야 컴파일된다는 것만 알아 두자.
 
 ```java
 // 파일: example/Car.java

@@ -317,7 +317,7 @@ public class Sungjuk {
         ![](5-4-Object-Objects-%ED%81%B4%EB%9E%98%EC%8A%A4/fadfb135-6a1c-4c43-946a-cad9324c33b5.png)
         
     
-    > 💡 try { ... } catch (CloneNotSupportedException e) { ... }는 예외 처리 문법으로 뒤에서 배운다. super.clone()을 호출할 때는 이 형태로 써야 컴파일된다는 것만 알아 두자.
+    > 💡 try { ... } catch (CloneNotSupportedException e) { ... }는 예외 처리 문법으로 6장에서 배운다. super.clone()을 호출할 때는 이 형태로 써야 컴파일된다는 것만 알아 두자.
     
     ```java
     // clone 메서드의 오버라이딩 예
@@ -966,7 +966,7 @@ false
 
 - (심화) requireNonNull()과 예외 메시지
     
-    > 💡 try { ... } catch (Exception e) { ... }는 예외가 발생해도 프로그램을 멈추지 않고 예외 메시지(e.getMessage())를 출력하려고 쓴 예외 처리 문법이고, `() -> "..."`는 람다식이다. 둘 다 뒤에서 배운다.
+    > 💡 try { ... } catch (Exception e) { ... }는 예외가 발생해도 프로그램을 멈추지 않고 예외 메시지(e.getMessage())를 출력하려고 쓴 예외 처리 문법으로 6장에서 배운다. `() -> "..."`는 람다식으로 뒤에서 배운다.
     
     ```java
     import java.util.Objects;
