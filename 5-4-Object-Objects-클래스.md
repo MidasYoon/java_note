@@ -848,20 +848,12 @@ public class CompareExample {
 
 두 객체의 동등을 비교, deepEquals()는 서로 다른 두 배열이 항목 값이 모두 같으면 true를 리턴
 
-| a | b | Objects.equals(a, b) |
-| --- | --- | --- |
-| not null | not null | a.equals(b)의 리턴값 |
-| null | not null | false |
-| not null | null | false |
-| null | null | true |
-
-| a | b | Objects.deepEquals(a, b) |
-| --- | --- | --- |
-| not null(not array) | not null(not array) | a.equals(b) |
-| not null(array) | not null(array) | Arrays.deepEquals(a, b) |
-| null | not null | false |
-| not null | null | false |
-| null | null | true |
+| a | b | Objects.equals(a, b) | Objects.deepEquals(a, b) |
+| --- | --- | --- | --- |
+| not null | not null | a.equals(b)의 리턴값 | 배열이 아니면 a.equals(b), 배열이면 Arrays.deepEquals(a, b) |
+| null | not null | false | false |
+| not null | null | false | false |
+| null | null | true | true |
 
 > 💡 Integer o1 = 1000;은 int 값을 Integer 객체로 자동 변환(자동 박싱)해 저장하는 문법으로, 5-5 「Wrapper 클래스」에서 배운다. Arrays.deepEquals()는 5-7 「Arrays 클래스」에서 배운다.
 
