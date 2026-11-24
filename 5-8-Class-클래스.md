@@ -94,21 +94,13 @@ public class ReceiveAction implements Action {
 package example;
 
 public class NewInstanceExample {
-    public static void main(String[] args) {
-        try {
-            Class clazz = Class.forName("example.SendAction");
-            // 비교: 위 줄 대신 아래 줄을 쓰면 ReceiveAction 객체가 생성되어 "데이터를 받습니다."가 출력됨
-            // Class clazz = Class.forName("example.ReceiveAction");
-            // ★ 실행 중에 문자열로 지정한 클래스(SendAction)의 객체를 생성
-            Action action = (Action) clazz.newInstance();
-            action.execute();
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-        } catch (InstantiationException e) {
-            e.printStackTrace();
-        } catch (IllegalAccessException e) {
-            e.printStackTrace();
-        }
+    public static void main(String[] args) throws Exception {
+        Class clazz = Class.forName("example.SendAction");
+        // 비교: 위 줄 대신 아래 줄을 쓰면 ReceiveAction 객체가 생성되어 "데이터를 받습니다."가 출력됨
+        // Class clazz = Class.forName("example.ReceiveAction");
+        // ★ 실행 중에 문자열로 지정한 클래스(SendAction)의 객체를 생성
+        Action action = (Action) clazz.newInstance();
+        action.execute();
     }
 }
 ```
@@ -199,6 +191,7 @@ public class ReflectionExample {
         }
     }
 
+    // 매개변수 타입 목록을 "타입1,타입2" 형태로 출력하는 보조 메서드
     private static void printParameters(Class[] parameters) {
         for (int i = 0; i < parameters.length; i++) {
             System.out.print(parameters[i].getName());

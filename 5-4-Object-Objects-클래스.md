@@ -822,11 +822,16 @@ public class CompareExample {
     static class StudentComparator implements Comparator<Student> {
         @Override
         public int compare(Student a, Student b) {
-            // 비교: Integer.compare() 대신 직접 비교하면 아래와 같다
-            /*if (a.sno < b.sno) return -1;
-            else if (a.sno == b.sno) return 0;
-            else return 1;*/
-            return Integer.compare(a.sno, b.sno);
+            if (a.sno < b.sno) {
+                return -1; // ★ a가 앞이면 음수, 같으면 0, 뒤면 양수를 리턴
+            } else if (a.sno == b.sno) {
+                return 0;
+            } else {
+                return 1;
+            }
+
+            // 비교: 위 if 문 대신 아래 줄(5-5에서 배우는 Integer.compare())을 써도 결과가 같다
+            // return Integer.compare(a.sno, b.sno);
         }
     }
 }
@@ -941,35 +946,19 @@ public class HashCodeExample {
 
 ### 널 여부 조사 isNull(), nonNull(), requireNonNull()
 
-> 💡 try { ... } catch (Exception e) { ... }는 예외가 발생해도 프로그램을 멈추지 않고 예외 메시지(e.getMessage())를 출력하려고 쓴 예외 처리 문법이고, `() -> "..."`는 람다식이다. 둘 다 뒤에서 배운다.
-
 ```java
+// isNull(), nonNull() 사용 예
 import java.util.Objects;
 
-public class NullExample {
+public class NullCheckExample {
     public static void main(String[] args) {
         String str1 = "홍길동";
         String str2 = null;
 
-        System.out.println(Objects.requireNonNull(str1)); // ★ null이 아니면 객체를 그대로 리턴
-
-        try {
-            String name = Objects.requireNonNull(str2); // ★ null이면 예외 발생 → 메시지는 null
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
-
-        try {
-            String name = Objects.requireNonNull(str2, "이름이 없습니다.");
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
-
-        try {
-            String name = Objects.requireNonNull(str2, () -> "이름이 없다니깐요");
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
+        System.out.println(Objects.isNull(str1)); // ★ null이 아니므로 false
+        System.out.println(Objects.isNull(str2)); // ★ null이므로 true
+        System.out.println(Objects.nonNull(str1));
+        System.out.println(Objects.nonNull(str2));
     }
 }
 ```
@@ -977,11 +966,55 @@ public class NullExample {
 ↳ 실행 결과
 
 ```text
-홍길동
-null
-이름이 없습니다.
-이름이 없다니깐요
+false
+true
+true
+false
 ```
+
+- (심화) requireNonNull()과 예외 메시지
+    
+    > 💡 try { ... } catch (Exception e) { ... }는 예외가 발생해도 프로그램을 멈추지 않고 예외 메시지(e.getMessage())를 출력하려고 쓴 예외 처리 문법이고, `() -> "..."`는 람다식이다. 둘 다 뒤에서 배운다.
+    
+    ```java
+    import java.util.Objects;
+    
+    public class NullExample {
+        public static void main(String[] args) {
+            String str1 = "홍길동";
+            String str2 = null;
+    
+            System.out.println(Objects.requireNonNull(str1)); // ★ null이 아니면 객체를 그대로 리턴
+    
+            try {
+                String name = Objects.requireNonNull(str2); // ★ null이면 예외 발생 → 메시지는 null
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
+    
+            try {
+                String name = Objects.requireNonNull(str2, "이름이 없습니다.");
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
+    
+            try {
+                String name = Objects.requireNonNull(str2, () -> "이름이 없다니깐요");
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+    ```
+    
+    ↳ 실행 결과
+    
+    ```text
+    홍길동
+    null
+    이름이 없습니다.
+    이름이 없다니깐요
+    ```
 
 ### 객체 문자 정보 toString()
 

@@ -330,6 +330,7 @@ public class SystemEnvExample {
             System.out.println("사용자 이름: " + userName);
             System.out.println("사용자 홈디렉토리: " + userHome);
     
+            // 여기부터는 모든 시스템 프로퍼티를 한꺼번에 읽어 출력 (Properties, Set은 위 💡 참고)
             System.out.println("---------------------------------");
             System.out.println(" [ key ]  value");
             System.out.println("---------------------------------");
@@ -419,84 +420,111 @@ public class SystemEnvExample {
 
 ![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/7378721a-3ac2-4bc5-886d-968113fd36c1.png)
 
-```java
-class SystemExample7 {
-    public static void main(String[] args) {
-        if (args.length != 2) {
-            System.out.println("Usage: java SystemExample7 <정수> <정수>");
-            System.exit(1); // ★ exit()를 호출하면 그 즉시 프로그램이 끝남 (0이 아닌 값은 비정상 종료)
-        }
-        try {
-            int num1 = Integer.parseInt(args[0]);
-            int num2 = Integer.parseInt(args[1]);
-            int sum = num1 + num2;
-            System.out.println("sum = " + sum);
-            System.exit(0); // ★ 정상 종료는 0을 넘김
-        } catch (NumberFormatException e) {
-            System.err.println("잘못된 숫자입니다.");
-            System.exit(-1);
-        }
-    }
-}
-```
-
-↳ 실행 결과 (java SystemExample7 10 20 으로 실행 시)
-
-```text
-sum = 30
-```
-
-↳ 실행 결과 (인수 없이 실행 시)
-
-```text
-Usage: java SystemExample7 <정수> <정수>
-```
-
-↳ 실행 결과 (java SystemExample7 10 abc 로 실행 시)
-
-```text
-잘못된 숫자입니다.
-```
-
----
-
-> 💡 new SecurityManager() { ... }처럼 클래스 이름 없이 부모 클래스를 바로 상속해 객체를 만드는 문법은 익명 클래스로, 뒤에서 배운다.
-
-```java
-public class ExitExample {
-    public static void main(String[] args) {
-        // 보안 관리자 설정
-        System.setSecurityManager(new SecurityManager() {
-            @Override
-            public void checkExit(int status) {
-                if (status != 5) {
-                    throw new SecurityException(); // ★ 상태값이 5가 아니면 예외를 던져 종료를 막음
+- exit()를 호출하면 그 즉시 프로그램이 끝남
+    
+    ```java
+    // exit()로 프로그램을 끝내는 프로그램
+    public class ExitSimpleExample {
+        public static void main(String[] args) {
+            for (int i = 1; i <= 10; i++) {
+                System.out.println(i);
+                if (i == 3) {
+                    System.exit(0); // ★ 그 즉시 프로그램이 끝나 3까지만 출력됨
                 }
             }
-        });
-
-        for (int i = 0; i < 10; i++) {
-            System.out.println(i);
-            try {
-                System.exit(i); // ★ i가 5일 때만 종료가 허용되어 0~5까지만 출력됨
-            } catch (SecurityException e) { }
+            System.out.println("이 줄은 실행되지 않음");
         }
     }
-}
-```
-
-↳ 실행 결과
-
-```text
-0
-1
-2
-3
-4
-5
-```
-
-> JDK 11에서 실행한 결과다. SecurityManager는 Java 17부터 사용을 권장하지 않는 기능(deprecated)이 되어, JDK 18 이상에서는 기본 설정으로 이 예제가 실행되지 않는다.
+    ```
+    
+    ↳ 실행 결과
+    
+    ```text
+    1
+    2
+    3
+    ```
+    
+- 상태값으로 정상 종료(0)와 비정상 종료(0이 아닌 값) 구분하기
+    
+    ```java
+    class SystemExample7 {
+        public static void main(String[] args) {
+            if (args.length != 2) {
+                System.out.println("Usage: java SystemExample7 <정수> <정수>");
+                System.exit(1); // ★ exit()를 호출하면 그 즉시 프로그램이 끝남 (0이 아닌 값은 비정상 종료)
+            }
+            try {
+                int num1 = Integer.parseInt(args[0]);
+                int num2 = Integer.parseInt(args[1]);
+                int sum = num1 + num2;
+                System.out.println("sum = " + sum);
+                System.exit(0); // ★ 정상 종료는 0을 넘김
+            } catch (NumberFormatException e) {
+                System.err.println("잘못된 숫자입니다.");
+                System.exit(-1);
+            }
+        }
+    }
+    ```
+    
+    ↳ 실행 결과 (java SystemExample7 10 20 으로 실행 시)
+    
+    ```text
+    sum = 30
+    ```
+    
+    ↳ 실행 결과 (인수 없이 실행 시)
+    
+    ```text
+    Usage: java SystemExample7 <정수> <정수>
+    ```
+    
+    ↳ 실행 결과 (java SystemExample7 10 abc 로 실행 시)
+    
+    ```text
+    잘못된 숫자입니다.
+    ```
+    
+- (심화) 보안 관리자로 종료 막기 (JDK 17 이전 전용)
+    
+    > 💡 new SecurityManager() { ... }처럼 클래스 이름 없이 부모 클래스를 바로 상속해 객체를 만드는 문법은 익명 클래스로, 뒤에서 배운다.
+    
+    ```java
+    public class ExitExample {
+        public static void main(String[] args) {
+            // 보안 관리자 설정
+            System.setSecurityManager(new SecurityManager() {
+                @Override
+                public void checkExit(int status) {
+                    if (status != 5) {
+                        throw new SecurityException(); // ★ 상태값이 5가 아니면 예외를 던져 종료를 막음
+                    }
+                }
+            });
+    
+            for (int i = 0; i < 10; i++) {
+                System.out.println(i);
+                try {
+                    System.exit(i); // ★ i가 5일 때만 종료가 허용되어 0~5까지만 출력됨
+                } catch (SecurityException e) { }
+            }
+        }
+    }
+    ```
+    
+    ↳ 실행 결과
+    
+    ```text
+    0
+    1
+    2
+    3
+    4
+    5
+    ```
+    
+    > JDK 11에서 실행한 결과다. SecurityManager는 Java 17부터 사용을 권장하지 않는 기능(deprecated)이 되어, JDK 18 이상에서는 기본 설정으로 이 예제가 실행되지 않는다.
 
 ### gc() 메서드
 
