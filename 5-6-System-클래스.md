@@ -488,7 +488,7 @@ public class SystemEnvExample {
     
 - (심화) 보안 관리자로 종료 막기 (JDK 17 이전 전용)
     
-    > 💡 new SecurityManager() { ... }처럼 클래스 이름 없이 부모 클래스를 바로 상속해 객체를 만드는 문법은 익명 클래스로, 뒤에서 배운다.
+    > 💡 new SecurityManager() { ... }처럼 클래스 이름 없이 부모 클래스를 바로 상속해 객체를 만드는 문법은 익명 클래스로, 7-2에서 배운다.
     
     ```java
     public class ExitExample {

@@ -794,7 +794,7 @@ class Rectangle {
 
 두 객체를 비교자로 비교해서 int 값을 리턴한다.
 
-> 💡 `Comparator<Student>`의 `<Student>`는 비교할 객체의 타입을 지정하는 제네릭 문법이고, 클래스 안에 선언한 static class는 중첩 클래스다. 둘 다 뒤에서 배운다.
+> 💡 `Comparator<Student>`의 `<Student>`는 비교할 객체의 타입을 지정하는 제네릭 문법이고, 클래스 안에 선언한 static class는 네스티드 클래스다. 제네릭은 뒤에서, 네스티드 클래스는 7-1에서 배운다.
 
 ```java
 import java.util.Comparator;
