@@ -1103,7 +1103,7 @@ P002 제품코드 제품정보 삭제 성공!!!
             stack.addLast(new Integer(12)); // ★ 데이터를 맨 뒤(스택의 꼭대기)에 넣기
             stack.addLast(new Integer(59));
             stack.addLast(new Integer(7));
-            // push로 넣었으면 pop으로, addLast로 넣었으면 removeLast로 꺼낸다.
+            // push로 넣었으면 pop으로, addLast로 넣었으면 removeLast로 꺼낸다. (push()·pop()도 LinkedList의 스택용 메서드)
             while (!stack.isEmpty()) {
                 Integer num = stack.removeLast(); // ★ 마지막에 넣은 데이터부터 꺼냄 → 7, 59, 12
                 System.out.println(num);
