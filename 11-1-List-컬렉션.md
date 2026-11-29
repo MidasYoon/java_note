@@ -227,7 +227,7 @@ public class ArrayListSearchExample {
         }
 
         System.out.println("전체 삭제");
-        al.removeAll(al);
+        al.clear();
 
         if (al.isEmpty()) { // ★ 저장된 요소가 하나도 없으면 true
             System.out.println("리스트가 비었다.");
