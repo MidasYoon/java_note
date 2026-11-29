@@ -253,6 +253,7 @@ ccc⏎
 연습문제 소스
 
 ```java
+// 파일: Sungjuk.java
 import java.util.Scanner;
 
 public class Sungjuk {
@@ -310,7 +311,10 @@ public class Sungjuk {
                 hakbun, irum, kor, eng, math, tot, avg, grade);
     }
 }
+```
 
+```java
+// 파일: SungjukEx05.java
 import java.util.ArrayList;
 
 public class SungjukEx05 {
@@ -766,6 +770,7 @@ LinkedList 걸린시간: 1556000 ns
 연습문제 소스
 
 ```java
+// 파일: Panmae.java
 import java.util.Scanner;
 
 public class Panmae {
@@ -803,7 +808,10 @@ public class Panmae {
                 code, irum, su, danga, price);
     }
 }
+```
 
+```java
+// 파일: PanmaeEx03.java
 import java.util.LinkedList;
 import java.util.Scanner;
 
