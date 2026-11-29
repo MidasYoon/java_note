@@ -1076,59 +1076,6 @@ P002 제품코드 제품정보 삭제 성공!!!
 프로그램 종료...
 ```
 
-### Iterator
-
-컬렉션에 저장된 데이터를 탐색, 효율적인 데이터 순차 접근
-
-- 사용 방법
-    1. iterator 메서드를 호출합니다.
-        
-        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/95b9b7cf-75d9-435d-af1f-7fcf8d21c45e.png)
-        
-    2. Iterator 객체에 대해 next 메서드를 호출합니다.
-        
-        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/f98ad96b-79e4-4f4c-a0c8-acaa5e933885.png)
-        
-    3. NoSuchElementException의 발생을 막는 방법
-        
-        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/8b0ce79e-0419-4fdb-910f-48f70adceed9.png)
-        
-    
-    ```java
-    // Iterator의 사용 예
-    import java.util.*;
-    
-    class LinkedListExample3 {
-        public static void main(String[] args) {
-            LinkedList<String> list = new LinkedList<String>();
-            list.add("망고");
-            list.add("파인애플");
-            list.add("바나나");
-            Iterator<String> iterator = list.iterator(); // ★ 리스트에서 Iterator 객체 얻기
-            while (iterator.hasNext()) { // ★ 남은 데이터가 있을 때만 next() 호출 → 예외 방지
-                String str = iterator.next();
-                System.out.println(str);
-            }
-        }
-    }
-    ```
-    
-    ↳ 실행 결과
-    
-    ```text
-    망고
-    파인애플
-    바나나
-    ```
-    
-- 향상된 for문으로 리스트를 사용하는 방법
-    
-    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/a28378f2-d75e-45e7-9e04-f587a7f0af51.png)
-    
-    이런 형식의 for 문에서는 리스트로부터 Iterator 객체가 자동으로 얻어지고,
-    그 Iterator 객체를 이용하여 얻은 데이터가 str 변수에 자동으로 대입됩니다.
-    
-
 ### 스택, 큐
 
 - 스택 : 데이터를 넣은 순서의 역순으로만 꺼낼 수 있는 자료 구조
@@ -1219,3 +1166,56 @@ P002 제품코드 제품정보 삭제 성공!!!
     사슴
     호랑이
     ```
+
+
+## Iterator
+
+컬렉션에 저장된 데이터를 탐색, 효율적인 데이터 순차 접근
+
+- 사용 방법
+    1. iterator 메서드를 호출합니다.
+        
+        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/95b9b7cf-75d9-435d-af1f-7fcf8d21c45e.png)
+        
+    2. Iterator 객체에 대해 next 메서드를 호출합니다.
+        
+        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/f98ad96b-79e4-4f4c-a0c8-acaa5e933885.png)
+        
+    3. NoSuchElementException의 발생을 막는 방법
+        
+        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/8b0ce79e-0419-4fdb-910f-48f70adceed9.png)
+        
+    
+    ```java
+    // Iterator의 사용 예
+    import java.util.*;
+    
+    class LinkedListExample3 {
+        public static void main(String[] args) {
+            LinkedList<String> list = new LinkedList<String>();
+            list.add("망고");
+            list.add("파인애플");
+            list.add("바나나");
+            Iterator<String> iterator = list.iterator(); // ★ 리스트에서 Iterator 객체 얻기
+            while (iterator.hasNext()) { // ★ 남은 데이터가 있을 때만 next() 호출 → 예외 방지
+                String str = iterator.next();
+                System.out.println(str);
+            }
+        }
+    }
+    ```
+    
+    ↳ 실행 결과
+    
+    ```text
+    망고
+    파인애플
+    바나나
+    ```
+    
+- 향상된 for문으로 리스트를 사용하는 방법
+    
+    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/a28378f2-d75e-45e7-9e04-f587a7f0af51.png)
+    
+    이런 형식의 for 문에서는 리스트로부터 Iterator 객체가 자동으로 얻어지고,
+    그 Iterator 객체를 이용하여 얻은 데이터가 str 변수에 자동으로 대입됩니다.
