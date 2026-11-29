@@ -64,8 +64,6 @@
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/db01a8a6-b557-42f1-bb08-324da7f68e10.png)
         
 
-> 💡 `ArrayList<String>`처럼 클래스 이름 뒤 꺾쇠(`< >`) 안에 저장할 타입을 적는 문법을 제네릭이라고 하며, 8장 「제네릭」에서 배운다.
-
 ```java
 // ArrayList 클래스의 사용 예
 import java.util.*;
