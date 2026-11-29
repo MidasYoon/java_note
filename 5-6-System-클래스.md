@@ -315,7 +315,7 @@ public class SystemEnvExample {
     
     ![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/6b208889-e42f-48b5-be83-247ba20a25b1.png)
     
-    > 💡 Properties는 키와 값을 문자열 쌍으로 저장하는 클래스이고, Set은 값을 중복 없이 모아 두는 컬렉션이다. 컬렉션은 뒤에서 배운다.
+    > 💡 Properties는 키와 값을 문자열 쌍으로 저장하는 클래스이고, Set은 값을 중복 없이 모아 두는 컬렉션이다. 컬렉션은 11장 「컬렉션 프레임워크」에서 배운다.
     
     ```java
     import java.util.Properties;
