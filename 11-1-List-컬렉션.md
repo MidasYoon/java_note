@@ -1,6 +1,17 @@
 # 11-1. List 컬렉션
 
-![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/a50839b1-68f8-4256-b06a-b3c516bd27a5.png)
+| 기능 | 메서드 | 설명 |
+| --- | --- | --- |
+| 객체 추가 | boolean add(E e) | 주어진 객체를 맨 끝에 추가 |
+|  | void add(int index, E element) | 주어진 인덱스에 객체 추가 |
+|  | E set(int index, E element) | 주어진 인덱스에 저장된 객체를 주어진 객체로 바꿈 |
+| 객체 검색 | boolean contains(Object o) | 주어진 객체가 저장되어 있는지 여부 |
+|  | E get(int index) | 주어진 인덱스에 저장된 객체를 리턴 |
+|  | boolean isEmpty() | 컬렉션이 비어 있는지 조사 |
+|  | int size() | 저장되어 있는 전체 객체 수를 리턴 |
+| 객체 삭제 | void clear() | 저장된 모든 객체를 삭제 |
+|  | E remove(int index) | 주어진 인덱스에 저장된 객체를 삭제 |
+|  | boolean remove(Object o) | 주어진 객체를 삭제 |
 
 ## ArrayList
 
