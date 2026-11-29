@@ -2,7 +2,7 @@
 
 ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/a50839b1-68f8-4256-b06a-b3c516bd27a5.png)
 
-# ArrayList
+## ArrayList
 
 내부 배열에 객체를 저장해서 인덱스로 관리, 가변길이로 사용 가능
 
@@ -629,7 +629,7 @@ public class SungjukEx06 {
 프로그램 종료...
 ```
 
-# LinkedList
+## LinkedList
 
 인접 참조를 링크해서 체인처럼 관리
 
