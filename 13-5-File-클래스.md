@@ -49,16 +49,16 @@ public class FileExample {
         File dir = new File("C:/Temp/Dir");
         File file1 = new File("C:/Temp/file1.txt");
         File file2 = new File("C:/Temp/file2.txt");
-        File file3 = new File(new URI("file:///C:/Temp/file3.txt"));
+        File file3 = new File(new URI("file:///C:/Temp/file3.txt")); // ★ URI로도 File 객체 생성 가능
 
-        if (dir.exists() == false) { dir.mkdirs(); }
+        if (dir.exists() == false) { dir.mkdirs(); } // ★ 없으면 경로상의 모든 디렉토리 생성
         if (file1.exists() == false) { file1.createNewFile(); }
         if (file2.exists() == false) { file2.createNewFile(); }
         if (file3.exists() == false) { file3.createNewFile(); }
 
         File temp = new File("C:/Temp");
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd   a   HH:mm");
-        File[] contents = temp.listFiles();
+        File[] contents = temp.listFiles(); // ★ 디렉토리 안의 파일·디렉토리 목록
         System.out.println("날짜              시간         형태       크기    이름");
         System.out.println("-------------------------------------------------------------------");
         for (File file : contents) {
@@ -90,16 +90,16 @@ public class FileExample {
 ---
 
 ```java
-//현재 디렉토리의 서브디렉토리와 파일 목록을 출력하는 프로그램
+// 현재 디렉토리의 서브디렉토리와 파일 목록을 출력하는 프로그램
 import java.io.*;
 import java.util.*;
 class FileExample1 {
     public static void main(String[] args) {
         File file = new File(".");
-        File[] arr = file.listFiles();
+        File[] arr = file.listFiles(); // ★ 현재 디렉토리(".")의 목록
         for (int cnt = 0; cnt < arr.length; cnt++) {
             String name = arr[cnt].getName();
-            if (arr[cnt].isFile())
+            if (arr[cnt].isFile()) // ★ 파일이면 크기, 디렉토리면 <DIR> 출력
                 System.out.printf("%-25s%7d ", name, arr[cnt].length());
             else
                 System.out.printf("%-25s   <DIR> ", name);
@@ -145,12 +145,13 @@ poem.txt                      81 2026-11-3023:08:58
 ![](13-5-File-%ED%81%B4%EB%9E%98%EC%8A%A4/15c0b205-976d-4927-b5ed-9e311efe7757.png)
 
 ```java
-//임시 파일을 생성해서 사용하는 프로그램
+// 임시 파일을 생성해서 사용하는 프로그램
 import java.io.*;
 class FileExample2 {
     public static void main(String[] args) {
         FileWriter writer = null;
         try {
+            // ★ 현재 디렉토리에 tmp로 시작하는 .txt 임시 파일 생성
             File file = File.createTempFile("tmp", ".txt", new File("."));
             writer = new FileWriter(file);
             writer.write('자');

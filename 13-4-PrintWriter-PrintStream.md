@@ -15,12 +15,10 @@
     ![](13-4-PrintWriter-PrintStream/56f8d98d-0c92-47b2-9722-f0dd47d24fb2.png)
     
     ```java
-    writer.print(12);        // "12"라는 문자열을 출력
-    writer.println(true);        // "true"라는 문자열과 줄바꿈 문자를 출력
-    writer.printf("%d년 %d월 %d일", 2006, 4, 19);
-    // "2006년 4월 19일"이라는 문자열을 출력
-    writer.printf("파이=%4.2f", Math.PI);
-    //"파이=3.14"라는 문자열을 출력
+    writer.print(12); // "12"라는 문자열을 출력
+    writer.println(true); // "true"라는 문자열과 줄바꿈 문자를 출력
+    writer.printf("%d년 %d월 %d일", 2006, 4, 19); // "2006년 4월 19일"이라는 문자열을 출력
+    writer.printf("파이=%4.2f", Math.PI); // "파이=3.14"라는 문자열을 출력
     ```
     
 - 아규먼트 인덱스(argument index)
@@ -28,10 +26,8 @@
     ![](13-4-PrintWriter-PrintStream/2ee0e380-71dc-4b66-a514-99884565a8cc.png)
     
     ```java
-    writer.printf("%1$tY년 %1$tm월 %1$td일", new GregorianCalendar());
-    // 날짜를 "YYYY년 MM월 DD일" 포맷으로 출력
-    writer.printf("%1$d는 16진수로 %1$x.", 100);
-    //"100은 16진수로 64."라는 문자열을 출력
+    writer.printf("%1$tY년 %1$tm월 %1$td일", new GregorianCalendar()); // 날짜를 "YYYY년 MM월 DD일" 포맷으로 출력
+    writer.printf("%1$d는 16진수로 %1$x.", 100); // "100은 16진수로 64."라는 문자열을 출력
     ```
     
 
@@ -43,9 +39,11 @@ class PrintWriterExample1 {
     public static void main(String[] args) {
         PrintWriter writer = null;
         try {
-            writer = new PrintWriter("output.txt");
+            writer = new PrintWriter("output.txt"); // ★ 파일 이름으로 바로 PrintWriter 생성
+            // 비교: 이렇게 BufferedWriter를 연결해서 생성해도 결과는 같음
             //writer = new PrintWriter(new BufferedWriter(new FileWriter("output.txt")));
             writer.println("     *** 성적표 ***     ");
+            // ★ 형식을 지정해 파일에 출력 → 김지영 : 92 87 95 91.3
             writer.printf("%3s :%3d%3d%3d%5.1f%n", "김지영", 92, 87, 95, 91.3f);
             writer.printf("%3s :%3d%3d%3d%5.1f%n", "박현식", 100, 90, 88, 92.7f);
             writer.printf("%3s :%3d%3d%3d%5.1f%n", "최민재", 75, 88, 85, 82.7f);
@@ -89,10 +87,10 @@ import java.io.PrintStream;
 public class PrintStreamExample {
     public static void main(String[] args) throws Exception {
         FileOutputStream fos = new FileOutputStream("print.txt");
-        PrintStream ps = new PrintStream(fos);
+        PrintStream ps = new PrintStream(fos); // ★ 바이트 출력 스트림에 PrintStream 연결
 
         ps.println("[프린터 보조 스트림]");
-        ps.print("마치 ");
+        ps.print("마치 "); // ★ print()는 줄바꿈 없이 출력
         ps.println("프린터가 출력하는 것처럼 ");
         ps.println("데이터를 출력합니다.");
 
@@ -141,7 +139,7 @@ import java.util.Date;
 public class PrintfExample {
     public static void main(String[] args) {
         System.out.printf("상품의 가격:%d원\n", 123);
-        System.out.printf("상품의 가격:%6d원\n", 123);
+        System.out.printf("상품의 가격:%6d원\n", 123); // ★ 6자리, 왼쪽 빈자리 공백 →    123
         System.out.printf("상품의 가격:%-6d원\n", 123);
         System.out.printf("상품의 가격:%06d원\n", 123);
 
@@ -151,6 +149,7 @@ public class PrintfExample {
 
         Date now = new Date();
         System.out.printf("오늘은%tY년%tm월%td일 입니다\n", now, now, now);
+        // ★ 1$: 첫 번째 매개값을 반복해서 사용
         System.out.printf("오늘은%1$tY년%1$tm월%1$td일 입니다\n", now);
         System.out.printf("현재%1$tH시%1$tM분%1$tS초 입니다\n", now);
     }
@@ -180,6 +179,7 @@ import java.util.*;
 class PrintStreamExample1 {
     public static void main(String[] args) {
         System.out.println("     *** 성적표 ***     ");
+        // ★ System.out도 PrintStream 객체라 printf() 사용
         System.out.printf("%3s :%3d%3d%3d%5.1f%n", "김지영", 92, 87, 95, 91.3f);
         System.out.printf("%3s :%3d%3d%3d%5.1f%n", "박현식", 100, 90, 88, 92.7f);
         System.out.printf("%3s :%3d%3d%3d%5.1f%n", "최민재", 75, 88, 85, 82.7f);
