@@ -1,4 +1,4 @@
-# 13-5. File 클래스
+# 13-6. File 클래스
 
 (파일의 내용이 아니라) 파일 자체를 관리하는 클래스
 
@@ -6,17 +6,17 @@
 
 ### File 객체 생성
 
-![](13-5-File-%ED%81%B4%EB%9E%98%EC%8A%A4/ee3efabc-df9f-4e6a-9c9b-355ba0c6f36a.png)
+![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/ee3efabc-df9f-4e6a-9c9b-355ba0c6f36a.png)
 
 ### 파일/디렉토리 정보를 가져오는 메소드 호출
 
-![](13-5-File-%ED%81%B4%EB%9E%98%EC%8A%A4/b6606a82-7a15-4c5d-8199-a7a6c764c605.png)
+![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/b6606a82-7a15-4c5d-8199-a7a6c764c605.png)
 
-![](13-5-File-%ED%81%B4%EB%9E%98%EC%8A%A4/ba17a344-0071-42b7-86d2-1bf2f772b872.png)
+![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/ba17a344-0071-42b7-86d2-1bf2f772b872.png)
 
-![](13-5-File-%ED%81%B4%EB%9E%98%EC%8A%A4/c884cf16-2285-4158-b82e-be58bec0e5d8.png)
+![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/c884cf16-2285-4158-b82e-be58bec0e5d8.png)
 
-![](13-5-File-%ED%81%B4%EB%9E%98%EC%8A%A4/dc5d6dc9-4f57-44bf-84dd-d1fc4e461bee.png)
+![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/dc5d6dc9-4f57-44bf-84dd-d1fc4e461bee.png)
 
 | 리턴 | 메소드 | 설명 |
 | --- | --- | --- |
@@ -134,15 +134,15 @@ poem.txt                      81 2026-11-3023:08:58
 
 ### 파일을 생성하고 삭제하는 메소드
 
-![](13-5-File-%ED%81%B4%EB%9E%98%EC%8A%A4/d333aff6-6a33-4252-a3f0-ecfa8e74a61a.png)
+![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/d333aff6-6a33-4252-a3f0-ecfa8e74a61a.png)
 
 ### 디렉토리를 생성하고 삭제하는 메소드
 
-![](13-5-File-%ED%81%B4%EB%9E%98%EC%8A%A4/a7311fa7-22fc-4462-9a2c-bbaffdaf3b75.png)
+![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/a7311fa7-22fc-4462-9a2c-bbaffdaf3b75.png)
 
 ### 임시 파일을 생성하는 메소드
 
-![](13-5-File-%ED%81%B4%EB%9E%98%EC%8A%A4/15c0b205-976d-4927-b5ed-9e311efe7757.png)
+![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/15c0b205-976d-4927-b5ed-9e311efe7757.png)
 
 ```java
 // 임시 파일을 생성해서 사용하는 프로그램

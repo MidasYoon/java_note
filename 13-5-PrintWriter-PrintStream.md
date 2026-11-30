@@ -1,4 +1,4 @@
-# 13-4. PrintWriter/PrintStream
+# 13-5. PrintWriter/PrintStream
 
 데이터를 포맷해서 파일로 출력하는 클래스
 
@@ -8,11 +8,11 @@
 
 - PrintWriter 객체를 생성
     
-    ![](13-4-PrintWriter-PrintStream/a2c40c0f-d63b-4838-b1a3-59ce26c8af07.png)
+    ![](13-5-PrintWriter-PrintStream/a2c40c0f-d63b-4838-b1a3-59ce26c8af07.png)
     
 - print, println, printf 메소드 호출
     
-    ![](13-4-PrintWriter-PrintStream/56f8d98d-0c92-47b2-9722-f0dd47d24fb2.png)
+    ![](13-5-PrintWriter-PrintStream/56f8d98d-0c92-47b2-9722-f0dd47d24fb2.png)
     
     ```java
     writer.print(12); // "12"라는 문자열을 출력
@@ -23,7 +23,7 @@
     
 - 아규먼트 인덱스(argument index)
     
-    ![](13-4-PrintWriter-PrintStream/2ee0e380-71dc-4b66-a514-99884565a8cc.png)
+    ![](13-5-PrintWriter-PrintStream/2ee0e380-71dc-4b66-a514-99884565a8cc.png)
     
     ```java
     writer.printf("%1$tY년 %1$tm월 %1$td일", new GregorianCalendar()); // 날짜를 "YYYY년 MM월 DD일" 포맷으로 출력
