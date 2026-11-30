@@ -1,0 +1,146 @@
+# 13-4.  PrintWriter/PrintStream
+
+데이터를 포맷해서 파일로 출력하는 클래스
+
+# PrintWriter
+
+### 사용 방법
+
+- PrintWriter 객체를 생성
+    
+    ![](13-4%20PrintWriter%20PrintStream%2040d1d90137a080a49b37e9ff8c7a8f9d/a2c40c0f-d63b-4838-b1a3-59ce26c8af07.png)
+    
+- print, println, printf 메소드 호출
+    
+    ![](13-4%20PrintWriter%20PrintStream%2040d1d90137a080a49b37e9ff8c7a8f9d/56f8d98d-0c92-47b2-9722-f0dd47d24fb2.png)
+    
+    ```java
+    writer.print(12);        // “12”라는 문자열을 출력
+    writer.println(true);        // “true”라는 문자열과 줄바꿈 문자를 출력
+    writer.printf(“%d년 %d월 %d일”, 2006, 4, 19);
+                    // “2006년 4월 19일”이라는 문자열을 출력
+    writer.printf(“파이=%4.2f”, Math.PI);
+                    //“파이=3.14”라는 문자열을 출력
+    ```
+    
+- 아규먼트 인덱스(argument index)
+    
+    ![](13-4%20PrintWriter%20PrintStream%2040d1d90137a080a49b37e9ff8c7a8f9d/2ee0e380-71dc-4b66-a514-99884565a8cc.png)
+    
+    ```java
+    writer.printf(“%1$tY년 %1$tm월 %1$td일”, new GregorianCalendar());
+                    // 날짜를 “YYYY년 MM월 DD일” 포맷으로 출력
+    writer.printf(“%1$d는 16진수로 %1$x.”, 100);
+                    //“100은 16진수로 64.”라는 문자열을 출력
+    ```
+    
+
+```java
+import java.io.*;
+import java.util.*;
+
+class PrintWriterExample1 {
+    public static void main(String args[]) {
+        PrintWriter writer = null;
+        try {
+            writer = new PrintWriter("output.txt");
+				    //writer = new PrintWriter(new BufferedWriter(new FileWriter("test1.txt")));
+            writer.println("     *** 성적표 ***     ");
+            writer.printf("%3s :%3d%3d%3d%5.1f%n", "김지영", 92, 87, 95, 91.3f);
+            writer.printf("%3s :%3d%3d%3d%5.1f%n", "박현식", 100, 90, 88, 92.7f);
+            writer.printf("%3s :%3d%3d%3d%5.1f%n", "최민재", 75, 88, 85, 82.7f);
+            writer.printf("작성일자 :%1$tY년%1$tm월%1$td일", new GregorianCalendar());
+		        System.out.println("파일에 기록되었습니다.");
+        } catch (IOException ioe) {
+            System.out.print("파일로 출력할 수 없습니다.");
+        } finally {
+            try { writer.close(); } catch (Exception e) {      }
+        }
+    }
+}
+```
+
+# PrintStream 클래스
+
+System.out.println, System.out.print, System.out.printf 메소드가 속하는 클래스
+
+```java
+import java.io.FileOutputStream;
+import java.io.PrintStream;
+
+public class PrintStreamExample {
+    public static void main(String[] args) throws Exception {
+        FileOutputStream fos = new FileOutputStream("C:/Temp/file.txt");
+        PrintStream ps = new PrintStream(fos);
+
+        ps.println("[프린터 보조 스트림]");
+        ps.print("마치 ");
+        ps.println("프린터가 출력하는 것처럼 ");
+        ps.println("데이터를 출력합니다.");
+
+        ps.flush();    ps.close();    fos.close();
+    }
+}
+```
+
+- printf() 메서드
+    
+    
+    | 형식화된 문자 |  | 설명 | 출력 형태 |
+    | --- | --- | --- | --- |
+    | 정수 | %d | 정수 | 123 |
+    |  | %6d | 6자리 정수. 왼쪽 빈자리 공백 | ___123 |
+    |  | %-6d | 6자리 정수. 오른쪽 빈자리 공백 | 123___ |
+    |  | %06d | 6자리 정수. 왼쪽 빈자리 0 채움 | 000123 |
+    | 실수 | %10.2f | 소수점 이상 7자리, 소수점 이하 2자리. 왼쪽 빈자리 공백 | ____123.45 |
+    |  | %-10.2f | 소수점 이상 7자리, 소수점 이하 2자리. 오른쪽 빈자리 공백 | 123.45____ |
+    |  | %010.2f | 소수점 이상 7자리, 소수점 이하 2자리. 왼쪽 빈자리 0 채움 | 0000123.45 |
+    | 문자열 | %s | 문자열 | abc |
+    |  | %6s | 6자리 문자열. 왼쪽 빈자리 공백 | ___abc |
+    |  | %-6s | 6자리 문자열. 오른쪽 빈자리 공백 | abc___ |
+    | 날짜 | %tY | 4자리 년 | 2010 |
+    |  | %ty | 2자리 년 | 10 |
+    |  | %ttm | 2자리 월 | 01 |
+    |  | %td | 2자리 일 | 06 |
+    |  | %tH | 2자리 시(0~23) | 08 |
+    |  | %tI | 시(0~12) | 8 |
+    |  | %tM | 2자리 분 | 06 |
+    |  | %tS | 2자리 초 | 24 |
+    | 특수
+    문자 | \t | 탭(tab) |  |
+    |  | \n | 줄바꿈 |  |
+    |  | %% | % | % |
+
+```java
+import java.util.Date;
+public class PrintfExample {
+    public static void main(String[] args) {
+        System.out.printf("상품의 가격:%d원\n", 123);
+        System.out.printf("상품의 가격:%6d원\n", 123);
+        System.out.printf("상품의 가격:%-6d원\n", 123);
+        System.out.printf("상품의 가격:%06d원\n", 123);
+
+        System.out.printf("반지름이%d인 원의 넓이:%10.2f\n", 10, Math.PI*10*10);
+
+        System.out.printf("%6d |%-10s |%10s\n", 1, "홍길동", "도적");
+
+        Date now = new Date();
+        System.out.printf("오늘은%tY년%tm월%td일 입니다\n", now, now, now);
+        System.out.printf("오늘은%1$tY년%1$tm월%1$td일 입니다\n", now);
+        System.out.printf("현재%1$tH시%1$tM분%1$tS초 입니다\n", now);
+    }
+}
+```
+
+```java
+import java.util.*;
+class PrintStreamExample1 {
+    public static void main(String args[]) {
+        System.out.println("     *** 성적표 ***     ");
+        System.out.printf("%3s :%3d%3d%3d%5.1f%n", "김지영", 92, 87, 95, 91.3f);
+        System.out.printf("%3s :%3d%3d%3d%5.1f%n", "박현식", 100, 90, 88, 92.7f);
+        System.out.printf("%3s :%3d%3d%3d%5.1f%n", "최민재", 75, 88, 85, 82.7f);
+        System.out.printf("작성일자 :%1$tY년%1$tm월%1$td일", new GregorianCalendar());
+    }
+}
+```
