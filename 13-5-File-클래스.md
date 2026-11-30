@@ -18,8 +18,9 @@
 
 ![](13-5-File-%ED%81%B4%EB%9E%98%EC%8A%A4/dc5d6dc9-4f57-44bf-84dd-d1fc4e461bee.png)
 
-| boolean | canExecute() | 실행할 수 있는 파일인지 여부 |
+| 리턴 | 메소드 | 설명 |
 | --- | --- | --- |
+| boolean | canExecute() | 실행할 수 있는 파일인지 여부 |
 | boolean | canRead() | 읽을 수 있는 파일인지 여부 |
 | boolean | canWrite() | 수정 및 저장할 수 있는 파일인지 여부 |
 | boolean | exist() | 디렉토리 또는 파일이 파일 시스템에 존재하는지 여부 |
@@ -33,11 +34,9 @@
 | long | lastModified() | 마지막 수정 날짜 및 시간을 리턴 |
 | long | length() | 파일의 크기를 리턴 |
 | String[] | list() | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 전부를 String 배열로 리턴 |
-| String[] | list
-(FilenameFilter Filter) | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 중에 FilenameFilter에 맞는 것만 String 배열로 리턴 |
+| String[] | list(FilenameFilter Filter) | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 중에 FilenameFilter에 맞는 것만 String 배열로 리턴 |
 | File[] | listFiles() | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 전부를 File 배열로 리턴 |
-| File[] | listFiles
-(FilenameFilter filter) | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 중에 FilenameFilter에 맞는 것만 File 배열로 리턴 |
+| File[] | listFiles(FilenameFilter filter) | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 중에 FilenameFilter에 맞는 것만 File 배열로 리턴 |
 
 ```java
 import java.io.File;
@@ -47,24 +46,24 @@ import java.util.Date;
 
 public class FileExample {
     public static void main(String[] args) throws Exception {
-        File dir = new File("C:/Users/SNU/Desktop/Dir");
-        File file1 = new File("C:/Users/SNU/Desktop/file1.txt");
-        File file2 = new File("C:/Users/SNU/Desktop/file2.txt");
-        File file3 = new File(new URI("file:///C:/Users/SNU/Desktop/file3.txt"));
+        File dir = new File("C:/Temp/Dir");
+        File file1 = new File("C:/Temp/file1.txt");
+        File file2 = new File("C:/Temp/file2.txt");
+        File file3 = new File(new URI("file:///C:/Temp/file3.txt"));
 
-        if(dir.exists() == false) {  dir.mkdirs();  }
-        if(file1.exists() == false) {  file1.createNewFile();  }
-        if(file2.exists() == false) {  file2.createNewFile();  }
-        if(file3.exists() == false) {  file3.createNewFile();  }
+        if (dir.exists() == false) { dir.mkdirs(); }
+        if (file1.exists() == false) { file1.createNewFile(); }
+        if (file2.exists() == false) { file2.createNewFile(); }
+        if (file3.exists() == false) { file3.createNewFile(); }
 
         File temp = new File("C:/Temp");
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd   a   HH:mm");
         File[] contents = temp.listFiles();
         System.out.println("날짜              시간         형태       크기    이름");
-		    System.out.println("-------------------------------------------------------------------");
-        for(File file : contents) {
+        System.out.println("-------------------------------------------------------------------");
+        for (File file : contents) {
             System.out.print(sdf.format(new Date(file.lastModified())));
-            if(file.isDirectory()) {
+            if (file.isDirectory()) {
                 System.out.print("\t<DIR>\t\t\t" + file.getName());
             } else {
                 System.out.print("\t\t\t" + file.length() + "\t" + file.getName());
@@ -80,10 +79,10 @@ public class FileExample {
 import java.io.*;
 import java.util.*;
 class FileExample1 {
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         File file = new File(".");
-        File arr[] = file.listFiles();
-        for (int cnt = 0; cnt < arr.length cnt++) {
+        File[] arr = file.listFiles();
+        for (int cnt = 0; cnt < arr.length; cnt++) {
             String name = arr[cnt].getName();
             if (arr[cnt].isFile())
                 System.out.printf("%-25s%7d ", name, arr[cnt].length());
@@ -100,8 +99,9 @@ class FileExample1 {
 
 ## 파일/디렉토리 생성/삭제하기
 
-| boolean | createNewFile() | 새로운 파일을 생성 |
+| 리턴 | 메소드 | 설명 |
 | --- | --- | --- |
+| boolean | createNewFile() | 새로운 파일을 생성 |
 | boolean | mkdir() | 새로운 디렉토리를 생성 |
 | boolean | mkdirs() | 경로상에 없는 모든 디렉토리를 생성 |
 | boolean | delete() | 파일 또는 디렉토리 삭제 |
@@ -122,23 +122,19 @@ class FileExample1 {
 //임시 파일을 생성해서 사용하는 프로그램
 import java.io.*;
 class FileExample2 {
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         FileWriter writer = null;
         try {
-            File file = File.createTempFile("tmp", ".txt", new File("C:\\temp"));
+            File file = File.createTempFile("tmp", ".txt", new File("."));
             writer = new FileWriter(file);
             writer.write('자');
             writer.write('바');
-        }
-        catch (IOException ioe) {
+        } catch (IOException ioe) {
             System.out.println("임시 파일에 쓸 수 없습니다.");
-        }
-        finally {
-           try {
-               writer.close();
-           }
-           catch (Exception e) {
-           }
+        } finally {
+            try {
+                writer.close();
+            } catch (Exception e) {}
         }
     }
 }
