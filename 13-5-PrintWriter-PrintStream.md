@@ -10,7 +10,7 @@
     
     ![](13-5-PrintWriter-PrintStream/a2c40c0f-d63b-4838-b1a3-59ce26c8af07.png)
     
-- print, println, printf 메소드 호출
+- print, println, printf 메서드 호출
     
     ![](13-5-PrintWriter-PrintStream/56f8d98d-0c92-47b2-9722-f0dd47d24fb2.png)
     
@@ -78,7 +78,7 @@ class PrintWriterExample1 {
 
 ## PrintStream 클래스
 
-System.out.println, System.out.print, System.out.printf 메소드가 속하는 클래스
+System.out.println, System.out.print, System.out.printf 메서드가 속하는 클래스
 
 ```java
 import java.io.FileOutputStream;
