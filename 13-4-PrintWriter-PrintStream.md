@@ -1,8 +1,8 @@
-# 13-4.  PrintWriter/PrintStream
+# 13-4. PrintWriter/PrintStream
 
 데이터를 포맷해서 파일로 출력하는 클래스
 
-# PrintWriter
+## PrintWriter
 
 ### 사용 방법
 
@@ -60,7 +60,7 @@ class PrintWriterExample1 {
 }
 ```
 
-# PrintStream 클래스
+## PrintStream 클래스
 
 System.out.println, System.out.print, System.out.printf 메소드가 속하는 클래스
 
