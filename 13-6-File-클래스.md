@@ -23,7 +23,7 @@
 | boolean | canExecute() | 실행할 수 있는 파일인지 여부 |
 | boolean | canRead() | 읽을 수 있는 파일인지 여부 |
 | boolean | canWrite() | 수정 및 저장할 수 있는 파일인지 여부 |
-| boolean | exist() | 디렉토리 또는 파일이 파일 시스템에 존재하는지 여부 |
+| boolean | exists() | 디렉토리 또는 파일이 파일 시스템에 존재하는지 여부 |
 | String | getName() | 파일의 이름을 리턴 |
 | String | getParent() | 부모 디렉토리를 리턴 |
 | File | getParentFile() | 부모 디렉토리를 File 객체로 생성 후 리턴 |
