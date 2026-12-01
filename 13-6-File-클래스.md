@@ -10,22 +10,6 @@
 
 ### 파일/디렉토리 정보를 가져오는 메서드 호출
 
-![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/b6606a82-7a15-4c5d-8199-a7a6c764c605.png)
-
-![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/ba17a344-0071-42b7-86d2-1bf2f772b872.png)
-
-```java
-String name = file.getName(); // 이름을 리턴
-long size = file.length(); // 크기를 리턴
-long time = file.lastModified(); // 최종 수정일시를 리턴
-boolean readMode = file.canRead(); // 읽기 가능 여부를 리턴
-boolean writeMode = file.canWrite(); // 쓰기 가능 여부를 리턴
-boolean hiddenMode = file.isHidden(); // 숨김 여부를 리턴
-String parent = file.getParent(); // 부모 디렉토리 경로명을 리턴
-```
-
-![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/dc5d6dc9-4f57-44bf-84dd-d1fc4e461bee.png)
-
 | 리턴 | 메서드 | 설명 |
 | --- | --- | --- |
 | boolean | canExecute() | 실행할 수 있는 파일인지 여부 |
@@ -33,7 +17,7 @@ String parent = file.getParent(); // 부모 디렉토리 경로명을 리턴
 | boolean | canWrite() | 수정 및 저장할 수 있는 파일인지 여부 |
 | boolean | exists() | 디렉토리 또는 파일이 파일 시스템에 존재하는지 여부 |
 | String | getName() | 파일의 이름을 리턴 |
-| String | getParent() | 부모 디렉토리를 리턴 |
+| String | getParent() | 부모 디렉토리의 경로를 문자열로 리턴 |
 | File | getParentFile() | 부모 디렉토리를 File 객체로 생성 후 리턴 |
 | String | getPath() | 전체 경로를 리턴 |
 | boolean | isDirectory() | 디렉토리인지 여부 |
@@ -42,7 +26,7 @@ String parent = file.getParent(); // 부모 디렉토리 경로명을 리턴
 | long | lastModified() | 마지막 수정 날짜 및 시간을 리턴 |
 | long | length() | 파일의 크기를 리턴 |
 | String[] | list() | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 전부를 String 배열로 리턴 |
-| String[] | list(FilenameFilter Filter) | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 중에 FilenameFilter에 맞는 것만 String 배열로 리턴 |
+| String[] | list(FilenameFilter filter) | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 중에 FilenameFilter에 맞는 것만 String 배열로 리턴 |
 | File[] | listFiles() | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 전부를 File 배열로 리턴 |
 | File[] | listFiles(FilenameFilter filter) | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 중에 FilenameFilter에 맞는 것만 File 배열로 리턴 |
 
