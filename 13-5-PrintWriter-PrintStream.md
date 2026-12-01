@@ -12,22 +12,23 @@
     
 - print, println, printf 메서드 호출
     
-    ![](13-5-PrintWriter-PrintStream/56f8d98d-0c92-47b2-9722-f0dd47d24fb2.png)
-    
     ```java
     writer.print(12); // "12"라는 문자열을 출력
+    writer.print(10000L); // "10000"이라는 문자열을 출력
+    
+    writer.println(1.5); // "1.5"라는 문자열과 줄바꿈 문자를 출력
     writer.println(true); // "true"라는 문자열과 줄바꿈 문자를 출력
+    
     writer.printf("%d년 %d월 %d일", 2006, 4, 19); // "2006년 4월 19일"이라는 문자열을 출력
     writer.printf("파이=%4.2f", Math.PI); // "파이=3.14"라는 문자열을 출력
     ```
     
 - 아규먼트 인덱스(argument index)
     
-    ![](13-5-PrintWriter-PrintStream/2ee0e380-71dc-4b66-a514-99884565a8cc.png)
-    
     ```java
     writer.printf("%1$tY년 %1$tm월 %1$td일", new GregorianCalendar()); // 날짜를 "YYYY년 MM월 DD일" 포맷으로 출력
     writer.printf("%1$d는 16진수로 %1$x.", 100); // "100은 16진수로 64."라는 문자열을 출력
+    writer.printf("%2$d년 %3$d월 %1$d일", 1, 1919, 3); // "1919년 3월 1일"이라는 문자열을 출력
     ```
     
 

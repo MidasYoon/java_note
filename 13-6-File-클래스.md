@@ -14,7 +14,15 @@
 
 ![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/ba17a344-0071-42b7-86d2-1bf2f772b872.png)
 
-![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/c884cf16-2285-4158-b82e-be58bec0e5d8.png)
+```java
+String name = file.getName(); // 이름을 리턴
+long size = file.length(); // 크기를 리턴
+long time = file.lastModified(); // 최종 수정일시를 리턴
+boolean readMode = file.canRead(); // 읽기 가능 여부를 리턴
+boolean writeMode = file.canWrite(); // 쓰기 가능 여부를 리턴
+boolean hiddenMode = file.isHidden(); // 숨김 여부를 리턴
+String parent = file.getParent(); // 부모 디렉토리 경로명을 리턴
+```
 
 ![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/dc5d6dc9-4f57-44bf-84dd-d1fc4e461bee.png)
 
