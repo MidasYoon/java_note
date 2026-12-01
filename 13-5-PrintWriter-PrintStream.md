@@ -23,7 +23,7 @@
     writer.printf("파이=%4.2f", Math.PI); // "파이=3.14"라는 문자열을 출력
     ```
     
-- 아규먼트 인덱스(argument index)
+- 매개값 인덱스(argument index)
     
     ```java
     writer.printf("%1$tY년 %1$tm월 %1$td일", new GregorianCalendar()); // 날짜를 "YYYY년 MM월 DD일" 포맷으로 출력
