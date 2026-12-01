@@ -259,7 +259,286 @@ ccc⏎
 리스트가 비었다.
 ```
 
-연습문제 소스
+## LinkedList
+
+인접 참조를 링크해서 체인처럼 관리
+
+### 기본적인 사용 방법
+
+ArrayList 클래스와 동일
+
+- LinkedList 객체 생성
+    
+    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/201b930a-c784-474d-9d25-1c5a950999e3.png)
+    
+- 데이터 추가
+    
+    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/142c24cc-efbc-4fc1-a4e4-7de7f14462d8.png)
+    
+    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/0c80fe15-53a8-40dd-9527-9f1ca003ed93.png)
+    
+    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/5fb6723e-3291-4624-a44c-0f1007ec9766.png)
+    
+- 데이터를 중간에 삽입
+    
+    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/a5f1ca7b-8ae0-49ee-9ad5-5341e56c01d9.png)
+    
+- 데이터 가져오기
+    
+    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/0f1b4bc3-9c51-48b6-b29d-a6ad5c6c0349.png)
+    
+- 데이터 삭제
+    
+    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/a5e25dd7-47a5-4953-8fb8-1b27a464ec6d.png)
+    
+
+```java
+// LinkedList의 사용 예
+import java.util.*;
+
+class LinkedListExample1 {
+    public static void main(String[] args) {
+        LinkedList<String> list = new LinkedList<String>(); // ★ 사용 방법은 ArrayList와 같음
+        list.add("포도");
+        list.add("딸기");
+        list.add("복숭아");
+        int num = list.size();
+        for (int cnt = 0; cnt < num; cnt++) {
+            String str = list.get(cnt);
+            System.out.println(str);
+        }
+    }
+}
+```
+
+↳ 실행 결과
+
+```text
+포도
+딸기
+복숭아
+```
+
+---
+
+```java
+// LinkedList에 데이터를 삽입/수정/삭제하는 예
+import java.util.*;
+
+class LinkedListExample2 {
+    public static void main(String[] args) {
+        LinkedList<String> list = new LinkedList<String>();
+        list.add("포도");
+        list.add("딸기");
+        list.add("복숭아");
+        list.add(2, "키위"); // ★ 중간 삽입: 앞뒤 링크만 바꾸므로 데이터 이동이 없음
+        list.set(0, "오렌지");
+        list.remove(1);
+        list.remove("키위");
+        int num = list.size();
+        for (int cnt = 0; cnt < num; cnt++) {
+            String str = list.get(cnt);
+            System.out.println(str);
+        }
+    }
+}
+```
+
+↳ 실행 결과
+
+```text
+오렌지
+복숭아
+```
+
+---
+
+```java
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+
+public class LinkedListExample {
+    public static void main(String[] args) {
+        List<String> list1 = new ArrayList<String>();
+        List<String> list2 = new LinkedList<String>();
+
+        long startTime;
+        long endTime;
+
+        startTime = System.nanoTime();
+        for (int i = 0; i < 10000; i++) {
+            list1.add(0, String.valueOf(i)); // ★ ArrayList: 맨 앞 삽입마다 기존 데이터를 한 칸씩 뒤로 이동
+        }
+
+        endTime = System.nanoTime();
+        System.out.println("ArrayList 걸린시간: " + (endTime - startTime) + " ns");
+
+        startTime = System.nanoTime();
+        for (int i = 0; i < 10000; i++) {
+            list2.add(0, String.valueOf(i)); // ★ LinkedList: 링크만 연결하므로 더 빠름
+        }
+        endTime = System.nanoTime();
+        System.out.println("LinkedList 걸린시간: " + (endTime - startTime) + " ns");
+    }
+}
+```
+
+↳ 실행 결과
+
+```text
+ArrayList 걸린시간: 5292700 ns
+LinkedList 걸린시간: 1556000 ns
+```
+
+> 실행할 때마다 값이 달라질 수 있음
+
+### 스택, 큐
+
+- 스택 : 데이터를 넣은 순서의 역순으로만 꺼낼 수 있는 자료 구조
+    
+    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/578c5517-7e79-45c0-8021-99fc20c23fe4.png)
+    
+    1. 스택 생성
+        
+        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/2d0bba65-9197-4e71-9fd4-85d0337b690d.png)
+        
+    2. 데이터 넣기
+        
+        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/ec5b0bee-b192-4a31-a6d2-14dc3514d9a1.png)
+        
+    3. 데이터를 삭제하지 않고 꺼내기
+        
+        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/3441f46d-feb3-4e37-a96e-745159ebecf5.png)
+        
+    
+    ```java
+    // LinkedList 클래스를 스택으로 사용하는 예
+    import java.util.*;
+    
+    class StackExample1 {
+        public static void main(String[] args) {
+            LinkedList<Integer> stack = new LinkedList<Integer>();
+            stack.addLast(12); // ★ 데이터를 맨 뒤(스택의 꼭대기)에 넣기
+            stack.addLast(59);
+            stack.addLast(7);
+            // push로 넣었으면 pop으로, addLast로 넣었으면 removeLast로 꺼낸다. (push()·pop()도 LinkedList의 스택용 메서드)
+            while (!stack.isEmpty()) {
+                Integer num = stack.removeLast(); // ★ 마지막에 넣은 데이터부터 꺼냄 → 7, 59, 12
+                System.out.println(num);
+            }
+        }
+    }
+    ```
+    
+    ↳ 실행 결과
+    
+    ```text
+    7
+    59
+    12
+    ```
+    
+- 큐 : 데이터를 넣은 순서와 같은 순서로만 꺼낼 수 있는 자료구조
+    
+    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/6351c704-91ad-405a-9089-dbcd5bb15a71.png)
+    
+    1. 큐 생성
+        
+        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/b177ab93-5548-4bed-be7b-c9c23d2d7bd2.png)
+        
+    2. 데이터 넣기
+        
+        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/ae483330-0699-4678-9fc2-b6082f00adba.png)
+        
+    3. 데이터 꺼내기
+        
+        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/99126c08-5175-48a4-963a-a62eff133eff.png)
+        
+        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/54074cba-11bc-41cd-b910-bc5333242dac.png)
+        
+    
+    ```java
+    // LinkedList 클래스를 큐로 사용하는 예
+    import java.util.*;
+    
+    class QueueExample1 {
+        public static void main(String[] args) {
+            LinkedList<String> queue = new LinkedList<String>();
+            queue.offer("토끼"); // ★ 데이터를 큐의 맨 뒤에 넣기
+            queue.offer("사슴");
+            queue.offer("호랑이");
+            while (!queue.isEmpty()) {
+                String str = queue.poll(); // ★ 먼저 넣은 데이터부터 꺼냄 → 토끼, 사슴, 호랑이
+                System.out.println(str);
+            }
+        }
+    }
+    ```
+    
+    ↳ 실행 결과
+    
+    ```text
+    토끼
+    사슴
+    호랑이
+    ```
+
+## Iterator
+
+컬렉션에 저장된 데이터를 탐색, 효율적인 데이터 순차 접근
+
+- 사용 방법
+    1. iterator 메서드를 호출합니다.
+        
+        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/95b9b7cf-75d9-435d-af1f-7fcf8d21c45e.png)
+        
+    2. Iterator 객체에 대해 next 메서드를 호출합니다.
+        
+        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/f98ad96b-79e4-4f4c-a0c8-acaa5e933885.png)
+        
+    3. NoSuchElementException의 발생을 막는 방법
+        
+        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/8b0ce79e-0419-4fdb-910f-48f70adceed9.png)
+        
+    
+    ```java
+    // Iterator의 사용 예
+    import java.util.*;
+    
+    class LinkedListExample3 {
+        public static void main(String[] args) {
+            LinkedList<String> list = new LinkedList<String>();
+            list.add("망고");
+            list.add("파인애플");
+            list.add("바나나");
+            Iterator<String> iterator = list.iterator(); // ★ 리스트에서 Iterator 객체 얻기
+            while (iterator.hasNext()) { // ★ 남은 데이터가 있을 때만 next() 호출 → 예외 방지
+                String str = iterator.next();
+                System.out.println(str);
+            }
+        }
+    }
+    ```
+    
+    ↳ 실행 결과
+    
+    ```text
+    망고
+    파인애플
+    바나나
+    ```
+    
+- 향상된 for문으로 리스트를 사용하는 방법
+    
+    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/a28378f2-d75e-45e7-9e04-f587a7f0af51.png)
+    
+    이런 형식의 for 문에서는 리스트로부터 Iterator 객체가 자동으로 얻어지고,
+    그 Iterator 객체를 이용하여 얻은 데이터가 str 변수에 자동으로 대입됩니다.
+
+## 연습문제
+
+성적 처리 시리즈 ③ — 이전과 달라진 점: 배열 대신 ArrayList에 Sungjuk을 저장하고(SungjukEx05), 메뉴로 입력·출력·조회·수정·삭제한다(SungjukEx06).
 
 ```java
 // 파일: Sungjuk.java
@@ -642,141 +921,7 @@ public class SungjukEx06 {
 프로그램 종료...
 ```
 
-## LinkedList
-
-인접 참조를 링크해서 체인처럼 관리
-
-### 기본적인 사용 방법
-
-ArrayList 클래스와 동일
-
-- LinkedList 객체 생성
-    
-    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/201b930a-c784-474d-9d25-1c5a950999e3.png)
-    
-- 데이터 추가
-    
-    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/142c24cc-efbc-4fc1-a4e4-7de7f14462d8.png)
-    
-    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/0c80fe15-53a8-40dd-9527-9f1ca003ed93.png)
-    
-    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/5fb6723e-3291-4624-a44c-0f1007ec9766.png)
-    
-- 데이터를 중간에 삽입
-    
-    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/a5f1ca7b-8ae0-49ee-9ad5-5341e56c01d9.png)
-    
-- 데이터 가져오기
-    
-    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/0f1b4bc3-9c51-48b6-b29d-a6ad5c6c0349.png)
-    
-- 데이터 삭제
-    
-    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/a5e25dd7-47a5-4953-8fb8-1b27a464ec6d.png)
-    
-
-```java
-// LinkedList의 사용 예
-import java.util.*;
-
-class LinkedListExample1 {
-    public static void main(String[] args) {
-        LinkedList<String> list = new LinkedList<String>(); // ★ 사용 방법은 ArrayList와 같음
-        list.add("포도");
-        list.add("딸기");
-        list.add("복숭아");
-        int num = list.size();
-        for (int cnt = 0; cnt < num; cnt++) {
-            String str = list.get(cnt);
-            System.out.println(str);
-        }
-    }
-}
-```
-
-↳ 실행 결과
-
-```text
-포도
-딸기
-복숭아
-```
-
 ---
-
-```java
-// LinkedList에 데이터를 삽입/수정/삭제하는 예
-import java.util.*;
-
-class LinkedListExample2 {
-    public static void main(String[] args) {
-        LinkedList<String> list = new LinkedList<String>();
-        list.add("포도");
-        list.add("딸기");
-        list.add("복숭아");
-        list.add(2, "키위"); // ★ 중간 삽입: 앞뒤 링크만 바꾸므로 데이터 이동이 없음
-        list.set(0, "오렌지");
-        list.remove(1);
-        list.remove("키위");
-        int num = list.size();
-        for (int cnt = 0; cnt < num; cnt++) {
-            String str = list.get(cnt);
-            System.out.println(str);
-        }
-    }
-}
-```
-
-↳ 실행 결과
-
-```text
-오렌지
-복숭아
-```
-
----
-
-```java
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-
-public class LinkedListExample {
-    public static void main(String[] args) {
-        List<String> list1 = new ArrayList<String>();
-        List<String> list2 = new LinkedList<String>();
-
-        long startTime;
-        long endTime;
-
-        startTime = System.nanoTime();
-        for (int i = 0; i < 10000; i++) {
-            list1.add(0, String.valueOf(i)); // ★ ArrayList: 맨 앞 삽입마다 기존 데이터를 한 칸씩 뒤로 이동
-        }
-
-        endTime = System.nanoTime();
-        System.out.println("ArrayList 걸린시간: " + (endTime - startTime) + " ns");
-
-        startTime = System.nanoTime();
-        for (int i = 0; i < 10000; i++) {
-            list2.add(0, String.valueOf(i)); // ★ LinkedList: 링크만 연결하므로 더 빠름
-        }
-        endTime = System.nanoTime();
-        System.out.println("LinkedList 걸린시간: " + (endTime - startTime) + " ns");
-    }
-}
-```
-
-↳ 실행 결과
-
-```text
-ArrayList 걸린시간: 5292700 ns
-LinkedList 걸린시간: 1556000 ns
-```
-
-> 실행할 때마다 값이 달라질 수 있음
-
-연습문제 소스
 
 ```java
 // 파일: Panmae.java
@@ -1073,147 +1218,3 @@ P002 제품코드 제품정보 삭제 성공!!!
 
 프로그램 종료...
 ```
-
-### 스택, 큐
-
-- 스택 : 데이터를 넣은 순서의 역순으로만 꺼낼 수 있는 자료 구조
-    
-    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/578c5517-7e79-45c0-8021-99fc20c23fe4.png)
-    
-    1. 스택 생성
-        
-        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/2d0bba65-9197-4e71-9fd4-85d0337b690d.png)
-        
-    2. 데이터 넣기
-        
-        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/ec5b0bee-b192-4a31-a6d2-14dc3514d9a1.png)
-        
-    3. 데이터를 삭제하지 않고 꺼내기
-        
-        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/3441f46d-feb3-4e37-a96e-745159ebecf5.png)
-        
-    
-    ```java
-    // LinkedList 클래스를 스택으로 사용하는 예
-    import java.util.*;
-    
-    class StackExample1 {
-        public static void main(String[] args) {
-            LinkedList<Integer> stack = new LinkedList<Integer>();
-            stack.addLast(12); // ★ 데이터를 맨 뒤(스택의 꼭대기)에 넣기
-            stack.addLast(59);
-            stack.addLast(7);
-            // push로 넣었으면 pop으로, addLast로 넣었으면 removeLast로 꺼낸다. (push()·pop()도 LinkedList의 스택용 메서드)
-            while (!stack.isEmpty()) {
-                Integer num = stack.removeLast(); // ★ 마지막에 넣은 데이터부터 꺼냄 → 7, 59, 12
-                System.out.println(num);
-            }
-        }
-    }
-    ```
-    
-    ↳ 실행 결과
-    
-    ```text
-    7
-    59
-    12
-    ```
-    
-- 큐 : 데이터를 넣은 순서와 같은 순서로만 꺼낼 수 있는 자료구조
-    
-    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/6351c704-91ad-405a-9089-dbcd5bb15a71.png)
-    
-    1. 큐 생성
-        
-        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/b177ab93-5548-4bed-be7b-c9c23d2d7bd2.png)
-        
-    2. 데이터 넣기
-        
-        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/ae483330-0699-4678-9fc2-b6082f00adba.png)
-        
-    3. 데이터 꺼내기
-        
-        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/99126c08-5175-48a4-963a-a62eff133eff.png)
-        
-        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/54074cba-11bc-41cd-b910-bc5333242dac.png)
-        
-    
-    ```java
-    // LinkedList 클래스를 큐로 사용하는 예
-    import java.util.*;
-    
-    class QueueExample1 {
-        public static void main(String[] args) {
-            LinkedList<String> queue = new LinkedList<String>();
-            queue.offer("토끼"); // ★ 데이터를 큐의 맨 뒤에 넣기
-            queue.offer("사슴");
-            queue.offer("호랑이");
-            while (!queue.isEmpty()) {
-                String str = queue.poll(); // ★ 먼저 넣은 데이터부터 꺼냄 → 토끼, 사슴, 호랑이
-                System.out.println(str);
-            }
-        }
-    }
-    ```
-    
-    ↳ 실행 결과
-    
-    ```text
-    토끼
-    사슴
-    호랑이
-    ```
-
-
-## Iterator
-
-컬렉션에 저장된 데이터를 탐색, 효율적인 데이터 순차 접근
-
-- 사용 방법
-    1. iterator 메서드를 호출합니다.
-        
-        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/95b9b7cf-75d9-435d-af1f-7fcf8d21c45e.png)
-        
-    2. Iterator 객체에 대해 next 메서드를 호출합니다.
-        
-        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/f98ad96b-79e4-4f4c-a0c8-acaa5e933885.png)
-        
-    3. NoSuchElementException의 발생을 막는 방법
-        
-        ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/8b0ce79e-0419-4fdb-910f-48f70adceed9.png)
-        
-    
-    ```java
-    // Iterator의 사용 예
-    import java.util.*;
-    
-    class LinkedListExample3 {
-        public static void main(String[] args) {
-            LinkedList<String> list = new LinkedList<String>();
-            list.add("망고");
-            list.add("파인애플");
-            list.add("바나나");
-            Iterator<String> iterator = list.iterator(); // ★ 리스트에서 Iterator 객체 얻기
-            while (iterator.hasNext()) { // ★ 남은 데이터가 있을 때만 next() 호출 → 예외 방지
-                String str = iterator.next();
-                System.out.println(str);
-            }
-        }
-    }
-    ```
-    
-    ↳ 실행 결과
-    
-    ```text
-    망고
-    파인애플
-    바나나
-    ```
-    
-- 향상된 for문으로 리스트를 사용하는 방법
-    
-    ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/a28378f2-d75e-45e7-9e04-f587a7f0af51.png)
-    
-    이런 형식의 for 문에서는 리스트로부터 Iterator 객체가 자동으로 얻어지고,
-    그 Iterator 객체를 이용하여 얻은 데이터가 str 변수에 자동으로 대입됩니다.

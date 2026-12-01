@@ -220,58 +220,6 @@
     ```
     
 
-연습문제 소스
-
-```java
-class SungjukExample {
-    public static void main(String[] args) {
-        Sungjuk obj1 = new Sungjuk("A001", "이기자", 88, 88, 88);
-        Sungjuk obj2 = new Sungjuk("A001", "이기자", 88, 88, 88);
-        if (obj1.equals(obj2))
-            System.out.println("같음");
-        else
-            System.out.println("다름");
-    }
-}
-
-public class Sungjuk {
-    String hakbun, irum;
-    int kor, eng, math, tot;
-    double avg;
-    String grade;
-
-    Sungjuk(String hakbun, String irum, int kor, int eng, int math) {
-        this.hakbun = hakbun;
-        this.irum = irum;
-        this.kor = kor;
-        this.eng = eng;
-        this.math = math;
-    }
-
-    // 재정의된 equals() 메서드
-    public boolean equals(Object obj) {
-        if (!(obj instanceof Sungjuk)) {
-            return false;
-        }
-        Sungjuk sung = (Sungjuk) obj;
-        // ★ 학번·이름·점수가 모두 같으면 true → 서로 다른 객체지만 "같음"
-        if (hakbun.equals(sung.hakbun) && irum.equals(sung.irum)
-                && kor == sung.kor && eng == sung.eng
-                && math == sung.math) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-}
-```
-
-↳ 실행 결과
-
-```text
-같음
-```
-
 ### clone 메서드
 
 객체를 복사하는 메서드, 클래스의 복제 가능 여부는 Cloneable 인터페이스의 구현 여부로 결정됨
@@ -1031,4 +979,58 @@ public class ToStringExample {
 홍길동
 null
 이름이 없습니다.
+```
+
+## 연습문제
+
+성적 처리 시리즈 ② — 4-2와 달라진 점: 상속 없이 생성자로 값을 받는 Sungjuk에 equals()를 재정의해, 내용이 같은 두 객체를 같다고 판단한다.
+
+```java
+class SungjukExample {
+    public static void main(String[] args) {
+        Sungjuk obj1 = new Sungjuk("A001", "이기자", 88, 88, 88);
+        Sungjuk obj2 = new Sungjuk("A001", "이기자", 88, 88, 88);
+        if (obj1.equals(obj2))
+            System.out.println("같음");
+        else
+            System.out.println("다름");
+    }
+}
+
+public class Sungjuk {
+    String hakbun, irum;
+    int kor, eng, math, tot;
+    double avg;
+    String grade;
+
+    Sungjuk(String hakbun, String irum, int kor, int eng, int math) {
+        this.hakbun = hakbun;
+        this.irum = irum;
+        this.kor = kor;
+        this.eng = eng;
+        this.math = math;
+    }
+
+    // 재정의된 equals() 메서드
+    public boolean equals(Object obj) {
+        if (!(obj instanceof Sungjuk)) {
+            return false;
+        }
+        Sungjuk sung = (Sungjuk) obj;
+        // ★ 학번·이름·점수가 모두 같으면 true → 서로 다른 객체지만 "같음"
+        if (hakbun.equals(sung.hakbun) && irum.equals(sung.irum)
+                && kor == sung.kor && eng == sung.eng
+                && math == sung.math) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+}
+```
+
+↳ 실행 결과
+
+```text
+같음
 ```
