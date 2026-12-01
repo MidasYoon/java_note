@@ -57,7 +57,7 @@ public class FileExample {
         File dir = new File("C:/Temp/Dir");
         File file1 = new File("C:/Temp/file1.txt");
         File file2 = new File("C:/Temp/file2.txt");
-        File file3 = new File(new URI("file:///C:/Temp/file3.txt")); // ★ URI로도 File 객체 생성 가능
+        File file3 = new File(new URI("file:///C:/Temp/file3.txt")); // ★ 파일 경로를 URI 객체로 생성해서 매개값으로 제공해도 됨
 
         if (dir.exists() == false) { dir.mkdirs(); } // ★ 없으면 경로상의 모든 디렉토리 생성
         if (file1.exists() == false) { file1.createNewFile(); }
