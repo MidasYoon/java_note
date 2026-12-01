@@ -114,7 +114,7 @@ class FileExample1 {
             long time = arr[cnt].lastModified();
             GregorianCalendar calendar = new GregorianCalendar();
             calendar.setTimeInMillis(time);
-            System.out.printf("%1$tF%1$tT%n", calendar);
+            System.out.printf("%1$tF %1$tT%n", calendar);
         }
     }
 }
@@ -123,10 +123,10 @@ class FileExample1 {
 ↳ 실행 결과 (abc.txt, poem.txt, Dir 폴더가 있는 폴더에서 실행 시)
 
 ```text
-abc.txt                        3 2026-11-3023:08:58
-Dir                         <DIR> 2026-11-3023:08:58
-FileExample1.class          1403 2026-11-3023:08:58
-poem.txt                      81 2026-11-3023:08:58
+abc.txt                        3 2026-12-01 22:11:21
+Dir                         <DIR> 2026-12-01 22:11:21
+FileExample1.class          1120 2026-12-01 22:11:21
+poem.txt                      81 2026-12-01 22:11:21
 ```
 
 > 폴더 내용과 실행 시각에 따라 결과가 달라짐
