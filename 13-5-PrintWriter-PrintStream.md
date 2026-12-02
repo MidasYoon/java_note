@@ -27,7 +27,7 @@
     
     ```java
     writer.printf("%1$tY년 %1$tm월 %1$td일", new GregorianCalendar()); // 날짜를 "YYYY년 MM월 DD일" 포맷으로 출력
-    writer.printf("%1$d는 16진수로 %1$x.", 100); // "100은 16진수로 64."라는 문자열을 출력
+    writer.printf("%1$d는 16진수로 %1$x.", 100); // "100는 16진수로 64."라는 문자열을 출력
     writer.printf("%2$d년 %3$d월 %1$d일", 1, 1919, 3); // "1919년 3월 1일"이라는 문자열을 출력
     ```
     

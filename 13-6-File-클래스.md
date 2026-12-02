@@ -19,7 +19,7 @@
 | String | getName() | 파일의 이름을 리턴 |
 | String | getParent() | 부모 디렉토리의 경로를 문자열로 리턴 |
 | File | getParentFile() | 부모 디렉토리를 File 객체로 생성 후 리턴 |
-| String | getPath() | 전체 경로를 리턴 |
+| String | getPath() | File 객체를 만들 때 준 경로를 리턴(전체 경로는 getAbsolutePath()) |
 | boolean | isDirectory() | 디렉토리인지 여부 |
 | boolean | isFile() | 파일인지 여부 |
 | boolean | isHidden() | 숨김 파일인지 여부 |
@@ -49,7 +49,7 @@ public class FileExample {
         if (file3.exists() == false) { file3.createNewFile(); }
 
         File temp = new File("C:/Temp");
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd   a   HH:mm");
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd   a   hh:mm");
         File[] contents = temp.listFiles(); // ★ 디렉토리 안의 파일·디렉토리 목록
         System.out.println("날짜              시간         형태       크기    이름");
         System.out.println("-------------------------------------------------------------------");
@@ -71,10 +71,10 @@ public class FileExample {
 ```text
 날짜              시간         형태       크기    이름
 -------------------------------------------------------------------
-2026-11-30   오후   23:08 <DIR>                   Dir
-2026-11-30   오후   23:08                 0       file1.txt
-2026-11-30   오후   23:08                 0       file2.txt
-2026-11-30   오후   23:08                 0       file3.txt
+2026-11-30   오후   11:08 <DIR>                   Dir
+2026-11-30   오후   11:08                 0       file1.txt
+2026-11-30   오후   11:08                 0       file2.txt
+2026-11-30   오후   11:08                 0       file3.txt
 ```
 
 > 실행할 때마다 값이 달라질 수 있음
