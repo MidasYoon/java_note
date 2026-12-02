@@ -539,7 +539,7 @@ LinkedList 걸린시간: 1556000 ns
 
 ## 연습문제
 
-성적 처리 시리즈 ③ — 이전과 달라진 점: 배열 대신 ArrayList에 Sungjuk을 저장하고(SungjukEx05), 메뉴로 입력·출력·조회·수정·삭제한다(SungjukEx06).
+성적 처리 시리즈 ④ — 이전과 달라진 점: 배열 대신 ArrayList에 Sungjuk을 저장하고(SungjukEx05), 메뉴로 입력·출력·조회·수정·삭제한다(SungjukEx06).
 
 ```java
 // 파일: Sungjuk.java
@@ -923,6 +923,8 @@ public class SungjukEx06 {
 ```
 
 ---
+
+판매 관리 — 3-2와 달라진 점: 객체 배열 대신 LinkedList에 Panmae를 저장하고, 메뉴로 입력·출력·조회·수정·삭제한다.
 
 ```java
 // 파일: Panmae.java
