@@ -22,45 +22,44 @@
 - ArrayList 객체 생성
     - 먼저 리스트에 저장할 데이터의 타입을 정한다.
     - 그 타입을 타입 파라미터(참조 타입만 가능)로 삼아서 ArrayList 객체를 생성한다.
-    - 내부 배열의 기본 용량은 10이며, 공간이 모자라면 자동으로 늘어남
     
     ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/61920ccd-aaec-463b-b67b-6db54cd5cd2a.png)
     
 - 데이터 추가
-    - 차례대로 추가 : add(데이터)로 맨 끝에 차례대로 저장, 타입 파라미터와 맞는 데이터만 넣을 수 있음
+    - 차례대로 추가
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/bcbd1c1b-150f-4ff0-aed9-1fc62dbcc525.png)
         
-    - 데이터 중간에 삽입 : add(인덱스, 데이터)로 그 위치에 넣고, 뒤의 데이터는 한 칸씩 밀림
+    - 데이터 중간에 삽입
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/bb5155b7-e8c6-4c40-bccd-f0605cfc100e.png)
         
 - 데이터 가져오기
-    - 데이터 가져오기 : get(인덱스)로 그 위치의 데이터를 리턴
+    - 데이터 가져오기
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/00c70cc2-076b-43a3-a41c-8edd385df852.png)
         
-    - 데이터의 수 가져오기 : size()로 저장된 데이터의 수를 리턴
+    - 데이터의 수 가져오기
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/7c92e535-6823-4e7f-a417-c97814e10ecf.png)
         
 - 데이터 교체/삭제
-    - 기존 데이터 교체 : set(인덱스, 데이터)로 그 위치의 데이터를 바꿈
+    - 기존 데이터 교체
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/db842851-c252-4924-b51d-029248ee88bb.png)
         
-    - 데이터 삭제 : remove(인덱스) 또는 remove(데이터)로 삭제, 뒤의 데이터는 한 칸씩 앞으로 당겨짐
+    - 데이터 삭제
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/bf062962-c35b-45fc-94d8-e8e3c985160f.png)
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/ef4e37a0-0955-421e-aaea-d25fff02cb75.png)
         
 - 데이터 검색
-    - 데이터 검색 : indexOf(데이터)로 처음 찾은 위치를 리턴(없으면 -1)
+    - 데이터 검색 : 찾는 데이터가 없으면 -1을 리턴
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/e9b8aff3-0436-47b5-a43d-980135cf7c94.png)
         
-    - 데이터를 뒤에서부터 검색 : lastIndexOf(데이터)로 마지막으로 찾은 위치를 리턴
+    - 데이터를 뒤에서부터 검색
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/db01a8a6-b557-42f1-bb08-324da7f68e10.png)
         
@@ -268,11 +267,11 @@ ccc⏎
 
 ArrayList 클래스와 동일
 
-- LinkedList 객체 생성 : ArrayList와 달리 생성할 때 데이터 저장 공간(배열)을 미리 만들지 않음
+- LinkedList 객체 생성
     
     ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/201b930a-c784-474d-9d25-1c5a950999e3.png)
     
-- 데이터 추가 : add(데이터)를 호출할 때마다 마지막 데이터와 서로 가리키는 링크로 연결되어 저장됨
+- 데이터 추가
     
     ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/142c24cc-efbc-4fc1-a4e4-7de7f14462d8.png)
     
@@ -280,15 +279,15 @@ ArrayList 클래스와 동일
     
     ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/5fb6723e-3291-4624-a44c-0f1007ec9766.png)
     
-- 데이터를 중간에 삽입 : 넣을 위치의 링크를 끊고 새 데이터와 링크를 다시 연결함(뒤의 데이터를 옮기지 않음)
+- 데이터를 중간에 삽입
     
     ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/a5f1ca7b-8ae0-49ee-9ad5-5341e56c01d9.png)
     
-- 데이터 가져오기 : get(인덱스)는 첫 데이터부터 링크를 따라가며 찾으므로, 데이터를 차례로 읽을 때는 아래 「Iterator」가 더 효율적임
+- 데이터 가져오기 : 데이터를 차례로 읽을 때는 아래 「Iterator」가 더 효율적임
     
     ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/0f1b4bc3-9c51-48b6-b29d-a6ad5c6c0349.png)
     
-- 데이터 삭제 : 삭제할 데이터 양쪽의 링크를 끊고 앞뒤 데이터를 직접 연결함
+- 데이터 삭제
     
     ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/a5e25dd7-47a5-4953-8fb8-1b27a464ec6d.png)
     
@@ -400,15 +399,15 @@ LinkedList 걸린시간: 1556000 ns
     
     ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/578c5517-7e79-45c0-8021-99fc20c23fe4.png)
     
-    1. 스택 생성 : LinkedList 객체를 만들어 스택으로 사용
+    1. 스택 생성
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/2d0bba65-9197-4e71-9fd4-85d0337b690d.png)
         
-    2. 데이터 넣기 : addLast(데이터)로 스택의 맨 위(마지막)에 차례대로 넣음
+    2. 데이터 넣기
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/ec5b0bee-b192-4a31-a6d2-14dc3514d9a1.png)
         
-    3. 데이터를 삭제하지 않고 꺼내기 : getLast()로 맨 위 데이터를 리턴(삭제하면서 꺼낼 때는 removeLast())
+    3. 데이터를 삭제하지 않고 꺼내기 : 삭제하면서 꺼낼 때는 removeLast()
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/3441f46d-feb3-4e37-a96e-745159ebecf5.png)
         
@@ -444,15 +443,15 @@ LinkedList 걸린시간: 1556000 ns
     
     ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/6351c704-91ad-405a-9089-dbcd5bb15a71.png)
     
-    1. 큐 생성 : LinkedList 객체를 만들어 큐로 사용
+    1. 큐 생성
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/b177ab93-5548-4bed-be7b-c9c23d2d7bd2.png)
         
-    2. 데이터 넣기 : offer(데이터)로 큐의 맨 뒤에 넣음
+    2. 데이터 넣기
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/ae483330-0699-4678-9fc2-b6082f00adba.png)
         
-    3. 데이터 꺼내기 : poll()은 맨 앞 데이터를 꺼내면서 삭제하고, peek()은 삭제하지 않고 리턴만 함
+    3. 데이터 꺼내기 : 삭제하지 않고 맨 앞 데이터만 볼 때는 peek()
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/99126c08-5175-48a4-963a-a62eff133eff.png)
         
@@ -490,15 +489,15 @@ LinkedList 걸린시간: 1556000 ns
 컬렉션에 저장된 데이터를 탐색, 효율적인 데이터 순차 접근
 
 - 사용 방법
-    1. iterator() 메서드를 호출해 Iterator 객체를 얻음
+    1. iterator() 메서드를 호출
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/95b9b7cf-75d9-435d-af1f-7fcf8d21c45e.png)
         
-    2. Iterator 객체의 next() 메서드로 데이터를 하나씩 읽음, 더 읽을 데이터가 없으면 NoSuchElementException 발생
+    2. Iterator 객체의 next() 메서드를 호출
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/f98ad96b-79e4-4f4c-a0c8-acaa5e933885.png)
         
-    3. NoSuchElementException의 발생을 막는 방법 : hasNext()가 true인 동안만 next()를 호출
+    3. NoSuchElementException의 발생을 막는 방법
         
         ![](11-1-List-%EC%BB%AC%EB%A0%89%EC%85%98/8b0ce79e-0419-4fdb-910f-48f70adceed9.png)
         
