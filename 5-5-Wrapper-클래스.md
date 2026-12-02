@@ -1,8 +1,8 @@
 # 5-5. Wrapper 클래스
 
-프리미티브 타입의 데이터를 감싸는 역할을 하는 클래스
+기본 타입의 데이터를 감싸는 역할을 하는 클래스
 
-| 클래스 이름 | 해당 프리미티브 타입 |
+| 클래스 이름 | 해당 기본 타입 |
 | --- | --- |
 | Byte | byte |
 | Short | short |
@@ -76,7 +76,7 @@ int num = obj.intValue(); // Unboxing
         ```
         
         ```java
-        // Wrapper 클래스의 문자열 파라미터를 받는 생성자 사용 예
+        // Wrapper 클래스의 문자열을 매개값으로 받는 생성자 사용 예
         class WrapperExample2 {
             public static void main(String[] args) {
                 int total = 0;
@@ -131,7 +131,7 @@ int num = obj.intValue(); // Unboxing
     ---
     
     ```java
-    // Wrapper 클래스의 문자열 파라미터를 받는 생성자 사용 예
+    // Wrapper 클래스의 문자열을 매개값으로 받는 생성자 사용 예
     class WrapperExample2 {
         public static void main(String[] args) {
             int total = 0;
@@ -153,7 +153,7 @@ int num = obj.intValue(); // Unboxing
 
 ### Wrapper 클래스의 정적 메서드와 상수
 
-- 프리미티브 타입의 비트 패턴을 문자열로 리턴하는 메서드
+- 기본 타입의 비트 패턴을 문자열로 리턴하는 메서드
     
     ```java
     String str1 = Integer.toBinaryString(9); // "1001"을 리턴
@@ -161,7 +161,7 @@ int num = obj.intValue(); // Unboxing
     String str2 = Long.toBinaryString(100000000L);
     ```
     
-- 부동소수점수와 똑같은 비트 패턴을 갖는 정수를 리턴하는 메서드
+- 부동 소수점수와 똑같은 비트 패턴을 갖는 정수를 리턴하는 메서드
     
     ```java
     // 1.5f와 똑같은 비트 패턴의 int 값을 리턴
@@ -170,7 +170,7 @@ int num = obj.intValue(); // Unboxing
     long num2 = Double.doubleToRawLongBits(1.0005);
     ```
     
-- 문자열을 프리미티브 타입으로 바꾸는 메서드
+- 문자열을 기본 타입으로 바꾸는 메서드
     
     ![](5-5-Wrapper-%ED%81%B4%EB%9E%98%EC%8A%A4/c2d3c6b7-d6c3-472a-a2ce-ae5b9aa2b00a.png)
     
@@ -251,8 +251,8 @@ int num = obj.intValue(); // Unboxing
 
 ### 자동 Boxing과 자동 Unboxing
 
-- 자동 Boxing : 래퍼 객체를 써야할 자리에 프리미티브 값을 썼을 때 일어나는 래퍼 객체로의 자동 변환
-- 자동 Unboxing : 프리미티브 값을 써야할 자리에 래퍼 객체를 썼을 때 일어나는 프리미티브 값으로의 자동 변환
+- 자동 Boxing : 래퍼 객체를 써야할 자리에 기본 타입 값을 썼을 때 일어나는 래퍼 객체로의 자동 변환
+- 자동 Unboxing : 기본 타입 값을 써야할 자리에 래퍼 객체를 썼을 때 일어나는 기본 타입 값으로의 자동 변환
 
 ```java
 // 자동 Unboxing이 일어나는 경우

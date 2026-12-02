@@ -23,7 +23,7 @@
             Object obj = new Object();
             GoodsStock obj1 = new GoodsStock("57293", 100);
     
-            System.out.println(file.toString()); // ★ File, Date는 toString()을 재정의해 경로·날짜를 반환
+            System.out.println(file.toString()); // ★ File, Date는 toString()을 재정의해 경로·날짜를 리턴
             System.out.println(date.toString());
             System.out.println(obj.toString()); // ★ 재정의하지 않으면 "클래스명@16진수해시코드"
             System.out.println(obj1.toString());
@@ -70,7 +70,7 @@
             this.goodsCode = goodsCode;
             this.stockNum = stockNum;
         }
-        public String toString() { // ★ Object의 toString()을 재정의해 상품 정보 문자열을 반환
+        public String toString() { // ★ Object의 toString()을 재정의해 상품 정보 문자열을 리턴
             String str = "상품코드:" + goodsCode + " 재고수량:" + stockNum;
             return str;
         }
@@ -602,9 +602,9 @@ class ObjectExample9 {
         String name = cls.getName();
         System.out.println("클래스 이름: " + name);
 
-        Class superCls = cls.getSuperclass(); // ★ 따로 상속하지 않으면 슈퍼클래스는 java.lang.Object
+        Class superCls = cls.getSuperclass(); // ★ 따로 상속하지 않으면 부모 클래스는 java.lang.Object
         String superName = superCls.getName();
-        System.out.println("슈퍼클래스 이름: " + superName);
+        System.out.println("부모 클래스 이름: " + superName);
 
         Field[] field = cls.getDeclaredFields();
         System.out.println("필드: ");
@@ -634,7 +634,7 @@ class Rectangle {
 
 ```text
 클래스 이름: Rectangle
-슈퍼클래스 이름: java.lang.Object
+부모 클래스 이름: java.lang.Object
 필드: 
    int Rectangle.width
    int Rectangle.height
@@ -723,7 +723,7 @@ class Rectangle {
 
 ## Objects 클래스
 
-| 리턴 타입 | 메서드(매개 변수) | 설명 |
+| 리턴 타입 | 메서드(매개변수) | 설명 |
 | --- | --- | --- |
 | int | compare(T a, T b, Comparator c) | 두 객체 a와 b를 Comparator를 사용해서 비교 |
 | boolean | deepEquals(Object a, Object b) | 두 객체의 깊은 비교(배열의 항목까지 비교) |

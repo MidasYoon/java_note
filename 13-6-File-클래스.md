@@ -2,33 +2,33 @@
 
 (파일의 내용이 아니라) 파일 자체를 관리하는 클래스
 
-## 파일/디렉토리 정보 가져오기
+## 파일/디렉터리 정보 가져오기
 
 ### File 객체 생성
 
 ![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/ee3efabc-df9f-4e6a-9c9b-355ba0c6f36a.png)
 
-### 파일/디렉토리 정보를 가져오는 메서드 호출
+### 파일/디렉터리 정보를 가져오는 메서드 호출
 
 | 리턴 | 메서드 | 설명 |
 | --- | --- | --- |
 | boolean | canExecute() | 실행할 수 있는 파일인지 여부 |
 | boolean | canRead() | 읽을 수 있는 파일인지 여부 |
 | boolean | canWrite() | 수정 및 저장할 수 있는 파일인지 여부 |
-| boolean | exists() | 디렉토리 또는 파일이 파일 시스템에 존재하는지 여부 |
+| boolean | exists() | 디렉터리 또는 파일이 파일 시스템에 존재하는지 여부 |
 | String | getName() | 파일의 이름을 리턴 |
-| String | getParent() | 부모 디렉토리의 경로를 문자열로 리턴 |
-| File | getParentFile() | 부모 디렉토리를 File 객체로 생성 후 리턴 |
+| String | getParent() | 부모 디렉터리의 경로를 문자열로 리턴 |
+| File | getParentFile() | 부모 디렉터리를 File 객체로 생성 후 리턴 |
 | String | getPath() | File 객체를 만들 때 준 경로를 리턴(전체 경로는 getAbsolutePath()) |
-| boolean | isDirectory() | 디렉토리인지 여부 |
+| boolean | isDirectory() | 디렉터리인지 여부 |
 | boolean | isFile() | 파일인지 여부 |
 | boolean | isHidden() | 숨김 파일인지 여부 |
 | long | lastModified() | 마지막 수정 날짜 및 시간을 리턴 |
 | long | length() | 파일의 크기를 리턴 |
-| String[] | list() | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 전부를 String 배열로 리턴 |
-| String[] | list(FilenameFilter filter) | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 중에 FilenameFilter에 맞는 것만 String 배열로 리턴 |
-| File[] | listFiles() | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 전부를 File 배열로 리턴 |
-| File[] | listFiles(FilenameFilter filter) | 디렉토리에 포함된 파일 및 서브 디렉토리 목록 중에 FilenameFilter에 맞는 것만 File 배열로 리턴 |
+| String[] | list() | 디렉터리에 포함된 파일 및 서브 디렉터리 목록 전부를 String 배열로 리턴 |
+| String[] | list(FilenameFilter filter) | 디렉터리에 포함된 파일 및 서브 디렉터리 목록 중에 FilenameFilter에 맞는 것만 String 배열로 리턴 |
+| File[] | listFiles() | 디렉터리에 포함된 파일 및 서브 디렉터리 목록 전부를 File 배열로 리턴 |
+| File[] | listFiles(FilenameFilter filter) | 디렉터리에 포함된 파일 및 서브 디렉터리 목록 중에 FilenameFilter에 맞는 것만 File 배열로 리턴 |
 
 ```java
 import java.io.File;
@@ -43,14 +43,14 @@ public class FileExample {
         File file2 = new File("C:/Temp/file2.txt");
         File file3 = new File(new URI("file:///C:/Temp/file3.txt")); // ★ 파일 경로를 URI 객체로 생성해서 매개값으로 제공해도 됨
 
-        if (dir.exists() == false) { dir.mkdirs(); } // ★ 없으면 경로상의 모든 디렉토리 생성
+        if (dir.exists() == false) { dir.mkdirs(); } // ★ 없으면 경로상의 모든 디렉터리 생성
         if (file1.exists() == false) { file1.createNewFile(); }
         if (file2.exists() == false) { file2.createNewFile(); }
         if (file3.exists() == false) { file3.createNewFile(); }
 
         File temp = new File("C:/Temp");
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd   a   hh:mm");
-        File[] contents = temp.listFiles(); // ★ 디렉토리 안의 파일·디렉토리 목록
+        File[] contents = temp.listFiles(); // ★ 디렉터리 안의 파일·디렉터리 목록
         System.out.println("날짜              시간         형태       크기    이름");
         System.out.println("-------------------------------------------------------------------");
         for (File file : contents) {
@@ -82,16 +82,16 @@ public class FileExample {
 ---
 
 ```java
-// 현재 디렉토리의 서브디렉토리와 파일 목록을 출력하는 프로그램
+// 현재 디렉터리의 서브디렉터리와 파일 목록을 출력하는 프로그램
 import java.io.*;
 import java.util.*;
 class FileExample1 {
     public static void main(String[] args) {
         File file = new File(".");
-        File[] arr = file.listFiles(); // ★ 현재 디렉토리(".")의 목록
+        File[] arr = file.listFiles(); // ★ 현재 디렉터리(".")의 목록
         for (int cnt = 0; cnt < arr.length; cnt++) {
             String name = arr[cnt].getName();
-            if (arr[cnt].isFile()) // ★ 파일이면 크기, 디렉토리면 <DIR> 출력
+            if (arr[cnt].isFile()) // ★ 파일이면 크기, 디렉터리면 <DIR> 출력
                 System.out.printf("%-25s%7d ", name, arr[cnt].length());
             else
                 System.out.printf("%-25s   <DIR> ", name);
@@ -115,20 +115,20 @@ poem.txt                      81 2026-12-01 22:11:21
 
 > 폴더 내용과 실행 시각에 따라 결과가 달라짐
 
-## 파일/디렉토리 생성/삭제하기
+## 파일/디렉터리 생성/삭제하기
 
 | 리턴 | 메서드 | 설명 |
 | --- | --- | --- |
 | boolean | createNewFile() | 새로운 파일을 생성 |
-| boolean | mkdir() | 새로운 디렉토리를 생성 |
-| boolean | mkdirs() | 경로상에 없는 모든 디렉토리를 생성 |
-| boolean | delete() | 파일 또는 디렉토리 삭제 |
+| boolean | mkdir() | 새로운 디렉터리를 생성 |
+| boolean | mkdirs() | 경로상에 없는 모든 디렉터리를 생성 |
+| boolean | delete() | 파일 또는 디렉터리 삭제 |
 
 ### 파일을 생성하고 삭제하는 메서드
 
 ![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/d333aff6-6a33-4252-a3f0-ecfa8e74a61a.png)
 
-### 디렉토리를 생성하고 삭제하는 메서드
+### 디렉터리를 생성하고 삭제하는 메서드
 
 ![](13-6-File-%ED%81%B4%EB%9E%98%EC%8A%A4/a7311fa7-22fc-4462-9a2c-bbaffdaf3b75.png)
 
@@ -143,7 +143,7 @@ class FileExample2 {
     public static void main(String[] args) {
         FileWriter writer = null;
         try {
-            // ★ 현재 디렉토리에 tmp로 시작하는 .txt 임시 파일 생성
+            // ★ 현재 디렉터리에 tmp로 시작하는 .txt 임시 파일 생성
             File file = File.createTempFile("tmp", ".txt", new File("."));
             writer = new FileWriter(file);
             writer.write('자');

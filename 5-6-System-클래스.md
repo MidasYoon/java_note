@@ -43,7 +43,7 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
                     new InputStreamReader(System.in);
             try {
                 while (true) {
-                    char ch = (char) reader.read(); // ★ read()는 입력된 문자 하나를 읽어 문자 코드(int)로 반환
+                    char ch = (char) reader.read(); // ★ read()는 입력된 문자 하나를 읽어 문자 코드(int)로 리턴
                     System.out.println("입력된 문자: " + ch);
                     if (ch == '.')
                         break;
@@ -120,7 +120,7 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
             byte[] datas = new byte[100];
     
             System.out.print("이름: ");
-            int nameBytes = is.read(datas); // ★ 입력된 바이트들을 배열에 담고, 읽은 바이트 수를 반환
+            int nameBytes = is.read(datas); // ★ 입력된 바이트들을 배열에 담고, 읽은 바이트 수를 리턴
             String name = new String(datas, 0, nameBytes - 2); // ★ 끝의 Enter(\r\n) 2바이트를 빼고 문자열로 변환
     
             System.out.print("하고 싶은 말: ");
@@ -178,7 +178,7 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
 
 ### System.out 필드
 
-표준 출력 필드 (타입은 PrintStream, OutputStream의 서브서브클래스)
+표준 출력 필드 (타입은 PrintStream, OutputStream의 자식 클래스(FilterOutputStream)의 자식 클래스)
 
 - 모니터로 출력을 하는 방법 : System.out 필드에 대해 println, print, printf 메서드를 호출
     
@@ -300,8 +300,8 @@ public class SystemEnvExample {
 | os.name | Operating system name | Windows 10 |
 | file.separator | File separator ("/" on UNIX) | \ |
 | user.name | 사용자의 이름 | 사용자계정 |
-| user.home | 사용자의 홈 디렉토리 | C:\Users\사용자계정 |
-| user.dir | 사용자가 현재 작업 중인 디렉토리 경로 | 다양 |
+| user.home | 사용자의 홈 디렉터리 | C:\Users\사용자계정 |
+| user.dir | 사용자가 현재 작업 중인 디렉터리 경로 | 다양 |
 
 - 모든 시스템 프로퍼티 한꺼번에 읽기
     - System.getProperties 메서드를 호출해서 Properties 객체를 얻음
@@ -328,7 +328,7 @@ public class SystemEnvExample {
     
             System.out.println("운영체제 이름: " + osName);
             System.out.println("사용자 이름: " + userName);
-            System.out.println("사용자 홈디렉토리: " + userHome);
+            System.out.println("사용자 홈디렉터리: " + userHome);
     
             // 여기부터는 모든 시스템 프로퍼티를 한꺼번에 읽어 출력 (Properties, Set은 위 💡 참고)
             System.out.println("---------------------------------");
@@ -350,7 +350,7 @@ public class SystemEnvExample {
     ```text
     운영체제 이름: Windows 10
     사용자 이름: 사용자
-    사용자 홈디렉토리: C:\Users\사용자
+    사용자 홈디렉터리: C:\Users\사용자
     ---------------------------------
      [ key ]  value
     ---------------------------------
