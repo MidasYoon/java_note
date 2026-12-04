@@ -97,7 +97,7 @@
     ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/7afff882-0b7c-4a1a-b8a3-ff694042a923.png)
     
 
-- 실습 준비 : 이 장의 예제는 MySQL(MariaDB)의 malldb 데이터베이스를 사용한다. 예제를 실행하기 전에 아래 SQL로 데이터베이스와 테이블을 만들어 둔다. goodsinfo는 앞 절 「데이터베이스에 대하여」에서 만든 상품 정보 테이블이고, member는 「연습문제 소스」의 Statement·PreparedStatement·CallableStatement 예제에서 쓴다.
+- 실습 준비 : 이 장의 예제는 MySQL(MariaDB)의 malldb 데이터베이스를 사용한다. 예제를 실행하기 전에 아래 SQL로 데이터베이스와 테이블을 만들어 둔다. goodsinfo는 앞 절 「데이터베이스에 대하여」에서 만든 상품 정보 테이블이고, member는 아래 「Statement의 종류」 절의 예제에서 쓴다.
     
     ```sql
     CREATE DATABASE malldb CHARACTER SET utf8mb4;
@@ -127,7 +127,7 @@
     insert into member values ('1003', '이영희', '대구', '010-3333-3333');
     ```
     
-    > 💡 성적 처리 예제의 sungjuk 테이블과 CallableStatement 예제의 저장 프로시저는 각 예제 바로 앞의 SQL로 만든다. 예제를 실행하려면 MySQL Connector/J의 jar 파일(예: mysql-connector-java-8.0.27.jar)을 클래스패스에 추가해야 한다.
+    > 💡 연습문제(성적 처리)의 sungjuk 테이블과 CallableStatement 예제의 저장 프로시저는 각 예제 바로 앞의 SQL로 만든다. 예제를 실행하려면 MySQL Connector/J의 jar 파일(예: mysql-connector-java-8.0.27.jar)을 클래스패스에 추가해야 한다.
 
 ```java
 // JDBC 드라이버를 로드하고 데이터베이스에 연결하는 프로그램
@@ -412,9 +412,13 @@ class JDBCExample4 {
 
 > 💡 같은 인자로 한 번 더 실행하면 상품코드 10006이 이미 있어서 기본 키(primary key)가 겹치므로 `Duplicate entry '10006' for key 'PRIMARY'`가 출력되고 행이 추가되지 않는다. 다시 실행하려면 다른 상품코드를 쓰거나 `delete from goodsinfo where code='10006';`으로 지운 뒤 실행한다.
 
-## 연습문제 소스
+## Statement의 종류
+
+같은 member 테이블을 조회·입력·수정·삭제하는 작업을 Statement, PreparedStatement, CallableStatement로 각각 해 보고 차이를 비교한다.
 
 ### Statement
+
+- Statement : 값을 `+`와 따옴표로 SQL 문자열에 이어 붙여 실행한다. 앞 절에서 goodsinfo 테이블에 쓴 방식과 같다.
 
 ```java
 import java.sql.*;
@@ -1221,7 +1225,9 @@ hakbun  name    addr    phone
 1003    이영희     대구      010-3333-3333
 ```
 
----
+## 연습문제
+
+성적 처리 시리즈 ⑦ — 13-4와 달라진 점: 성적을 파일 대신 데이터베이스(malldb의 sungjuk 테이블)에 저장하고, PreparedStatement로 입력·출력·조회·수정·삭제한다(SungjukJDBCEx). 이어서 같은 기능을 창 화면으로 만들고 막대그래프도 그린다(GUIJDBCSungjuk).
 
 ```sql
 create table sungjuk (
