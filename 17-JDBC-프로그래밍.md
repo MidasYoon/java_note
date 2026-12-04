@@ -2193,4 +2193,12 @@ sql : update sungjuk set kor = ?, eng = ?, math = ?, tot = ?, avg = ?, grade = ?
 데이터베이스 삭제 성공!
 ```
 
-> 성적표와 그래프는 콘솔이 아니라 창에 표시됨
+> 성적표와 그래프는 콘솔이 아니라 창에 표시됨(아래 그림)
+
+↳ 실행 화면 (0001 홍길동 90 80 70 추가 → 조회 후)
+
+![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/gui-sungjuk-select.png)
+
+↳ 실행 화면 (95 85 75로 수정 → 표에서 행 선택 → 그래프 클릭 후)
+
+![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/gui-sungjuk-graph.png)
