@@ -417,7 +417,6 @@ class JDBCExample4 {
 ### Statement
 
 ```java
-import java.io.*;
 import java.sql.*;
 
 public class SelectExam {
@@ -1241,11 +1240,8 @@ create table sungjuk (
 // 파일: Sungjuk.java
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
-import java.io.Serializable;
-import java.util.Scanner;
 
-public class Sungjuk implements Serializable {
-    private static final long serialVersionUID = 1L;
+public class Sungjuk {
     String hakbun, irum;
     int kor, eng, math, tot;
     double avg;
@@ -1313,8 +1309,6 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Scanner;
 
 public class SungjukJDBCEx {
     static BufferedReader in = new BufferedReader(
@@ -1365,14 +1359,14 @@ public class SungjukJDBCEx {
     static Connection getConnection() {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            conn = DriverManager.getConnection(
+            return DriverManager.getConnection(
                     "jdbc:mysql://localhost:3306/malldb", "root", "");
         } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." + cnfe.getMessage());
         } catch (SQLException se) {
             System.out.println(se.getMessage());
         }
-        return conn;
+        return null; // 연결에 실패하면 null
     }
 
     static void printMenu() {
@@ -1716,11 +1710,8 @@ public class SungjukJDBCEx {
 // 파일: Sungjuk.java
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
-import java.io.Serializable;
-import java.util.Scanner;
 
-public class Sungjuk implements Serializable {
-    private static final long serialVersionUID = 1L;
+public class Sungjuk {
     String hakbun, irum;
     int kor, eng, math, tot;
     double avg;
@@ -1884,14 +1875,14 @@ public class EventActionListener implements ActionListener {
     static Connection getConnection() {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            con = DriverManager.getConnection(
+            return DriverManager.getConnection(
                     "jdbc:mysql://localhost:3306/malldb", "root", "");
         } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." + cnfe.getMessage());
         } catch (SQLException se) {
             System.out.println(se.getMessage());
         }
-        return con;
+        return null; // 연결에 실패하면 null
     }
 
     void select() {
