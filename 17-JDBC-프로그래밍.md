@@ -113,10 +113,10 @@ class JDBCExample1 {
         Connection conn = null;
         try {
             //JDBC 드라이버를 로드
-            Class.forName("oracle.jdbc.driver.OracleDriver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
 
             //DB에 연결
-            conn = DriverManager.getConnection("jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/malldb", "root", "");
             System.out.println("데이터베이스에 접속했습니다.");
 
             //DB 연결 끊기
@@ -186,8 +186,8 @@ class JDBCExample2 {
         Statement stmt = null;
         ResultSet rs = null;
         try {
-            Class.forName("oracle.jdbc.driver.OracleDriver");
-            conn = DriverManager.getConnection("jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/malldb", "root", "");
             stmt = conn.createStatement();
             rs = stmt.executeQuery("select code, name, price, maker from goodsinfo");
             System.out.println("상품코드 상품명\t\t가격 제조사");
@@ -198,7 +198,7 @@ class JDBCExample2 {
                 int price = rs.getInt("price");
                 String maker = rs.getString("maker");
                 System.out.printf("%8s%s\t%12d%s\n", code,
-                        toUnicode(name), price, toUnicode(maker));
+                        name, price, maker);
             }
         } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." + cnfe.getMessage());
@@ -214,16 +214,6 @@ class JDBCExample2 {
             try {
                 conn.close();
             } catch (Exception ignored) { }
-        }
-    }
-
-    private static String toUnicode(String str) {
-        try {
-            byte[] b = str.getBytes("ISO-8859-1");
-            return new String(b);
-        } catch (java.io.UnsupportedEncodingException uee) {
-            System.out.println(uee.getMessage());
-            return null;
         }
     }
 }
@@ -249,8 +239,8 @@ public class JDBCExample3 {
         ResultSet rs = null;
 
         try {
-            Class.forName("oracle.jdbc.driver.OracleDriver");
-            conn = DriverManager.getConnection("jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/malldb", "root", "");
             stmt = conn.createStatement();
 
             System.out.print("조회할 상품명입력 => ");
@@ -312,16 +302,16 @@ class JDBCExample4 {
         Connection conn = null;
         Statement stmt = null;
         try {
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             conn = DriverManager.getConnection(
                     "jdbc:mysql://localhost:3306/malldb", "root", "");
             stmt = conn.createStatement();
             int rowNum = stmt.executeUpdate(
                     "insert into goodsinfo (code, name, price, maker) values('" +
-                    toLatin1(args[0]) + "', '" +
-                    toLatin1(args[1]) + "', " +
-                    toLatin1(args[2]) + ", '" +
-                    toLatin1(args[3]) + "');");
+                    args[0] + "', '" +
+                    args[1] + "', " +
+                    args[2] + ", '" +
+                    args[3] + "');");
             System.out.println(rowNum + "행이 추가되었습니다.");
         } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." +
@@ -335,16 +325,6 @@ class JDBCExample4 {
             try {
                 conn.close();
             } catch (Exception ignored) { }
-        }
-    }
-
-    private static String toLatin1(String str) {
-        try {
-            byte[] b = str.getBytes();
-            return new String(b, "ISO-8859-1");
-        } catch (java.io.UnsupportedEncodingException uee) {
-            System.out.println(uee.getMessage());
-            return null;
         }
     }
 }
@@ -364,9 +344,9 @@ public class SelectExam {
         Statement stmt = null;
         ResultSet rs = null;
         try {
-            Class.forName("oracle.jdbc.driver.OracleDriver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             conn = DriverManager.getConnection(
-                    "jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
+                    "jdbc:mysql://localhost:3306/malldb", "root", "");
             stmt = conn.createStatement();
             rs = stmt.executeQuery("select * from member");
             System.out.println("학번\t이름\t 주소\t전화번호");
@@ -405,8 +385,8 @@ import java.sql.*;
 
 public class InsertExam {
     public static void main(String[] args) {
-        String driver = "oracle.jdbc.driver.OracleDriver";
-        String url = "jdbc:oracle:thin:@192.168.0.72:1521:orcl";
+        String driver = "com.mysql.cj.jdbc.Driver";
+        String url = "jdbc:mysql://localhost:3306/malldb";
         Connection con = null;
         Statement stmt = null;
 
@@ -430,7 +410,7 @@ public class InsertExam {
                     + phone + "')";
             System.out.println(sql);
             Class.forName(driver);
-            con = DriverManager.getConnection(url, "scott", "123456");
+            con = DriverManager.getConnection(url, "root", "");
             stmt = con.createStatement();
             stmt.executeUpdate(sql);
             System.out.println("데이터베이스 연결 성공!");
@@ -476,9 +456,9 @@ public class UpdateExam {
             sql += " addr='" + addr + "', phone = '" + phone +
                     "' where hakbun ='" + hakbun + "'";
 
-            Class.forName("oracle.jdbc.driver.OracleDriver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             conn = DriverManager.getConnection(
-                    "jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
+                    "jdbc:mysql://localhost:3306/malldb", "root", "");
             stmt = conn.createStatement();
             stmt.executeUpdate(sql);
 
@@ -522,9 +502,9 @@ public class DeleteExam {
 
             String sql = "Delete from member Where hakbun ='" + hakbun + "'";
 
-            Class.forName("oracle.jdbc.driver.OracleDriver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             conn = DriverManager.getConnection(
-                    "jdbc:oracle:thin:@192.168.0.2:1521:orcl", "scott", "123456");
+                    "jdbc:mysql://localhost:3306/malldb", "root", "");
             stmt = conn.createStatement();
             stmt.executeUpdate(sql);
             System.out.println(sql);
@@ -556,8 +536,8 @@ import java.sql.*;
 
 public class InsertExam {
     public static void main(String[] args) {
-        String driver = "oracle.jdbc.driver.OracleDriver";
-        String url = "jdbc:oracle:thin:@192.168.0.72:1521:orcl";
+        String driver = "com.mysql.cj.jdbc.Driver";
+        String url = "jdbc:mysql://localhost:3306/malldb";
         Connection con = null;
         PreparedStatement pstmt = null;
 
@@ -579,7 +559,7 @@ public class InsertExam {
             phone = br.readLine();
 
             Class.forName(driver);
-            con = DriverManager.getConnection(url, "scott", "123456");
+            con = DriverManager.getConnection(url, "root", "");
 
             pstmt = con.prepareStatement(sql);
             pstmt.setString(1, hakbun);
@@ -626,9 +606,9 @@ public class UpdateExam {
 
             String sql = "Update member Set addr=?, phone=? where hakbun=?";
 
-            Class.forName("oracle.jdbc.driver.OracleDriver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             conn = DriverManager.getConnection(
-                    "jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
+                    "jdbc:mysql://localhost:3306/malldb", "root", "");
 
             pstmt = conn.prepareStatement(sql);
             pstmt.setString(3, hakbun);
@@ -676,9 +656,9 @@ public class DeleteExam {
 
             String sql = "Delete from member Where hakbun =?";
 
-            Class.forName("oracle.jdbc.driver.OracleDriver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             conn = DriverManager.getConnection(
-                    "jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
+                    "jdbc:mysql://localhost:3306/malldb", "root", "");
 
             pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, hakbun);
@@ -707,24 +687,26 @@ public class DeleteExam {
 ### CallableStatement
 
 ```java
-/*CREATE OR REPLACE PROCEDURE call_insert(
-    hakbun MEMBER.HAKBUN%TYPE,
-    name MEMBER.NAME%TYPE,
-    addr MEMBER.ADDR%TYPE,
-    phone MEMBER.PHONE%TYPE)
-IS
+/*
+DELIMITER //
+CREATE PROCEDURE call_insert(
+    hakbun VARCHAR(10),
+    name VARCHAR(10),
+    addr VARCHAR(50),
+    phone VARCHAR(20))
 BEGIN
-  INSERT INTO MEMBER VALUES (hakbun, name, addr, phone);
-END;
-/   */
+  INSERT INTO member VALUES (hakbun, name, addr, phone);
+END //
+DELIMITER ;
+*/
 
 import java.io.*;
 import java.sql.*;
 
 public class InsertExam_CALL {
     public static void main(String[] args) {
-        String driver = "oracle.jdbc.driver.OracleDriver";
-        String url = "jdbc:oracle:thin:@192.168.0.72:1521:orcl";
+        String driver = "com.mysql.cj.jdbc.Driver";
+        String url = "jdbc:mysql://localhost:3306/malldb";
         Connection con = null;
         CallableStatement cstmt = null;
 
@@ -747,7 +729,7 @@ public class InsertExam_CALL {
 
             System.out.println(sql);
             Class.forName(driver);
-            con = DriverManager.getConnection(url, "scott", "123456");
+            con = DriverManager.getConnection(url, "root", "");
 
             cstmt = con.prepareCall("{call call_insert(?, ?, ?, ?)}");
             cstmt.setString(1, hakbun);
@@ -773,19 +755,19 @@ public class InsertExam_CALL {
 
 ```java
 /*
-create or replace procedure call_search(
-    vhakbun in out varchar2,
-    vname out varchar2,
-    vaddr out varchar2,
-    vphone out varchar2
+delimiter //
+create procedure call_search(
+    inout vhakbun varchar(10),
+    out vname varchar(10),
+    out vaddr varchar(50),
+    out vphone varchar(20)
 )
-is
 begin
     select hakbun, name, addr, phone INTO vhakbun, vname, vaddr, vphone
     from member
     where hakbun = vhakbun;
-end;
-/
+end //
+delimiter ;
  */
 
 import java.io.*;
@@ -793,8 +775,8 @@ import java.sql.*;
 
 public class SearchExam_call {
     public static void main(String[] args) {
-        String driver = "oracle.jdbc.driver.OracleDriver";
-        String url = "jdbc:oracle:thin:@192.168.0.72:1521:orcl";
+        String driver = "com.mysql.cj.jdbc.Driver";
+        String url = "jdbc:mysql://localhost:3306/malldb";
         Connection con = null;
         CallableStatement cstmt = null;
         ResultSet rs = null;
@@ -803,7 +785,7 @@ public class SearchExam_call {
             BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
             Class.forName(driver);
-            con = DriverManager.getConnection(url, "scott", "123456");
+            con = DriverManager.getConnection(url, "root", "");
 
             System.out.print("조회할 학번 입력 => ");
             String hakbun = br.readLine();
@@ -840,17 +822,17 @@ public class SearchExam_call {
 
 ```java
 /*
-create or replace procedure call_update (
-    p_hakbun MEMBER.HAKBUN%TYPE,
-    p_addr MEMBER.ADDR%TYPE,
-    p_phone MEMBER.PHONE%TYPE
+delimiter //
+create procedure call_update (
+    p_hakbun varchar(10),
+    p_addr varchar(50),
+    p_phone varchar(20)
 )
-is
 begin
     update member set addr = p_addr, phone = p_phone
     where hakbun = p_hakbun;
-end;
-/
+end //
+delimiter ;
  */
 
 import java.io.*;
@@ -858,8 +840,8 @@ import java.sql.*;
 
 public class UpdateExam_CALL {
     public static void main(String[] args) {
-        String driver = "oracle.jdbc.driver.OracleDriver";
-        String url = "jdbc:oracle:thin:@192.168.0.72:1521:orcl";
+        String driver = "com.mysql.cj.jdbc.Driver";
+        String url = "jdbc:mysql://localhost:3306/malldb";
         Connection con = null;
         CallableStatement cstmt = null;
 
@@ -877,7 +859,7 @@ public class UpdateExam_CALL {
             phone = br.readLine();
 
             Class.forName(driver);
-            con = DriverManager.getConnection(url, "scott", "123456");
+            con = DriverManager.getConnection(url, "root", "");
 
             cstmt = con.prepareCall("{call call_update(?, ?, ?)}");
             cstmt.setString(1, hakbun);
@@ -902,15 +884,15 @@ public class UpdateExam_CALL {
 
 ```java
 /*
-create or replace procedure call_delete (
-    p_hakbun MEMBER.HAKBUN%TYPE
+delimiter //
+create procedure call_delete (
+    p_hakbun varchar(10)
 )
-is
 begin
     delete from member
     where hakbun = p_hakbun;
-end;
-/
+end //
+delimiter ;
  */
 
 import java.io.*;
@@ -918,8 +900,8 @@ import java.sql.*;
 
 public class DeleteExam_CALL {
     public static void main(String[] args) {
-        String driver = "oracle.jdbc.driver.OracleDriver";
-        String url = "jdbc:oracle:thin:@192.168.0.72:1521:orcl";
+        String driver = "com.mysql.cj.jdbc.Driver";
+        String url = "jdbc:mysql://localhost:3306/malldb";
         Connection con = null;
         CallableStatement cstmt = null;
 
@@ -933,7 +915,7 @@ public class DeleteExam_CALL {
             hakbun = br.readLine();
 
             Class.forName(driver);
-            con = DriverManager.getConnection(url, "scott", "123456");
+            con = DriverManager.getConnection(url, "root", "");
 
             cstmt = con.prepareCall("{call call_delete(?)}");
             cstmt.setString(1, hakbun);
@@ -956,39 +938,31 @@ public class DeleteExam_CALL {
 
 ```java
 /*
-create or replace procedure call_select(
-    v_member_cursor out sys_refcursor
-)
-is
+delimiter //
+create procedure call_select()
 begin
-    open v_member_cursor
-    for
     select * from member
     order by hakbun;
-end;
-/
+end //
+delimiter ;
 */
 
 import java.sql.*;
-import oracle.jdbc.OracleTypes;
 
 public class SelectExam_CALL {
     public static void main(String[] args) {
-        String driver = "oracle.jdbc.driver.OracleDriver";
-        String url = "jdbc:oracle:thin:@192.168.0.72:1521:orcl";
+        String driver = "com.mysql.cj.jdbc.Driver";
+        String url = "jdbc:mysql://localhost:3306/malldb";
         Connection con = null;
         CallableStatement cstmt = null;
         ResultSet rs = null;
 
         try {
             Class.forName(driver);
-            con = DriverManager.getConnection(url, "scott", "123456");
+            con = DriverManager.getConnection(url, "root", "");
 
-            cstmt = con.prepareCall("{call call_select(?)}");
-            cstmt.registerOutParameter(1, OracleTypes.CURSOR);
-            cstmt.executeQuery();
-
-            rs = (ResultSet) cstmt.getObject(1);
+            cstmt = con.prepareCall("{call call_select()}");
+            rs = cstmt.executeQuery();
 
             System.out.println("hakbun\tname\taddr\tphone");
             System.out.println("================================");
@@ -1140,9 +1114,9 @@ public class SungjukEx06 {
 
     static Connection getConnection() {
         try {
-            Class.forName("oracle.jdbc.driver.OracleDriver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             conn = DriverManager.getConnection(
-                    "jdbc:oracle:thin:@192.168.0.11:1521:orcl", "scott", "123456");
+                    "jdbc:mysql://localhost:3306/malldb", "root", "");
         } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." + cnfe.getMessage());
         } catch (SQLException se) {
@@ -1542,14 +1516,14 @@ public class GUIJDBCSungjuk {
 ```java
 /*
   create table sungjuk (
-    hakbun varchar2(4) primary key,
-    irum varchar2(10),
-    kor number(3),
-    eng number(3),
-    math number(3),
-    tot number(3),
-    avg number(5,2),
-    grade varchar2(3)
+    hakbun varchar(4) primary key,
+    irum varchar(10),
+    kor int(3),
+    eng int(3),
+    math int(3),
+    tot int(3),
+    avg decimal(5,2),
+    grade varchar(3)
   );
  */
 import java.awt.event.ActionEvent;
@@ -1617,9 +1591,9 @@ public class EventActionListener implements ActionListener {
 
     static Connection getConnection() {
         try {
-            Class.forName("oracle.jdbc.driver.OracleDriver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             con = DriverManager.getConnection(
-                    "jdbc:oracle:thin:@192.168.0.17:1521:orcl", "scott", "123456");
+                    "jdbc:mysql://localhost:3306/malldb", "root", "");
         } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." + cnfe.getMessage());
         } catch (SQLException se) {
