@@ -109,17 +109,17 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 class JDBCExample1 {
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         Connection conn = null;
         try {
-				    //JDBC 드라이버를 로드
+            //JDBC 드라이버를 로드
             Class.forName("oracle.jdbc.driver.OracleDriver");
-				    
-				    //DB에 연결
+
+            //DB에 연결
             conn = DriverManager.getConnection("jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
             System.out.println("데이터베이스에 접속했습니다.");
-				    
-				    //DB 연결 끊기
+
+            //DB 연결 끊기
             conn.close();
         } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." + cnfe.getMessage());
@@ -179,14 +179,15 @@ ORCL =
 ```java
 //데이터베이스의 테이블 내용을 읽는 프로그램
 import java.sql.*;
+
 class JDBCExample2 {
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         Connection conn = null;
         Statement stmt = null;
         ResultSet rs = null;
         try {
             Class.forName("oracle.jdbc.driver.OracleDriver");
-            conn = DriverManager.getConnection(“jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
+            conn = DriverManager.getConnection("jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
             stmt = conn.createStatement();
             rs = stmt.executeQuery("select code, name, price, maker from goodsinfo");
             System.out.println("상품코드 상품명\t\t가격 제조사");
@@ -197,7 +198,7 @@ class JDBCExample2 {
                 int price = rs.getInt("price");
                 String maker = rs.getString("maker");
                 System.out.printf("%8s%s\t%12d%s\n", code,
-                    toUnicode(name), price, toUnicode(maker));
+                        toUnicode(name), price, toUnicode(maker));
             }
         } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." + cnfe.getMessage());
@@ -206,16 +207,16 @@ class JDBCExample2 {
         } finally {
             try {
                 rs.close();
-            } catch (Exception ignored) {     }
+            } catch (Exception ignored) { }
             try {
                 stmt.close();
-            } catch (Exception ignored) {     }
+            } catch (Exception ignored) { }
             try {
                 conn.close();
-            } catch (Exception ignored) {     }
+            } catch (Exception ignored) { }
         }
     }
-    
+
     private static String toUnicode(String str) {
         try {
             byte[] b = str.getBytes("ISO-8859-1");
@@ -242,7 +243,7 @@ import java.sql.Statement;
 public class JDBCExample3 {
     static BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
 
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         Connection conn = null;
         Statement stmt = null;
         ResultSet rs = null;
@@ -255,8 +256,8 @@ public class JDBCExample3 {
             System.out.print("조회할 상품명입력 => ");
             String str = in.readLine();
 
-            rs = stmt.executeQuery("select code, name, price, maker “ +
-        “from goodsinfo where name='" + str + "'");
+            rs = stmt.executeQuery("select code, name, price, maker " +
+                    "from goodsinfo where name='" + str + "'");
             System.out.println("\n상품코드 상품명\t\t가격 제조사");
             System.out.println("----------------------------------------------");
             while (rs.next()) {
@@ -300,11 +301,12 @@ public class JDBCExample3 {
 
 ```java
 import java.sql.*;
+
 class JDBCExample4 {
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         if (args.length != 4) {
             System.out.println(
-                "Usage: java JDBCExample4 상품코드 상품명 가격 제조사");
+                    "Usage: java JDBCExample4 상품코드 상품명 가격 제조사");
             return;
         }
         Connection conn = null;
@@ -312,42 +314,35 @@ class JDBCExample4 {
         try {
             Class.forName("com.mysql.jdbc.Driver");
             conn = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/malldb", "root", "");
+                    "jdbc:mysql://localhost:3306/malldb", "root", "");
             stmt = conn.createStatement();
             int rowNum = stmt.executeUpdate(
-                "insert into goodsinfo (code, name, price, maker) values('" +
+                    "insert into goodsinfo (code, name, price, maker) values('" +
                     toLatin1(args[0]) + "', '" +
                     toLatin1(args[1]) + "', " +
                     toLatin1(args[2]) + ", '" +
                     toLatin1(args[3]) + "');");
             System.out.println(rowNum + "행이 추가되었습니다.");
-        }
-        catch (ClassNotFoundException cnfe) {
+        } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." +
-                cnfe.getMessage());
-        }
-        catch (SQLException se) {
+                    cnfe.getMessage());
+        } catch (SQLException se) {
             System.out.println(se.getMessage());
-        }
-        finally {
+        } finally {
             try {
                 stmt.close();
-            }
-            catch (Exception ignored) {
-            }
+            } catch (Exception ignored) { }
             try {
                 conn.close();
-            }
-            catch (Exception ignored) {
-            }
+            } catch (Exception ignored) { }
         }
     }
+
     private static String toLatin1(String str) {
         try {
             byte[] b = str.getBytes();
             return new String(b, "ISO-8859-1");
-        }
-        catch (java.io.UnsupportedEncodingException uee) {
+        } catch (java.io.UnsupportedEncodingException uee) {
             System.out.println(uee.getMessage());
             return null;
         }
@@ -365,44 +360,41 @@ import java.sql.*;
 
 public class SelectExam {
     public static void main(String[] args) {
-         Connection conn = null;
-            Statement stmt = null;
-            ResultSet rs = null;
+        Connection conn = null;
+        Statement stmt = null;
+        ResultSet rs = null;
+        try {
+            Class.forName("oracle.jdbc.driver.OracleDriver");
+            conn = DriverManager.getConnection(
+                    "jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
+            stmt = conn.createStatement();
+            rs = stmt.executeQuery("select * from member");
+            System.out.println("학번\t이름\t 주소\t전화번호");
+            System.out.println("----------------------------------------------");
+            while (rs.next()) {
+                String hakbun = rs.getString("hakbun");
+                String name = rs.getString("name");
+                String addr = rs.getString("addr");
+                String phone = rs.getString("phone");
+                System.out.printf("%s\t%s\t%s\t%s\n", hakbun,
+                        name, addr, phone);
+            }
+        } catch (ClassNotFoundException cnfe) {
+            System.out.println(
+                    "해당 클래스를 찾을 수 없습니다." + cnfe.getMessage());
+        } catch (SQLException se) {
+            System.out.println(se.getMessage());
+        } finally {
             try {
-                Class.forName("oracle.jdbc.driver.OracleDriver");
-                conn = DriverManager.getConnection(
-            "jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
-                stmt = conn.createStatement();
-                rs = stmt.executeQuery("select * from member");
-                System.out.println("학번\t이름\t 주소\t전화번호");
-                System.out.println("----------------------------------------------");
-                while (rs.next()) {
-                    String hakbun = rs.getString("hakbun");
-                    String name = rs.getString("name");
-                    String addr = rs.getString("addr");
-                    String phone = rs.getString("phone");
-                    System.out.printf("%s\t%s\t%s\t%s\n", hakbun,
-                            name, addr, phone);
-                }
-            }
-            catch (ClassNotFoundException cnfe) {
-                System.out.println(
-            "해당 클래스를 찾을 수 없습니다." + cnfe.getMessage());
-            }
-            catch (SQLException se) {
-                System.out.println(se.getMessage());
-            }
-            finally {
-                try {
-                    rs.close();
-                } catch (Exception ignored) {     }
-                try {
-                    stmt.close();
-                } catch (Exception ignored) {     }
-                try {
-                    conn.close();
-                } catch (Exception ignored) {     }
-            }
+                rs.close();
+            } catch (Exception ignored) { }
+            try {
+                stmt.close();
+            } catch (Exception ignored) { }
+            try {
+                conn.close();
+            } catch (Exception ignored) { }
+        }
     }
 }
 ```
@@ -416,14 +408,14 @@ public class InsertExam {
         String driver = "oracle.jdbc.driver.OracleDriver";
         String url = "jdbc:oracle:thin:@192.168.0.72:1521:orcl";
         Connection con = null;
-            Statement stmt = null;
+        Statement stmt = null;
 
         String sql = "Insert Into member (hakbun, name, addr, phone) Values";
         String hakbun, name, addr, phone;
 
-        try{
+        try {
             BufferedReader br = new BufferedReader(
-                new InputStreamReader(System.in));
+                    new InputStreamReader(System.in));
             System.out.println("Member 테이블에 값 추가하기 .....");
             System.out.print("학번 입력 : ");
             hakbun = br.readLine();
@@ -434,21 +426,21 @@ public class InsertExam {
             System.out.print("전화번호 입력 : ");
             phone = br.readLine();
 
-            sql += "('" + hakbun + "' , '" + name + "' , '" + addr + "' , '“
-                 + phone +"')";
+            sql += "('" + hakbun + "' , '" + name + "' , '" + addr + "' , '"
+                    + phone + "')";
             System.out.println(sql);
             Class.forName(driver);
             con = DriverManager.getConnection(url, "scott", "123456");
             stmt = con.createStatement();
             stmt.executeUpdate(sql);
             System.out.println("데이터베이스 연결 성공!");
-        }catch(Exception e){
+        } catch (Exception e) {
             System.out.println("데이베이스 연결 실패! = " + e.getMessage());
-        }finally{
-            try{
-                if(con != null) con.close();
-                if(stmt != null) stmt.close();
-            }catch(Exception e){
+        } finally {
+            try {
+                if (con != null) con.close();
+                if (stmt != null) stmt.close();
+            } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
         }
@@ -482,30 +474,30 @@ public class UpdateExam {
             String phone = br.readLine();
 
             sql += " addr='" + addr + "', phone = '" + phone +
-                "' where hakbun ='" + hakbun + "'" ;
+                    "' where hakbun ='" + hakbun + "'";
 
             Class.forName("oracle.jdbc.driver.OracleDriver");
             conn = DriverManager.getConnection(
-                "jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
+                    "jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
             stmt = conn.createStatement();
             stmt.executeUpdate(sql);
 
             System.out.println("데이터베이스 내용 갱신 성공!");
         } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." +
-                cnfe.getMessage());
+                    cnfe.getMessage());
         } catch (SQLException se) {
             System.out.println(se.getMessage());
         } catch (IOException e) {
             e.printStackTrace();
         } finally {
-                try {
-                    stmt.close();
-                } catch (Exception ignored) {     }
-                try {
-                    conn.close();
-                } catch (Exception ignored) {     }
-            }
+            try {
+                stmt.close();
+            } catch (Exception ignored) { }
+            try {
+                conn.close();
+            } catch (Exception ignored) { }
+        }
     }
 }
 ```
@@ -528,30 +520,30 @@ public class DeleteExam {
             System.out.print("삭제할 학번 입력 => ");
             String hakbun = br.readLine();
 
-            String sql = "Delete from member Where hakbun ='" + hakbun + "'" ;
+            String sql = "Delete from member Where hakbun ='" + hakbun + "'";
 
             Class.forName("oracle.jdbc.driver.OracleDriver");
             conn = DriverManager.getConnection(
-                "jdbc:oracle:thin:@192.168.0.2:1521:orcl", "scott", "123456");
+                    "jdbc:oracle:thin:@192.168.0.2:1521:orcl", "scott", "123456");
             stmt = conn.createStatement();
             stmt.executeUpdate(sql);
             System.out.println(sql);
             System.out.println("데이터베이스 내용 삭제 성공!");
         } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." +
-                cnfe.getMessage());
+                    cnfe.getMessage());
         } catch (SQLException se) {
             System.out.println(se.getMessage());
         } catch (IOException e) {
             e.printStackTrace();
         } finally {
-                try {
-                    stmt.close();
-                } catch (Exception ignored) {     }
-                try {
-                    conn.close();
-                } catch (Exception ignored) {     }
-            }
+            try {
+                stmt.close();
+            } catch (Exception ignored) { }
+            try {
+                conn.close();
+            } catch (Exception ignored) { }
+        }
     }
 }
 ```
@@ -569,13 +561,13 @@ public class InsertExam {
         Connection con = null;
         PreparedStatement pstmt = null;
 
-        String sql = "Insert Into member (hakbun, name, addr, phone) “ +
-            “Values(?,?,?,?)";
+        String sql = "Insert Into member (hakbun, name, addr, phone) " +
+                "Values(?,?,?,?)";
         String hakbun, name, addr, phone;
 
-        try{
+        try {
             BufferedReader br = new BufferedReader(
-                new InputStreamReader(System.in));
+                    new InputStreamReader(System.in));
             System.out.println("Member 테이블에 값 추가하기 .....");
             System.out.print("학번 입력 : ");
             hakbun = br.readLine();
@@ -597,13 +589,13 @@ public class InsertExam {
             pstmt.executeUpdate();
 
             System.out.println("데이터베이스 연결 성공!");
-        }catch(Exception e){
+        } catch (Exception e) {
             System.out.println("데이베이스 연결 실패! = " + e.getMessage());
-        }finally{
-            try{
-                if(con != null) con.close();
-                if(pstmt != null) pstmt.close();
-            }catch(Exception e){
+        } finally {
+            try {
+                if (con != null) con.close();
+                if (pstmt != null) pstmt.close();
+            } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
         }
@@ -636,7 +628,7 @@ public class UpdateExam {
 
             Class.forName("oracle.jdbc.driver.OracleDriver");
             conn = DriverManager.getConnection(
-                "jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
+                    "jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
 
             pstmt = conn.prepareStatement(sql);
             pstmt.setString(3, hakbun);
@@ -646,20 +638,20 @@ public class UpdateExam {
 
             System.out.println("데이터베이스 내용 갱신 성공!");
         } catch (ClassNotFoundException cnfe) {
-            System.out.println("해당 클래스를 찾을 수 없습니다.“
-                 + cnfe.getMessage());
+            System.out.println("해당 클래스를 찾을 수 없습니다."
+                    + cnfe.getMessage());
         } catch (SQLException se) {
             System.out.println(se.getMessage());
         } catch (IOException e) {
             e.printStackTrace();
         } finally {
-                try {
-                    pstmt.close();
-                } catch (Exception ignored) {     }
-                try {
-                    conn.close();
-                } catch (Exception ignored) {     }
-            }
+            try {
+                pstmt.close();
+            } catch (Exception ignored) { }
+            try {
+                conn.close();
+            } catch (Exception ignored) { }
+        }
     }
 }
 ```
@@ -682,11 +674,11 @@ public class DeleteExam {
             System.out.print("삭제할 학번 입력 => ");
             String hakbun = br.readLine();
 
-            String sql = "Delete from member Where hakbun =?" ;
+            String sql = "Delete from member Where hakbun =?";
 
             Class.forName("oracle.jdbc.driver.OracleDriver");
             conn = DriverManager.getConnection(
-                "jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
+                    "jdbc:oracle:thin:@192.168.0.72:1521:orcl", "scott", "123456");
 
             pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, hakbun);
@@ -695,19 +687,19 @@ public class DeleteExam {
             System.out.println("데이터베이스 내용 삭제 성공!");
         } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." +
-                cnfe.getMessage());
+                    cnfe.getMessage());
         } catch (SQLException se) {
             System.out.println(se.getMessage());
         } catch (IOException e) {
             e.printStackTrace();
         } finally {
-                try {
-                    pstmt.close();
-                } catch (Exception ignored) {     }
-                try {
-                    conn.close();
-                } catch (Exception ignored) {     }
-            }
+            try {
+                pstmt.close();
+            } catch (Exception ignored) { }
+            try {
+                conn.close();
+            } catch (Exception ignored) { }
+        }
     }
 }
 ```
@@ -734,13 +726,13 @@ public class InsertExam_CALL {
         String driver = "oracle.jdbc.driver.OracleDriver";
         String url = "jdbc:oracle:thin:@192.168.0.72:1521:orcl";
         Connection con = null;
-            CallableStatement cstmt = null;
+        CallableStatement cstmt = null;
 
         String sql =
-            "Insert Into member (hakbun, name, addr, phone) Values(?,?,?,?)";
+                "Insert Into member (hakbun, name, addr, phone) Values(?,?,?,?)";
         String hakbun, name, addr, phone;
 
-        try{
+        try {
             BufferedReader br = new BufferedReader(
                     new InputStreamReader(System.in));
             System.out.println("Member 테이블에 값 추가하기 .....");
@@ -765,13 +757,13 @@ public class InsertExam_CALL {
             cstmt.executeUpdate();
 
             System.out.println("데이터베이스 연결 성공!");
-        }catch(Exception e){
+        } catch (Exception e) {
             System.out.println("데이베이스 연결 실패! = " + e.getMessage());
-        }finally{
-            try{
-                if(con != null) con.close();
-                if(cstmt != null) cstmt.close();
-            }catch(Exception e){
+        } finally {
+            try {
+                if (con != null) con.close();
+                if (cstmt != null) cstmt.close();
+            } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
         }
@@ -800,14 +792,14 @@ import java.io.*;
 import java.sql.*;
 
 public class SearchExam_call {
-    public static void main(String args[]){
+    public static void main(String[] args) {
         String driver = "oracle.jdbc.driver.OracleDriver";
         String url = "jdbc:oracle:thin:@192.168.0.72:1521:orcl";
         Connection con = null;
-            CallableStatement cstmt = null;
-            ResultSet rs = null;
+        CallableStatement cstmt = null;
+        ResultSet rs = null;
 
-        try{
+        try {
             BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
             Class.forName(driver);
@@ -830,15 +822,15 @@ public class SearchExam_call {
             System.out.print(cstmt.getString(2) + "\t");
             System.out.print(cstmt.getString(3) + "\t");
             System.out.print(cstmt.getString(4) + "\t");
-        }catch(Exception e){
+        } catch (Exception e) {
             System.out.println("데이터베이스 연결 실패!");
             e.printStackTrace();
-        }finally{
-            try{
-                if(rs != null) rs.close();
-                if(cstmt != null) cstmt.close();
-                if(con != null) con.close();
-            }catch(Exception e){
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (cstmt != null) cstmt.close();
+                if (con != null) con.close();
+            } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
         }
@@ -865,15 +857,15 @@ import java.io.*;
 import java.sql.*;
 
 public class UpdateExam_CALL {
-    public static void main(String args[]){
+    public static void main(String[] args) {
         String driver = "oracle.jdbc.driver.OracleDriver";
         String url = "jdbc:oracle:thin:@192.168.0.72:1521:orcl";
         Connection con = null;
-            CallableStatement cstmt = null;
+        CallableStatement cstmt = null;
 
         String hakbun, addr, phone;
 
-        try{
+        try {
             BufferedReader br = new BufferedReader(
                     new InputStreamReader(System.in));
             System.out.println("Member 테이블에 값 추가하기 .....");
@@ -894,13 +886,13 @@ public class UpdateExam_CALL {
             cstmt.executeUpdate();
 
             System.out.println("데이터베이스 연결 성공!");
-        }catch(Exception e){
+        } catch (Exception e) {
             System.out.println("데이베이스 연결 실패! = " + e.getMessage());
-        }finally{
-            try{
-                if(con != null) con.close();
-                if(cstmt != null) cstmt.close();
-            }catch(Exception e){
+        } finally {
+            try {
+                if (con != null) con.close();
+                if (cstmt != null) cstmt.close();
+            } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
         }
@@ -925,15 +917,15 @@ import java.io.*;
 import java.sql.*;
 
 public class DeleteExam_CALL {
-    public static void main(String args[]){
+    public static void main(String[] args) {
         String driver = "oracle.jdbc.driver.OracleDriver";
         String url = "jdbc:oracle:thin:@192.168.0.72:1521:orcl";
         Connection con = null;
-            CallableStatement cstmt = null;
+        CallableStatement cstmt = null;
 
         String hakbun;
 
-        try{
+        try {
             BufferedReader br = new BufferedReader(
                     new InputStreamReader(System.in));
             System.out.println("Member 테이블에 값 추가하기 .....");
@@ -948,13 +940,13 @@ public class DeleteExam_CALL {
             cstmt.executeUpdate();
 
             System.out.println("데이터베이스 연결 성공!");
-        }catch(Exception e){
+        } catch (Exception e) {
             System.out.println("데이베이스 연결 실패! = " + e.getMessage());
-        }finally{
-            try{
-                if(con != null) con.close();
-                if(cstmt != null) cstmt.close();
-            }catch(Exception e){
+        } finally {
+            try {
+                if (con != null) con.close();
+                if (cstmt != null) cstmt.close();
+            } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
         }
@@ -981,14 +973,14 @@ import java.sql.*;
 import oracle.jdbc.OracleTypes;
 
 public class SelectExam_CALL {
-    public static void main(String args[]){
+    public static void main(String[] args) {
         String driver = "oracle.jdbc.driver.OracleDriver";
         String url = "jdbc:oracle:thin:@192.168.0.72:1521:orcl";
         Connection con = null;
-            CallableStatement cstmt = null;
-            ResultSet rs = null;
+        CallableStatement cstmt = null;
+        ResultSet rs = null;
 
-        try{
+        try {
             Class.forName(driver);
             con = DriverManager.getConnection(url, "scott", "123456");
 
@@ -996,26 +988,26 @@ public class SelectExam_CALL {
             cstmt.registerOutParameter(1, OracleTypes.CURSOR);
             cstmt.executeQuery();
 
-            rs = (ResultSet)cstmt.getObject(1);
+            rs = (ResultSet) cstmt.getObject(1);
 
             System.out.println("hakbun\tname\taddr\tphone");
             System.out.println("================================");
 
-            while(rs.next()){
+            while (rs.next()) {
                 System.out.print(rs.getString("hakbun") + "\t");
                 System.out.print(rs.getString("name") + "\t");
                 System.out.print(rs.getString("addr") + "\t");
                 System.out.print(rs.getString("phone") + "\n");
             }
-        }catch(Exception e){
+        } catch (Exception e) {
             System.out.println("데이베이스 연결 실패! = " + e.getMessage());
             e.printStackTrace();
-        }finally{
-            try{
-                if(rs != null) rs.close();
-                if(cstmt != null) cstmt.close();
-                if(con != null) con.close();
-            }catch(Exception e){
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (cstmt != null) cstmt.close();
+                if (con != null) con.close();
+            } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
         }
@@ -1039,10 +1031,10 @@ public class Sungjuk implements Serializable {
     static BufferedReader in = new BufferedReader(
             new InputStreamReader(System.in));
 
-    Sungjuk(){ }
+    Sungjuk() { }
 
-    void input(){
-        try{
+    void input() {
+        try {
             System.out.print("학번 입력 => ");
             hakbun = in.readLine();
             System.out.print("이름 입력 => ");
@@ -1053,17 +1045,16 @@ public class Sungjuk implements Serializable {
             eng = Integer.parseInt(in.readLine());
             System.out.print("수학 입력 => ");
             math = Integer.parseInt(in.readLine());
-        }catch (Exception e){
+        } catch (Exception e) {
             System.out.println(e.getMessage());
         }
     }
 
-    void process(){
+    void process() {
         tot = kor + eng + math;
         avg = tot / 3.;
 
-        switch((int) (avg / 10))
-        {
+        switch ((int) (avg / 10)) {
             case 10:
             case 9:
                 grade = "수";
@@ -1083,10 +1074,9 @@ public class Sungjuk implements Serializable {
         }
     }
 
-    void output()
-    {
+    void output() {
         System.out.printf("%4s%3s%3d%3d%3d%3d%.2f%2s\n",
-            hakbun, irum, kor, eng, math, tot, avg, grade);
+                hakbun, irum, kor, eng, math, tot, avg, grade);
     }
 }
 ```
@@ -1116,7 +1106,7 @@ public class SungjukEx06 {
                 System.out.print("메뉴 선택 => ");
                 menu = Integer.parseInt(in.readLine());
 
-                if (menu == 6){
+                if (menu == 6) {
                     System.out.println("\n프로그램 종료...");
                     break;
                 }
@@ -1142,7 +1132,7 @@ public class SungjukEx06 {
                         System.out.println("\n메뉴를 다시 입력하세요!!!\n");
                         break;
                 }
-            } while(true);
+            } while (true);
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
@@ -1151,12 +1141,11 @@ public class SungjukEx06 {
     static Connection getConnection() {
         try {
             Class.forName("oracle.jdbc.driver.OracleDriver");
-                conn = DriverManager.getConnection(
-                      "jdbc:oracle:thin:@192.168.0.11:1521:orcl", "scott", "123456");
+            conn = DriverManager.getConnection(
+                    "jdbc:oracle:thin:@192.168.0.11:1521:orcl", "scott", "123456");
         } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." + cnfe.getMessage());
-            }
-        catch (SQLException se) {
+        } catch (SQLException se) {
             System.out.println(se.getMessage());
         }
         return conn;
@@ -1182,30 +1171,31 @@ public class SungjukEx06 {
         PreparedStatement pstmt = null;
         try {
             String sql = "insert into sungjuk(hakbun, irum, kor,"
-                + " eng, math, tot, avg, grade)"
-                + " values (?,?,?,?,?,?,?,?)";
-                pstmt = conn.prepareStatement(sql);
-                pstmt.setString(1, obj.hakbun);
-                pstmt.setString(2, obj.irum);
-                pstmt.setInt(3, obj.kor);
-                pstmt.setInt(4, obj.eng);
-                pstmt.setInt(5, obj.math);
-                pstmt.setInt(6, obj.tot);
-                pstmt.setDouble(7, obj.avg);
-                pstmt.setString(8, obj.grade);
-                rowNum = pstmt.executeUpdate();
-                if (rowNum == 1)
+                    + " eng, math, tot, avg, grade)"
+                    + " values (?,?,?,?,?,?,?,?)";
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, obj.hakbun);
+            pstmt.setString(2, obj.irum);
+            pstmt.setInt(3, obj.kor);
+            pstmt.setInt(4, obj.eng);
+            pstmt.setInt(5, obj.math);
+            pstmt.setInt(6, obj.tot);
+            pstmt.setDouble(7, obj.avg);
+            pstmt.setString(8, obj.grade);
+            rowNum = pstmt.executeUpdate();
+            if (rowNum == 1)
                 System.out.printf("\n%s 학번 성적 입력 성공!!!\n\n", obj.hakbun);
-                else
+            else
                 System.out.printf("\n%s 학번 성적 입력 실패!!!\n\n", obj.hakbun);
         } catch (SQLException se) {
-                System.out.println(se.getMessage());
+            System.out.println(se.getMessage());
         } finally {
             try {
-                if(pstmt != null) pstmt.close( );
-            } catch(Exception e) {
-                System.out.println(e.getMessage( ));
-                        }
+                if (pstmt != null) pstmt.close();
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     static void printSungjuk() {
@@ -1215,57 +1205,57 @@ public class SungjukEx06 {
 
         try {
             String sql = "select * from sungjuk order by hakbun";
-                pstmt = conn.prepareStatement(sql);
-                rs = pstmt.executeQuery(sql);
+            pstmt = conn.prepareStatement(sql);
+            rs = pstmt.executeQuery(sql);
 
-                System.out.println("\n             *** 성적표 ***");
+            System.out.println("\n             *** 성적표 ***");
             System.out.println("======================================");
             System.out.println(" 학번       이름       국어       영어       수학       총점       평균       등급");
             System.out.println("======================================");
 
-                while(rs.next()) {
-                    obj = new Sungjuk();
-                        obj.hakbun = rs.getString("hakbun");
-                        obj.irum = rs.getString("irum");
-                        obj.kor = rs.getInt("kor");
-                        obj.eng = rs.getInt("eng");
-                        obj.math = rs.getInt("math");
-                        obj.tot = rs.getInt("tot");
-                        obj.avg = rs.getDouble("avg");
-                        obj.grade = rs.getString("grade");
-                        obj.output();
+            while (rs.next()) {
+                obj = new Sungjuk();
+                obj.hakbun = rs.getString("hakbun");
+                obj.irum = rs.getString("irum");
+                obj.kor = rs.getInt("kor");
+                obj.eng = rs.getInt("eng");
+                obj.math = rs.getInt("math");
+                obj.tot = rs.getInt("tot");
+                obj.avg = rs.getDouble("avg");
+                obj.grade = rs.getString("grade");
+                obj.output();
             }
-                System.out.println("======================================\n");
-        } catch(SQLException se) {
+            System.out.println("======================================\n");
+        } catch (SQLException se) {
             System.out.println(se.getMessage());
         } finally {
             try {
-                if(rs != null) rs.close( );
-            } catch(Exception e) {
-                System.out.println(e.getMessage( ));
+                if (rs != null) rs.close();
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
             }
             try {
-                if(pstmt != null) pstmt.close( );
-            } catch(Exception e) {
-                System.out.println(e.getMessage( ));
+                if (pstmt != null) pstmt.close();
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
             }
         }
     }
 
     static void searchSungjuk() {
         PreparedStatement pstmt = null;
-            ResultSet rs = null;
-            Sungjuk obj = null;
+        ResultSet rs = null;
+        Sungjuk obj = null;
 
-            try {
-                obj = new Sungjuk();
-                System.out.print("\n조회할 학번 입력  => ");
-                String hakbun = in.readLine();
-                String sql = "select * from sungjuk where hakbun = ?";
-                pstmt = conn.prepareStatement(sql);
-                pstmt.setString(1, hakbun);
-                rs = pstmt.executeQuery();
-                if (rs.next()) {
+        try {
+            obj = new Sungjuk();
+            System.out.print("\n조회할 학번 입력  => ");
+            String hakbun = in.readLine();
+            String sql = "select * from sungjuk where hakbun = ?";
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, hakbun);
+            rs = pstmt.executeQuery();
+            if (rs.next()) {
                 obj.hakbun = rs.getString("hakbun");
                 obj.irum = rs.getString("irum");
                 obj.kor = rs.getInt("kor");
@@ -1275,38 +1265,32 @@ public class SungjukEx06 {
                 obj.avg = rs.getDouble("avg");
                 obj.grade = rs.getString("grade");
 
-                        System.out.println("\n======================================");
+                System.out.println("\n======================================");
                 System.out.println(" 학번       이름       국어       영어       수학       총점       평균       등급");
                 System.out.println("======================================");
                 obj.output();
                 System.out.println("======================================\n");
-                } else
+            } else
                 System.out.printf("\n%s 학번 성적 조회 실패!!!\n\n", hakbun);
-            }
-        catch(SQLException se) {
+        } catch (SQLException se) {
             System.out.println(se.getMessage());
-        }
-        catch(Exception e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
-        }
-        finally {
+        } finally {
             try {
-                if(rs != null) rs.close( );
-            }
-            catch(Exception e) {
-                System.out.println(e.getMessage( ));
+                if (rs != null) rs.close();
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
             }
             try {
-                if(pstmt != null) pstmt.close( );
-            }
-            catch(Exception e) {
-                System.out.println(e.getMessage( ));
+                if (pstmt != null) pstmt.close();
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
             }
         }
     }
 
-    static void updateSungjuk()
-    {
+    static void updateSungjuk() {
         PreparedStatement pstmt = null;
         PreparedStatement pstmt2 = null;
         ResultSet rs = null;
@@ -1322,8 +1306,7 @@ public class SungjukEx06 {
             pstmt.setString(1, hakbun);
             rs = pstmt.executeQuery();
 
-            if (rs.next())
-            {
+            if (rs.next()) {
                 System.out.print("\n수정할 국어 점수 입력 => ");
                 obj.kor = Integer.parseInt(in.readLine());
                 System.out.print("수정할 영어 점수 입력 => ");
@@ -1347,40 +1330,32 @@ public class SungjukEx06 {
                     System.out.printf("\n%s 학번 성적 수정 성공!!!\n\n", hakbun);
                 else
                     System.out.printf("\n%s 학번 성적 수정 실패1!!!\n\n", hakbun);
-            }
-            else
+            } else
                 System.out.printf("\n%s 학번 성적 수정 실패2!!!\n\n", hakbun);
-        }
-        catch(SQLException se) {
+        } catch (SQLException se) {
             System.out.println(se.getMessage());
-        }
-        catch(Exception e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
-        }
-        finally {
+        } finally {
             try {
-                if(rs != null) rs.close( );
-            }
-            catch(Exception e) {
-                System.out.println(e.getMessage( ));
+                if (rs != null) rs.close();
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
             }
             try {
-                if(pstmt != null) pstmt.close( );
-            }
-            catch(Exception e) {
-                System.out.println(e.getMessage( ));
+                if (pstmt != null) pstmt.close();
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
             }
             try {
-                if(pstmt2 != null) pstmt2.close( );
-            }
-            catch(Exception e) {
-                System.out.println(e.getMessage( ));
+                if (pstmt2 != null) pstmt2.close();
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
             }
         }
     }
 
-    static void deleteSungjuk()
-    {
+    static void deleteSungjuk() {
         PreparedStatement pstmt = null;
         int rowNum;
 
@@ -1395,19 +1370,15 @@ public class SungjukEx06 {
                 System.out.printf("\n%s 학번 성적 삭제 성공!!!\n\n", hakbun);
             else
                 System.out.printf("\n%s 학번 성적 삭제 실패!!!\n\n", hakbun);
-        }
-        catch(SQLException se) {
+        } catch (SQLException se) {
             System.out.println(se.getMessage());
-        }
-        catch(Exception e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
-        }
-        finally {
+        } finally {
             try {
-                if(pstmt != null) pstmt.close( );
-            }
-            catch(Exception e) {
-                System.out.println(e.getMessage( ));
+                if (pstmt != null) pstmt.close();
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
             }
         }
     }
@@ -1430,10 +1401,10 @@ public class Sungjuk implements Serializable {
     static BufferedReader in = new BufferedReader(
             new InputStreamReader(System.in));
 
-    Sungjuk(){ }
+    Sungjuk() { }
 
-    void input(){
-        try{
+    void input() {
+        try {
             System.out.print("학번 입력 => ");
             hakbun = in.readLine();
             System.out.print("이름 입력 => ");
@@ -1444,17 +1415,16 @@ public class Sungjuk implements Serializable {
             eng = Integer.parseInt(in.readLine());
             System.out.print("수학 입력 => ");
             math = Integer.parseInt(in.readLine());
-        }catch (Exception e){
+        } catch (Exception e) {
             System.out.println(e.getMessage());
         }
     }
 
-    void process(){
+    void process() {
         tot = kor + eng + math;
         avg = tot / 3.;
 
-        switch((int) (avg / 10))
-        {
+        switch ((int) (avg / 10)) {
             case 10:
             case 9:
                 grade = "수";
@@ -1474,10 +1444,9 @@ public class Sungjuk implements Serializable {
         }
     }
 
-    void output()
-    {
+    void output() {
         System.out.printf("%4s%3s%3d%3d%3d%3d%.2f%2s\n",
-            hakbun, irum, kor, eng, math, tot, avg, grade);
+                hakbun, irum, kor, eng, math, tot, avg, grade);
     }
 }
 ```
@@ -1504,12 +1473,12 @@ public class GUIJDBCSungjuk {
         frame.setLocation(300, 50);
         Container contentPane = frame.getContentPane();
 
-        String colNames[] = { "학번", "이름", "국어", "영어", "수학", "총점", "평균", "등급" };
+        String[] colNames = { "학번", "이름", "국어", "영어", "수학", "총점", "평균", "등급" };
         DefaultTableModel model = new DefaultTableModel(colNames, 0);
         JTable table = new JTable(model);
 
-        int widths[] = {70, 70, 50, 50, 50, 50, 50, 50};
-        for (int i=0; i<widths.length; i++) {
+        int[] widths = {70, 70, 50, 50, 50, 50, 50, 50};
+        for (int i = 0; i < widths.length; i++) {
             TableColumn column = table.getColumnModel().getColumn(i);
             column.setPreferredWidth(widths[i]);
         }
@@ -1602,25 +1571,28 @@ public class EventActionListener implements ActionListener {
 
     static Connection con = getConnection();
 
-    EventActionListener() {
-    }
+    EventActionListener() { }
+
     EventActionListener(JTable table) {
         this.table = table;
     }
+
     EventActionListener(JTable table, DrawingPanel drawingPanel) {
         this.table = table;
         this.drawingPanel = drawingPanel;
     }
+
     EventActionListener(JTable table, JTextField txtHakbun, JTextField txtKor,
-      JTextField txtEng, JTextField txtMath) {
+            JTextField txtEng, JTextField txtMath) {
         this.table = table;
         this.txtHakbun = txtHakbun;
         this.txtKor = txtKor;
         this.txtEng = txtEng;
         this.txtMath = txtMath;
     }
+
     EventActionListener(JTable table, JTextField txtHakbun, JTextField txtIrum,
-      JTextField txtKor, JTextField txtEng, JTextField txtMath) {
+            JTextField txtKor, JTextField txtEng, JTextField txtMath) {
         this.table = table;
         this.txtHakbun = txtHakbun;
         this.txtIrum = txtIrum;
@@ -1630,62 +1602,49 @@ public class EventActionListener implements ActionListener {
     }
 
     public void actionPerformed(ActionEvent e) {
-        if (e.getActionCommand().equals("조회"))
-        {
+        if (e.getActionCommand().equals("조회")) {
             select();
-        }
-        else if (e.getActionCommand().equals("추가"))
-        {
+        } else if (e.getActionCommand().equals("추가")) {
             insert();
-        }
-        else if (e.getActionCommand().equals("삭제"))
-        {
+        } else if (e.getActionCommand().equals("삭제")) {
             delete();
-        }
-        else if (e.getActionCommand().equals("수정"))
-        {
+        } else if (e.getActionCommand().equals("수정")) {
             update();
-        }
-        else
-        {
+        } else {
             drawing();
         }
     }
 
-    static Connection getConnection()
-    {
+    static Connection getConnection() {
         try {
             Class.forName("oracle.jdbc.driver.OracleDriver");
             con = DriverManager.getConnection(
-               "jdbc:oracle:thin:@192.168.0.17:1521:orcl", "scott", "123456");
-        }
-        catch (ClassNotFoundException cnfe) {
+                    "jdbc:oracle:thin:@192.168.0.17:1521:orcl", "scott", "123456");
+        } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." + cnfe.getMessage());
-        }
-        catch (SQLException se) {
+        } catch (SQLException se) {
             System.out.println(se.getMessage());
         }
         return con;
     }
 
-    void select()
-    {
+    void select() {
         PreparedStatement pstmt = null;
         ResultSet rs = null;
 
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         int rowNum = model.getRowCount();
-        for (int i=0; i<rowNum; i++)
+        for (int i = 0; i < rowNum; i++)
             model.removeRow(0);
 
         try {
-            String arr[] = new String[8];
+            String[] arr = new String[8];
             String sql = "select * from sungjuk order by hakbun";
 
             pstmt = con.prepareStatement(sql);
             rs = pstmt.executeQuery(sql);
 
-            while(rs.next()) {
+            while (rs.next()) {
                 arr[0] = rs.getString("hakbun");
                 arr[1] = rs.getString("irum");
                 arr[2] = Integer.toString(rs.getInt("kor"));
@@ -1696,19 +1655,16 @@ public class EventActionListener implements ActionListener {
                 arr[7] = rs.getString("grade");
                 model.addRow(arr);
             }
-        }
-        catch(Exception e) {
+        } catch (Exception e) {
             System.out.println(e.getMessage());
-            e.printStackTrace( );
-        }
-        finally {
-         try {rs.close();} catch (Exception ignored) {}
-         try {pstmt.close();} catch (Exception ignored) {}
+            e.printStackTrace();
+        } finally {
+            try { rs.close(); } catch (Exception ignored) { }
+            try { pstmt.close(); } catch (Exception ignored) { }
         }
     }
 
-    void insert()
-    {
+    void insert() {
         Sungjuk obj = new Sungjuk();
         obj.hakbun = txtHakbun.getText().trim();
         obj.irum = txtIrum.getText().trim();
@@ -1717,7 +1673,7 @@ public class EventActionListener implements ActionListener {
         obj.math = Integer.parseInt(txtMath.getText().trim());
         obj.process();
 
-        String arr[] = new String[8];
+        String[] arr = new String[8];
         arr[0] = obj.hakbun;
         arr[1] = obj.irum;
         arr[2] = Integer.toString(obj.kor);
@@ -1751,8 +1707,7 @@ public class EventActionListener implements ActionListener {
 
             if (rowNum == 0)
                 System.out.println("데이터 추가 실패!");
-            else
-            {
+            else {
                 model.addRow(arr);
                 System.out.println("데이터 추가 성공!");
                 txtHakbun.setText("");
@@ -1761,17 +1716,14 @@ public class EventActionListener implements ActionListener {
                 txtEng.setText("");
                 txtMath.setText("");
             }
-        }
-        catch(Exception e1) {
+        } catch (Exception e1) {
             System.out.println("데이터 추가 실패! : " + e1.getMessage());
-        }
-        finally {
-            try {pstmt.close();} catch (Exception ignored) {}
+        } finally {
+            try { pstmt.close(); } catch (Exception ignored) { }
         }
     }
 
-    void delete()
-    {
+    void delete() {
         int row = table.getSelectedRow();
         if (row == -1)
             return;
@@ -1792,23 +1744,18 @@ public class EventActionListener implements ActionListener {
             rowNum = pstmt.executeUpdate();
             if (rowNum == 0)
                 System.out.println("데이터베이스 삭제 실패!");
-            else
-            {
+            else {
                 model.removeRow(row);
                 System.out.println("데이터베이스 삭제 성공!");
             }
-        }
-        catch(Exception e1) {
+        } catch (Exception e1) {
             System.out.println("데이터베이스 삭제 실패! : " + e1.getMessage());
-        }
-
-        finally {
-            try {pstmt.close();} catch (Exception ignored) {}
+        } finally {
+            try { pstmt.close(); } catch (Exception ignored) { }
         }
     }
 
-    void update()
-    {
+    void update() {
         int i, rowNum;
         String irum = null, table_irum = null;
         DefaultTableModel model = (DefaultTableModel) table.getModel();
@@ -1825,7 +1772,7 @@ public class EventActionListener implements ActionListener {
 
         try {
             sql = "update sungjuk set kor = ?, eng = ?, math = ?, tot = ?, avg = ?, "
-              + "grade = ? where hakbun = ?";
+                    + "grade = ? where hakbun = ?";
             System.out.println("sql : " + sql);
             pstmt = con.prepareStatement(sql);
             pstmt.setInt(1, obj.kor);
@@ -1839,14 +1786,11 @@ public class EventActionListener implements ActionListener {
 
             if (rowNum == 0)
                 System.out.println("데이터베이스 수정 실패!");
-            else
-            {
+            else {
                 rowNum = model.getRowCount();
-                for (i=0; i<rowNum; i++)
-                {
+                for (i = 0; i < rowNum; i++) {
                     table_irum = model.getValueAt(i, 0).toString().trim();
-                    if (table_irum.equals(irum))
-                    {
+                    if (table_irum.equals(irum)) {
                         model.setValueAt(obj.kor, i, 2);
                         model.setValueAt(obj.eng, i, 3);
                         model.setValueAt(obj.math, i, 4);
@@ -1862,18 +1806,15 @@ public class EventActionListener implements ActionListener {
                 txtEng.setText("");
                 txtMath.setText("");
             }
-        }
-        catch(Exception e1) {
-            System.out.println("데이터베이스 연결 실패!"+e1.getMessage());
-        }
-        finally {
-            try {pstmt.close();} catch (Exception ignored) {}
+        } catch (Exception e1) {
+            System.out.println("데이터베이스 연결 실패!" + e1.getMessage());
+        } finally {
+            try { pstmt.close(); } catch (Exception ignored) { }
             select();
         }
     }
 
-    void drawing()
-    {
+    void drawing() {
         int row = table.getSelectedRow();
         if (row == -1)
             return;
@@ -1891,9 +1832,11 @@ public class EventActionListener implements ActionListener {
 ```java
 import java.awt.*;
 import javax.swing.*;
+
 class DrawingPanel extends JPanel {
     int korean, english, math;
-    public void paint(Graphics g)  {
+
+    public void paint(Graphics g) {
         g.clearRect(0, 0, getWidth(), getHeight());
         g.drawLine(50, 250, 350, 250);
         for (int cnt = 1; cnt < 11; cnt++) {
@@ -1912,6 +1855,7 @@ class DrawingPanel extends JPanel {
         if (math > 0)
             g.fillRect(310, 250 - math * 2, 10, math * 2);
     }
+
     void setScores(int korean, int english, int math) {
         this.korean = korean;
         this.english = english;
