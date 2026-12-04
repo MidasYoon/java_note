@@ -264,7 +264,7 @@ public class JDBCExample3 {
             conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/malldb", "root", "");
             stmt = conn.createStatement();
 
-            System.out.print("조회할 상품명입력 => ");
+            System.out.print("조회할 상품명 입력 => ");
             String str = in.readLine();
 
             // ★ 입력한 상품명을 where 조건에 이어 붙여 조회
@@ -303,7 +303,7 @@ public class JDBCExample3 {
 ↳ 실행 결과
 
 ```text
-조회할 상품명입력 => 디지털 TV⏎
+조회할 상품명 입력 => 디지털 TV⏎
 
 상품코드 상품명                가격 제조사
 ----------------------------------------------
@@ -467,7 +467,7 @@ public class InsertExam {
             stmt.executeUpdate(sql); // ★ insert문 실행
             System.out.println("데이터베이스 연결 성공!");
         } catch (Exception e) {
-            System.out.println("데이베이스 연결 실패! = " + e.getMessage());
+            System.out.println("데이터베이스 연결 실패! = " + e.getMessage());
         } finally {
             try {
                 if (con != null) con.close();
@@ -659,7 +659,7 @@ public class InsertExam {
 
             System.out.println("데이터베이스 연결 성공!");
         } catch (Exception e) {
-            System.out.println("데이베이스 연결 실패! = " + e.getMessage());
+            System.out.println("데이터베이스 연결 실패! = " + e.getMessage());
         } finally {
             try {
                 if (con != null) con.close();
@@ -863,7 +863,7 @@ public class InsertExam_CALL {
 
             System.out.println("데이터베이스 연결 성공!");
         } catch (Exception e) {
-            System.out.println("데이베이스 연결 실패! = " + e.getMessage());
+            System.out.println("데이터베이스 연결 실패! = " + e.getMessage());
         } finally {
             try {
                 if (con != null) con.close();
@@ -1019,7 +1019,7 @@ public class UpdateExam_CALL {
 
             System.out.println("데이터베이스 연결 성공!");
         } catch (Exception e) {
-            System.out.println("데이베이스 연결 실패! = " + e.getMessage());
+            System.out.println("데이터베이스 연결 실패! = " + e.getMessage());
         } finally {
             try {
                 if (con != null) con.close();
@@ -1085,7 +1085,7 @@ public class DeleteExam_CALL {
 
             System.out.println("데이터베이스 연결 성공!");
         } catch (Exception e) {
-            System.out.println("데이베이스 연결 실패! = " + e.getMessage());
+            System.out.println("데이터베이스 연결 실패! = " + e.getMessage());
         } finally {
             try {
                 if (con != null) con.close();
@@ -1146,7 +1146,7 @@ public class SelectExam_CALL {
                 System.out.print(rs.getString("phone") + "\n");
             }
         } catch (Exception e) {
-            System.out.println("데이베이스 연결 실패! = " + e.getMessage());
+            System.out.println("데이터베이스 연결 실패! = " + e.getMessage());
             e.printStackTrace();
         } finally {
             try {
@@ -1407,7 +1407,7 @@ public class SungjukEx06 {
 
         try {
             obj = new Sungjuk();
-            System.out.print("\n조회할 학번 입력  => ");
+            System.out.print("\n조회할 학번 입력 => ");
             String hakbun = in.readLine();
             String sql = "select * from sungjuk where hakbun = ?";
             pstmt = conn.prepareStatement(sql);
@@ -1457,7 +1457,7 @@ public class SungjukEx06 {
 
         try {
             obj = new Sungjuk();
-            System.out.print("\n수정할 학번 입력  => ");
+            System.out.print("\n수정할 학번 입력 => ");
             String hakbun = in.readLine();
             String sql = "select * from sungjuk where hakbun = ?";
             pstmt = conn.prepareStatement(sql);
@@ -1518,7 +1518,7 @@ public class SungjukEx06 {
         int rowNum;
 
         try {
-            System.out.print("\n삭제할 학번 입력  => ");
+            System.out.print("\n삭제할 학번 입력 => ");
             String hakbun = in.readLine();
             String sql = "delete from sungjuk where hakbun = ?";
             pstmt = conn.prepareStatement(sql);
@@ -1591,7 +1591,7 @@ public class SungjukEx06 {
 
 메뉴 선택 => 3⏎
 
-조회할 학번 입력  => 0001⏎
+조회할 학번 입력 => 0001⏎
 
 ======================================
  학번       이름       국어       영어       수학       총점       평균       등급
@@ -1609,7 +1609,7 @@ public class SungjukEx06 {
 
 메뉴 선택 => 4⏎
 
-수정할 학번 입력  => 0001⏎
+수정할 학번 입력 => 0001⏎
 
 수정할 국어 점수 입력 => 95⏎
 수정할 영어 점수 입력 => 85⏎
@@ -1627,7 +1627,7 @@ public class SungjukEx06 {
 
 메뉴 선택 => 5⏎
 
-삭제할 학번 입력  => 0001⏎
+삭제할 학번 입력 => 0001⏎
 
 0001 학번 성적 삭제 성공!!!
 
