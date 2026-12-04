@@ -194,7 +194,7 @@ class JDBCExample1 {
         ```
         
 
-### 데이터의 조회
+### JDBC로 데이터 조회하기
 
 1. Statement 객체를 얻는다.
     
@@ -351,13 +351,13 @@ public class JDBCExample3 {
 10001   디지털 TV        350000  LG
 ```
 
-### 데이터의 입력/수정/삭제
+### JDBC로 데이터 입력/수정/삭제하기
 
-1. Statement 객체를 얻습니다.
+1. Statement 객체를 얻는다.
     
     ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/db3df583-ad45-4861-91ac-6ea0a858e44f.png)
     
-2. executeUpdate 메서드를 호출합니다.
+2. executeUpdate 메서드를 호출
     
     ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/faeb3a0c-970f-43e6-bcd0-48b284953c2e.png)
     
@@ -409,6 +409,8 @@ class JDBCExample4 {
 ```text
 1행이 추가되었습니다.
 ```
+
+> 💡 같은 인자로 한 번 더 실행하면 상품코드 10006이 이미 있어서 기본 키(primary key)가 겹치므로 `Duplicate entry '10006' for key 'PRIMARY'`가 출력되고 행이 추가되지 않는다. 다시 실행하려면 다른 상품코드를 쓰거나 `delete from goodsinfo where code='10006';`으로 지운 뒤 실행한다.
 
 ## 연습문제 소스
 
@@ -660,6 +662,10 @@ Delete from member Where hakbun ='1004'
 
 ### PreparedStatement
 
+- PreparedStatement : 값이 들어갈 자리를 `?`로 비워 둔 SQL을 `conn.prepareStatement(sql)`로 미리 준비하고, 실행 전에 setString·setInt 등으로 `?`에 값을 채워 넣는 Statement이다. `?`는 왼쪽부터 1, 2, 3… 번호로 가리킨다.
+- Statement처럼 값을 `+`와 따옴표로 SQL 문자열에 이어 붙이지 않아도 되므로 코드가 읽기 쉽다. 입력값이 SQL 문의 일부로 해석되지 않으므로 SQL 인젝션(입력값에 SQL을 섞어 넣는 공격)도 막을 수 있다.
+- 값을 채운 뒤 executeUpdate()·executeQuery()를 인자 없이 호출한다.
+
 ```java
 import java.io.*;
 import java.sql.*;
@@ -848,6 +854,10 @@ Member 테이블 값 삭제하기.....
 ```
 
 ### CallableStatement
+
+- 저장 프로시저(stored procedure) : 여러 SQL 문을 하나로 묶고 이름을 붙여 데이터베이스에 저장해 둔 것이다. `CREATE PROCEDURE`로 만들고 `CALL 이름(…)`으로 실행한다. 아래 각 예제 앞의 SQL이 프로시저를 만드는 문장이다.
+- CallableStatement : 자바에서 저장 프로시저를 호출하는 Statement이다. `conn.prepareCall("{call 프로시저이름(?, ?)}")`로 얻고, 값을 넘기는 IN 매개변수는 PreparedStatement처럼 setString 등으로 채운다.
+- 결과를 돌려받는 OUT(INOUT) 매개변수는 실행 전에 registerOutParameter로 타입을 등록하고, 실행한 뒤 getString 등으로 값을 꺼낸다(CallSearchExam).
 
 ```sql
 DELIMITER //
