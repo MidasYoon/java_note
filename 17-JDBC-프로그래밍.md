@@ -200,25 +200,25 @@ class JDBCExample1 {
     
     ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/b4113c56-5555-4b00-84c3-b3eb0e28183d.png)
     
-2. executeQuery 메소드를 호출
+2. executeQuery 메서드를 호출
     
     ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/62c83752-0b89-4731-974d-814c42eba24a.png)
     
-3. next 메소드를 호출
+3. next 메서드를 호출
     
     ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/f972cd1e-c1d8-4065-ad1c-10f0996207ec.png)
     
-4. getInt, getString, getFloat 메소드를 호출하여 특정 컬럼의 값을 가져온다.
+4. getInt, getString, getFloat 메서드를 호출하여 특정 컬럼의 값을 가져온다.
     
     ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/44cd62db-90df-4246-a896-c8157aa9dd3e.png)
     
     ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/3e5f2a78-9fec-4825-9f17-97dc8cb33cee.png)
     
-5. ResultSet 객체에 대해 close 메소드를 호출
+5. ResultSet 객체에 대해 close 메서드를 호출
     
     ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/7dbc17e3-e1bd-496b-af7d-1b2ef9f2298c.png)
     
-6. Statement 객체에 대해 close 메소드를 호출
+6. Statement 객체에 대해 close 메서드를 호출
     
     ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/c35855ad-dc0f-474f-9b64-b2c79b1dfef0.png)
     
@@ -357,7 +357,7 @@ public class JDBCExample3 {
     
     ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/db3df583-ad45-4861-91ac-6ea0a858e44f.png)
     
-2. executeUpdate 메소드를 호출합니다.
+2. executeUpdate 메서드를 호출합니다.
     
     ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/faeb3a0c-970f-43e6-bcd0-48b284953c2e.png)
     
