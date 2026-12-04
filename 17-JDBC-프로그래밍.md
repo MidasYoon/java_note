@@ -103,7 +103,7 @@ C:\app\MIT-15\product\11.2.0\dbhome_1\jdbc\lib\ojdbc6.jar
 ```
 
 ```java
-//JDBC 드라이버를 로드하고 데이터베이스에 연결하는 프로그램
+// JDBC 드라이버를 로드하고 데이터베이스에 연결하는 프로그램
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -112,14 +112,14 @@ class JDBCExample1 {
     public static void main(String[] args) {
         Connection conn = null;
         try {
-            //JDBC 드라이버를 로드
+            // ★ 1단계: JDBC 드라이버를 로드
             Class.forName("com.mysql.cj.jdbc.Driver");
 
-            //DB에 연결
+            // ★ 2단계: DB에 연결(데이터베이스 URL, 사용자 ID, 패스워드)
             conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/malldb", "root", "");
             System.out.println("데이터베이스에 접속했습니다.");
 
-            //DB 연결 끊기
+            // ★ 4단계: DB 연결 끊기
             conn.close();
         } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." + cnfe.getMessage());
@@ -183,7 +183,7 @@ ORCL =
     
 
 ```java
-//데이터베이스의 테이블 내용을 읽는 프로그램
+// 데이터베이스의 테이블 내용을 읽는 프로그램
 import java.sql.*;
 
 class JDBCExample2 {
@@ -194,11 +194,12 @@ class JDBCExample2 {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
             conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/malldb", "root", "");
-            stmt = conn.createStatement();
+            stmt = conn.createStatement(); // ★ Statement 객체를 얻음
+            // ★ select문을 실행하고 결과를 ResultSet으로 받음
             rs = stmt.executeQuery("select code, name, price, maker from goodsinfo");
             System.out.println("상품코드 상품명\t\t가격 제조사");
             System.out.println("----------------------------------------------");
-            while (rs.next()) {
+            while (rs.next()) { // ★ 다음 행이 없을 때(false)까지 한 행씩 읽음
                 String code = rs.getString("code");
                 String name = rs.getString("name");
                 int price = rs.getInt("price");
@@ -240,7 +241,7 @@ class JDBCExample2 {
 ---
 
 ```java
-//데이터베이스의 테이블로부터 조건에 맞는 데이터를 읽는 프로그램
+// 데이터베이스의 테이블로부터 조건에 맞는 데이터를 읽는 프로그램
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -266,6 +267,7 @@ public class JDBCExample3 {
             System.out.print("조회할 상품명입력 => ");
             String str = in.readLine();
 
+            // ★ 입력한 상품명을 where 조건에 이어 붙여 조회
             rs = stmt.executeQuery("select code, name, price, maker " +
                     "from goodsinfo where name='" + str + "'");
             System.out.println("\n상품코드 상품명\t\t가격 제조사");
@@ -336,6 +338,7 @@ class JDBCExample4 {
             conn = DriverManager.getConnection(
                     "jdbc:mysql://localhost:3306/malldb", "root", "");
             stmt = conn.createStatement();
+            // ★ insert문을 실행하고 추가된 행 수(1)를 리턴받음
             int rowNum = stmt.executeUpdate(
                     "insert into goodsinfo (code, name, price, maker) values('" +
                     args[0] + "', '" +
@@ -384,7 +387,7 @@ public class SelectExam {
             conn = DriverManager.getConnection(
                     "jdbc:mysql://localhost:3306/malldb", "root", "");
             stmt = conn.createStatement();
-            rs = stmt.executeQuery("select * from member");
+            rs = stmt.executeQuery("select * from member"); // ★ member 테이블의 모든 컬럼 조회
             System.out.println("학번\t이름\t 주소\t전화번호");
             System.out.println("----------------------------------------------");
             while (rs.next()) {
@@ -454,13 +457,14 @@ public class InsertExam {
             System.out.print("전화번호 입력 : ");
             phone = br.readLine();
 
+            // ★ 입력값을 작은따옴표로 감싸 이어 붙여 insert문 완성
             sql += "('" + hakbun + "' , '" + name + "' , '" + addr + "' , '"
                     + phone + "')";
             System.out.println(sql);
             Class.forName(driver);
             con = DriverManager.getConnection(url, "root", "");
             stmt = con.createStatement();
-            stmt.executeUpdate(sql);
+            stmt.executeUpdate(sql); // ★ insert문 실행
             System.out.println("데이터베이스 연결 성공!");
         } catch (Exception e) {
             System.out.println("데이베이스 연결 실패! = " + e.getMessage());
@@ -515,6 +519,7 @@ public class UpdateExam {
             System.out.print("새 전화번호 입력 => ");
             String phone = br.readLine();
 
+            // ★ 새 주소·전화번호와 where 조건을 이어 붙여 update문 완성
             sql += " addr='" + addr + "', phone = '" + phone +
                     "' where hakbun ='" + hakbun + "'";
 
@@ -522,7 +527,7 @@ public class UpdateExam {
             conn = DriverManager.getConnection(
                     "jdbc:mysql://localhost:3306/malldb", "root", "");
             stmt = conn.createStatement();
-            stmt.executeUpdate(sql);
+            stmt.executeUpdate(sql); // ★ update문 실행
 
             System.out.println("데이터베이스 내용 갱신 성공!");
         } catch (ClassNotFoundException cnfe) {
@@ -574,13 +579,14 @@ public class DeleteExam {
             System.out.print("삭제할 학번 입력 => ");
             String hakbun = br.readLine();
 
+            // ★ 입력한 학번을 where 조건에 이어 붙여 delete문 완성
             String sql = "Delete from member Where hakbun ='" + hakbun + "'";
 
             Class.forName("com.mysql.cj.jdbc.Driver");
             conn = DriverManager.getConnection(
                     "jdbc:mysql://localhost:3306/malldb", "root", "");
             stmt = conn.createStatement();
-            stmt.executeUpdate(sql);
+            stmt.executeUpdate(sql); // ★ delete문 실행
             System.out.println(sql);
             System.out.println("데이터베이스 내용 삭제 성공!");
         } catch (ClassNotFoundException cnfe) {
@@ -644,8 +650,8 @@ public class InsertExam {
             Class.forName(driver);
             con = DriverManager.getConnection(url, "root", "");
 
-            pstmt = con.prepareStatement(sql);
-            pstmt.setString(1, hakbun);
+            pstmt = con.prepareStatement(sql); // ★ ?가 들어 있는 SQL을 미리 준비
+            pstmt.setString(1, hakbun); // ★ 첫 번째 ?에 학번 지정
             pstmt.setString(2, name);
             pstmt.setString(3, addr);
             pstmt.setString(4, phone);
@@ -707,7 +713,7 @@ public class UpdateExam {
                     "jdbc:mysql://localhost:3306/malldb", "root", "");
 
             pstmt = conn.prepareStatement(sql);
-            pstmt.setString(3, hakbun);
+            pstmt.setString(3, hakbun); // ★ 세 번째 ?(where hakbun=?)에 학번 지정
             pstmt.setString(1, addr);
             pstmt.setString(2, phone);
             pstmt.executeUpdate();
@@ -769,7 +775,7 @@ public class DeleteExam {
                     "jdbc:mysql://localhost:3306/malldb", "root", "");
 
             pstmt = conn.prepareStatement(sql);
-            pstmt.setString(1, hakbun);
+            pstmt.setString(1, hakbun); // ★ where 조건의 ?에 학번 지정
             pstmt.executeUpdate();
 
             System.out.println("데이터베이스 내용 삭제 성공!");
@@ -847,6 +853,7 @@ public class InsertExam_CALL {
             Class.forName(driver);
             con = DriverManager.getConnection(url, "root", "");
 
+            // ★ {call 프로시저명(?, ...)}으로 저장 프로시저 호출 준비
             cstmt = con.prepareCall("{call call_insert(?, ?, ?, ?)}");
             cstmt.setString(1, hakbun);
             cstmt.setString(2, name);
@@ -922,6 +929,7 @@ public class SearchExam_call {
 
             cstmt = con.prepareCall("{call call_search(?, ?, ?, ?)}");
             cstmt.setString(1, hakbun);
+            // ★ OUT 매개변수는 실행 전에 타입을 등록
             cstmt.registerOutParameter(1, Types.VARCHAR);
             cstmt.registerOutParameter(2, Types.VARCHAR);
             cstmt.registerOutParameter(3, Types.VARCHAR);
@@ -930,6 +938,7 @@ public class SearchExam_call {
 
             System.out.println("hakbun\tname\taddr\tphone");
             System.out.println("================================");
+            // ★ 실행 후 OUT 매개변수 값을 getString으로 꺼냄
             System.out.print(cstmt.getString(1) + "\t");
             System.out.print(cstmt.getString(2) + "\t");
             System.out.print(cstmt.getString(3) + "\t");
@@ -1002,7 +1011,7 @@ public class UpdateExam_CALL {
             Class.forName(driver);
             con = DriverManager.getConnection(url, "root", "");
 
-            cstmt = con.prepareCall("{call call_update(?, ?, ?)}");
+            cstmt = con.prepareCall("{call call_update(?, ?, ?)}"); // ★ call_update 프로시저 호출
             cstmt.setString(1, hakbun);
             cstmt.setString(2, addr);
             cstmt.setString(3, phone);
@@ -1070,7 +1079,7 @@ public class DeleteExam_CALL {
             Class.forName(driver);
             con = DriverManager.getConnection(url, "root", "");
 
-            cstmt = con.prepareCall("{call call_delete(?)}");
+            cstmt = con.prepareCall("{call call_delete(?)}"); // ★ call_delete 프로시저 호출
             cstmt.setString(1, hakbun);
             cstmt.executeUpdate();
 
@@ -1125,7 +1134,7 @@ public class SelectExam_CALL {
             con = DriverManager.getConnection(url, "root", "");
 
             cstmt = con.prepareCall("{call call_select()}");
-            rs = cstmt.executeQuery();
+            rs = cstmt.executeQuery(); // ★ 프로시저의 SELECT 결과를 ResultSet으로 받음
 
             System.out.println("hakbun\tname\taddr\tphone");
             System.out.println("================================");
@@ -1244,7 +1253,7 @@ import java.util.Scanner;
 public class SungjukEx06 {
     static BufferedReader in = new BufferedReader(
             new InputStreamReader(System.in));
-    static Connection conn = getConnection();
+    static Connection conn = getConnection(); // ★ 연결을 한 번 만들어 모든 메뉴가 같이 씀
 
     public static void main(String[] args) {
         int menu;
@@ -1329,7 +1338,7 @@ public class SungjukEx06 {
             pstmt.setInt(4, obj.eng);
             pstmt.setInt(5, obj.math);
             pstmt.setInt(6, obj.tot);
-            pstmt.setDouble(7, obj.avg);
+            pstmt.setDouble(7, obj.avg); // ★ 평균(double)은 setDouble로 지정
             pstmt.setString(8, obj.grade);
             rowNum = pstmt.executeUpdate();
             if (rowNum == 1)
@@ -1778,6 +1787,7 @@ public class GUIJDBCSungjuk {
 
         contentPane.add(panel4, BorderLayout.SOUTH);
 
+        // ★ 버튼마다 필요한 컴포넌트를 넘겨 같은 리스너 클래스로 처리
         button1.addActionListener(new EventActionListener(table));
         button2.addActionListener(new EventActionListener(table, hakbun, irum, kor, eng, math));
         button3.addActionListener(new EventActionListener(table));
@@ -1960,7 +1970,7 @@ public class EventActionListener implements ActionListener {
             if (rowNum == 0)
                 System.out.println("데이터 추가 실패!");
             else {
-                model.addRow(arr);
+                model.addRow(arr); // ★ DB 추가에 성공하면 표에도 행 추가
                 System.out.println("데이터 추가 성공!");
                 txtHakbun.setText("");
                 txtIrum.setText("");
@@ -1997,7 +2007,7 @@ public class EventActionListener implements ActionListener {
             if (rowNum == 0)
                 System.out.println("데이터베이스 삭제 실패!");
             else {
-                model.removeRow(row);
+                model.removeRow(row); // ★ DB 삭제에 성공하면 표에서도 행 삭제
                 System.out.println("데이터베이스 삭제 성공!");
             }
         } catch (Exception e1) {
@@ -2100,6 +2110,7 @@ class DrawingPanel extends JPanel {
         g.drawString("영어", 200, 270);
         g.drawString("수학", 300, 270);
         g.setColor(Color.RED);
+        // ★ 점수 × 2 높이의 막대(100점이면 200픽셀)
         if (korean > 0)
             g.fillRect(110, 250 - korean * 2, 10, korean * 2);
         if (english > 0)
