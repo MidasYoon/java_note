@@ -664,7 +664,7 @@ Delete from member Where hakbun ='1004'
 import java.io.*;
 import java.sql.*;
 
-public class InsertExam {
+public class PreparedInsertExam {
     public static void main(String[] args) {
         String driver = "com.mysql.cj.jdbc.Driver";
         String url = "jdbc:mysql://localhost:3306/malldb";
@@ -730,7 +730,7 @@ Member 테이블에 값 추가하기 .....
 import java.io.*;
 import java.sql.*;
 
-public class UpdateExam {
+public class PreparedUpdateExam {
     static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
     public static void main(String[] args) {
@@ -795,7 +795,7 @@ Member 테이블 값 갱신하기.....
 import java.io.*;
 import java.sql.*;
 
-public class DeleteExam {
+public class PreparedDeleteExam {
     static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
     public static void main(String[] args) {
@@ -866,7 +866,7 @@ DELIMITER ;
 import java.io.*;
 import java.sql.*;
 
-public class InsertExam_CALL {
+public class CallInsertExam {
     public static void main(String[] args) {
         String driver = "com.mysql.cj.jdbc.Driver";
         String url = "jdbc:mysql://localhost:3306/malldb";
@@ -951,7 +951,7 @@ delimiter ;
 import java.io.*;
 import java.sql.*;
 
-public class SearchExam_call {
+public class CallSearchExam {
     public static void main(String[] args) {
         String driver = "com.mysql.cj.jdbc.Driver";
         String url = "jdbc:mysql://localhost:3306/malldb";
@@ -1029,7 +1029,7 @@ delimiter ;
 import java.io.*;
 import java.sql.*;
 
-public class UpdateExam_CALL {
+public class CallUpdateExam {
     public static void main(String[] args) {
         String driver = "com.mysql.cj.jdbc.Driver";
         String url = "jdbc:mysql://localhost:3306/malldb";
@@ -1101,7 +1101,7 @@ delimiter ;
 import java.io.*;
 import java.sql.*;
 
-public class DeleteExam_CALL {
+public class CallDeleteExam {
     public static void main(String[] args) {
         String driver = "com.mysql.cj.jdbc.Driver";
         String url = "jdbc:mysql://localhost:3306/malldb";
@@ -1162,7 +1162,7 @@ delimiter ;
 
 import java.sql.*;
 
-public class SelectExam_CALL {
+public class CallSelectExam {
     public static void main(String[] args) {
         String driver = "com.mysql.cj.jdbc.Driver";
         String url = "jdbc:mysql://localhost:3306/malldb";
@@ -1291,7 +1291,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class SungjukEx06 {
+public class SungjukJDBCEx {
     static BufferedReader in = new BufferedReader(
             new InputStreamReader(System.in));
     static Connection conn = getConnection(); // ★ 연결을 한 번 만들어 모든 메뉴가 같이 씀
