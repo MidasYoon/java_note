@@ -238,14 +238,14 @@ class JDBCExample2 {
             stmt = conn.createStatement(); // ★ Statement 객체를 얻음
             // ★ select문을 실행하고 결과를 ResultSet으로 받음
             rs = stmt.executeQuery("select code, name, price, maker from goodsinfo");
-            System.out.println("상품코드 상품명\t\t가격 제조사");
+            System.out.println("상품코드    상품명               가격  제조사");
             System.out.println("----------------------------------------------");
             while (rs.next()) { // ★ 다음 행이 없을 때(false)까지 한 행씩 읽음
                 String code = rs.getString("code");
                 String name = rs.getString("name");
                 int price = rs.getInt("price");
                 String maker = rs.getString("maker");
-                System.out.printf("%8s%s\t%12d%s\n", code,
+                System.out.printf("%-8s%-10s%10d  %s\n", code,
                         name, price, maker);
             }
         } catch (ClassNotFoundException cnfe) {
@@ -270,13 +270,13 @@ class JDBCExample2 {
 ↳ 실행 결과
 
 ```text
-상품코드 상품명                가격 제조사
+상품코드    상품명               가격  제조사
 ----------------------------------------------
-   10001디지털 TV        350000LG
-   10002DVD 플레이어              250000LG
-   10003디지털 카메라       210000삼성
-   10004전자사전          180000아이리버
-   10005벽걸이 에어컨       400000삼성
+10001   디지털 TV        350000  LG
+10002   DVD 플레이어      250000  LG
+10003   디지털 카메라       210000  삼성
+10004   전자사전          180000  아이리버
+10005   벽걸이 에어컨       400000  삼성
 ```
 
 ---
@@ -311,14 +311,14 @@ public class JDBCExample3 {
             // ★ 입력한 상품명을 where 조건에 이어 붙여 조회
             rs = stmt.executeQuery("select code, name, price, maker " +
                     "from goodsinfo where name='" + str + "'");
-            System.out.println("\n상품코드 상품명\t\t가격 제조사");
+            System.out.println("\n상품코드    상품명               가격  제조사");
             System.out.println("----------------------------------------------");
             while (rs.next()) {
                 String code = rs.getString("code");
                 String name = rs.getString("name");
                 int price = rs.getInt("price");
                 String maker = rs.getString("maker");
-                System.out.printf("%8s%s\t%12d%s\n", code, name, price, maker);
+                System.out.printf("%-8s%-10s%10d  %s\n", code, name, price, maker);
             }
         } catch (ClassNotFoundException cnfe) {
             System.out.println("해당 클래스를 찾을 수 없습니다." + cnfe.getMessage());
@@ -346,9 +346,9 @@ public class JDBCExample3 {
 ```text
 조회할 상품명 입력 => 디지털 TV⏎
 
-상품코드 상품명                가격 제조사
+상품코드    상품명               가격  제조사
 ----------------------------------------------
-   10001디지털 TV        350000LG
+10001   디지털 TV        350000  LG
 ```
 
 ### 데이터의 입력/수정/삭제
@@ -511,8 +511,8 @@ public class InsertExam {
             System.out.println("데이터베이스 연결 실패! = " + e.getMessage());
         } finally {
             try {
-                if (con != null) con.close();
                 if (stmt != null) stmt.close();
+                if (con != null) con.close();
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
@@ -703,8 +703,8 @@ public class PreparedInsertExam {
             System.out.println("데이터베이스 연결 실패! = " + e.getMessage());
         } finally {
             try {
-                if (con != null) con.close();
                 if (pstmt != null) pstmt.close();
+                if (con != null) con.close();
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
@@ -907,8 +907,8 @@ public class CallInsertExam {
             System.out.println("데이터베이스 연결 실패! = " + e.getMessage());
         } finally {
             try {
-                if (con != null) con.close();
                 if (cstmt != null) cstmt.close();
+                if (con != null) con.close();
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
@@ -975,7 +975,7 @@ public class CallSearchExam {
             cstmt.registerOutParameter(2, Types.VARCHAR);
             cstmt.registerOutParameter(3, Types.VARCHAR);
             cstmt.registerOutParameter(4, Types.VARCHAR);
-            cstmt.executeQuery();
+            cstmt.execute();
 
             System.out.println("hakbun\tname\taddr\tphone");
             System.out.println("================================");
@@ -983,7 +983,7 @@ public class CallSearchExam {
             System.out.print(cstmt.getString(1) + "\t");
             System.out.print(cstmt.getString(2) + "\t");
             System.out.print(cstmt.getString(3) + "\t");
-            System.out.print(cstmt.getString(4) + "\t");
+            System.out.println(cstmt.getString(4));
         } catch (Exception e) {
             System.out.println("데이터베이스 연결 실패!");
             e.printStackTrace();
@@ -1041,7 +1041,7 @@ public class CallUpdateExam {
         try {
             BufferedReader br = new BufferedReader(
                     new InputStreamReader(System.in));
-            System.out.println("Member 테이블에 값 추가하기 .....");
+            System.out.println("Member 테이블 값 갱신하기.....");
             System.out.print("학번 입력 : ");
             hakbun = br.readLine();
             System.out.print("주소 입력 : ");
@@ -1063,8 +1063,8 @@ public class CallUpdateExam {
             System.out.println("데이터베이스 연결 실패! = " + e.getMessage());
         } finally {
             try {
-                if (con != null) con.close();
                 if (cstmt != null) cstmt.close();
+                if (con != null) con.close();
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
@@ -1076,7 +1076,7 @@ public class CallUpdateExam {
 ↳ 실행 결과
 
 ```text
-Member 테이블에 값 추가하기 .....
+Member 테이블 값 갱신하기.....
 학번 입력 : 1006⏎
 주소 입력 : 제주⏎
 전화번호 입력 : 010-6666-0000⏎
@@ -1113,7 +1113,7 @@ public class CallDeleteExam {
         try {
             BufferedReader br = new BufferedReader(
                     new InputStreamReader(System.in));
-            System.out.println("Member 테이블에 값 추가하기 .....");
+            System.out.println("Member 테이블 값 삭제하기.....");
             System.out.print("학번 입력 : ");
             hakbun = br.readLine();
 
@@ -1129,8 +1129,8 @@ public class CallDeleteExam {
             System.out.println("데이터베이스 연결 실패! = " + e.getMessage());
         } finally {
             try {
-                if (con != null) con.close();
                 if (cstmt != null) cstmt.close();
+                if (con != null) con.close();
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
@@ -1142,7 +1142,7 @@ public class CallDeleteExam {
 ↳ 실행 결과
 
 ```text
-Member 테이블에 값 추가하기 .....
+Member 테이블 값 삭제하기.....
 학번 입력 : 1006⏎
 데이터베이스 연결 성공!
 ```
@@ -1288,7 +1288,7 @@ public class Sungjuk implements Serializable {
     }
 
     void output() {
-        System.out.printf("%4s%3s%3d%3d%3d%3d%.2f%2s\n",
+        System.out.printf("%6s  %-4s%6d%6d%6d%6d%8.2f%5s\n",
                 hakbun, irum, kor, eng, math, tot, avg, grade);
     }
 }
@@ -1420,11 +1420,11 @@ public class SungjukJDBCEx {
         try {
             String sql = "select * from sungjuk order by hakbun";
             pstmt = conn.prepareStatement(sql);
-            rs = pstmt.executeQuery(sql);
+            rs = pstmt.executeQuery();
 
             System.out.println("\n             *** 성적표 ***");
             System.out.println("======================================");
-            System.out.println(" 학번       이름       국어       영어       수학       총점       평균       등급");
+            System.out.println("  학번  이름     국어  영어  수학  총점    평균  등급");
             System.out.println("======================================");
 
             while (rs.next()) {
@@ -1480,7 +1480,7 @@ public class SungjukJDBCEx {
                 obj.grade = rs.getString("grade");
 
                 System.out.println("\n======================================");
-                System.out.println(" 학번       이름       국어       영어       수학       총점       평균       등급");
+                System.out.println("  학번  이름     국어  영어  수학  총점    평균  등급");
                 System.out.println("======================================");
                 obj.output();
                 System.out.println("======================================\n");
@@ -1632,9 +1632,9 @@ public class SungjukJDBCEx {
 
              *** 성적표 ***
 ======================================
- 학번       이름       국어       영어       수학       총점       평균       등급
+  학번  이름     국어  영어  수학  총점    평균  등급
 ======================================
-0001홍길동 90 80 7024080.00 우
+  0001  홍길동     90    80    70   240   80.00    우
 ======================================
 
 ** 메뉴 **
@@ -1650,9 +1650,9 @@ public class SungjukJDBCEx {
 조회할 학번 입력 => 0001⏎
 
 ======================================
- 학번       이름       국어       영어       수학       총점       평균       등급
+  학번  이름     국어  영어  수학  총점    평균  등급
 ======================================
-0001홍길동 90 80 7024080.00 우
+  0001  홍길동     90    80    70   240   80.00    우
 ======================================
 
 ** 메뉴 **
@@ -1763,7 +1763,7 @@ public class Sungjuk implements Serializable {
     }
 
     void output() {
-        System.out.printf("%4s%3s%3d%3d%3d%3d%.2f%2s\n",
+        System.out.printf("%6s  %-4s%6d%6d%6d%6d%8.2f%5s\n",
                 hakbun, irum, kor, eng, math, tot, avg, grade);
     }
 }
@@ -1898,7 +1898,7 @@ public class EventActionListener implements ActionListener {
             String sql = "select * from sungjuk order by hakbun";
 
             pstmt = con.prepareStatement(sql);
-            rs = pstmt.executeQuery(sql);
+            rs = pstmt.executeQuery();
 
             while (rs.next()) {
                 arr[0] = rs.getString("hakbun");
@@ -1986,7 +1986,7 @@ public class EventActionListener implements ActionListener {
 
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         String hakbun = model.getValueAt(row, 0).toString().trim();
-        System.out.println("이름 : " + hakbun);
+        System.out.println("학번 : " + hakbun);
 
         PreparedStatement pstmt = null;
         String sql = null;
@@ -2012,8 +2012,8 @@ public class EventActionListener implements ActionListener {
     }
 
     void update() {
-        int i, rowNum;
-        String irum = null, table_irum = null;
+        int i, rowNum, rowCount;
+        String tableHakbun = null;
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         Sungjuk obj = new Sungjuk();
 
@@ -2043,10 +2043,10 @@ public class EventActionListener implements ActionListener {
             if (rowNum == 0)
                 System.out.println("데이터베이스 수정 실패!");
             else {
-                rowNum = model.getRowCount();
-                for (i = 0; i < rowNum; i++) {
-                    table_irum = model.getValueAt(i, 0).toString().trim();
-                    if (table_irum.equals(irum)) {
+                rowCount = model.getRowCount();
+                for (i = 0; i < rowCount; i++) {
+                    tableHakbun = model.getValueAt(i, 0).toString().trim();
+                    if (tableHakbun.equals(obj.hakbun)) {
                         model.setValueAt(obj.kor, i, 2);
                         model.setValueAt(obj.eng, i, 3);
                         model.setValueAt(obj.math, i, 4);
@@ -2182,7 +2182,7 @@ insert into sungjuk values (?, ?, ?, ?, ?, ?, ?, ?)
 데이터 추가 성공!
 sql : update sungjuk set kor = ?, eng = ?, math = ?, tot = ?, avg = ?, grade = ? where hakbun = ?
 데이터베이스 수정 성공!=1
-이름 : 0001
+학번 : 0001
 데이터베이스 삭제 성공!
 ```
 
