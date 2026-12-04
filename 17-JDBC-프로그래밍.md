@@ -1215,6 +1215,7 @@ hakbun  name    addr    phone
 ---
 
 ```java
+// 파일: Sungjuk.java
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.Serializable;
@@ -1281,6 +1282,7 @@ public class Sungjuk implements Serializable {
 ```
 
 ```java
+// 파일: SungjukJDBCEx.java
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.sql.Connection;
@@ -1688,6 +1690,7 @@ public class SungjukJDBCEx {
 ---
 
 ```java
+// 파일: Sungjuk.java
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.Serializable;
@@ -1754,95 +1757,44 @@ public class Sungjuk implements Serializable {
 ```
 
 ```java
-import java.awt.BorderLayout;
-import java.awt.Container;
-import java.awt.Dimension;
+// 파일: DrawingPanel.java
+import java.awt.*;
+import javax.swing.*;
 
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.JTextField;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableColumn;
+class DrawingPanel extends JPanel {
+    int korean, english, math;
 
-public class GUIJDBCSungjuk {
-    public static void main(String[] args) {
-        JFrame frame = new JFrame("성적 프로그램");
-        frame.setPreferredSize(new Dimension(450, 600));
-        frame.setLocation(300, 50);
-        Container contentPane = frame.getContentPane();
-
-        String[] colNames = { "학번", "이름", "국어", "영어", "수학", "총점", "평균", "등급" };
-        DefaultTableModel model = new DefaultTableModel(colNames, 0);
-        JTable table = new JTable(model);
-
-        int[] widths = {70, 70, 50, 50, 50, 50, 50, 50};
-        for (int i = 0; i < widths.length; i++) {
-            TableColumn column = table.getColumnModel().getColumn(i);
-            column.setPreferredWidth(widths[i]);
+    public void paint(Graphics g) {
+        g.clearRect(0, 0, getWidth(), getHeight());
+        g.drawLine(50, 250, 350, 250);
+        for (int cnt = 1; cnt < 11; cnt++) {
+            g.drawString(cnt * 10 + "", 25, 255 - 20 * cnt);
+            g.drawLine(50, 250 - 20 * cnt, 350, 250 - 20 * cnt);
         }
+        g.drawLine(50, 20, 50, 250);
+        g.drawString("국어", 100, 270);
+        g.drawString("영어", 200, 270);
+        g.drawString("수학", 300, 270);
+        g.setColor(Color.RED);
+        // ★ 점수 × 2 높이의 막대(100점이면 200픽셀)
+        if (korean > 0)
+            g.fillRect(110, 250 - korean * 2, 10, korean * 2);
+        if (english > 0)
+            g.fillRect(210, 250 - english * 2, 10, english * 2);
+        if (math > 0)
+            g.fillRect(310, 250 - math * 2, 10, math * 2);
+    }
 
-        contentPane.add(new JScrollPane(table), BorderLayout.CENTER);
-
-        JTextField hakbun = new JTextField(5);
-        JTextField irum = new JTextField(5);
-        JTextField kor = new JTextField(3);
-        JTextField eng = new JTextField(3);
-        JTextField math = new JTextField(3);
-
-        JButton button1 = new JButton("조회");
-        JButton button2 = new JButton("추가");
-        JButton button3 = new JButton("삭제");
-        JButton button4 = new JButton("수정");
-        JButton button5 = new JButton("그래프");
-
-        JPanel panel1 = new JPanel();
-        panel1.add(new JLabel("학번"));
-        panel1.add(hakbun);
-        panel1.add(new JLabel(" 이름"));
-        panel1.add(irum);
-        panel1.add(new JLabel(" 국어"));
-        panel1.add(kor);
-        panel1.add(new JLabel(" 영어"));
-        panel1.add(eng);
-        panel1.add(new JLabel(" 수학"));
-        panel1.add(math);
-
-        JPanel panel2 = new JPanel();
-        panel2.add(button1);
-        panel2.add(button2);
-        panel2.add(button3);
-        panel2.add(button4);
-        panel2.add(button5);
-
-        DrawingPanel drawingPanel = new DrawingPanel();
-        drawingPanel.setPreferredSize(new Dimension(300, 300));
-
-        JPanel panel4 = new JPanel(new BorderLayout());
-        panel4.add(panel1, BorderLayout.NORTH);
-        panel4.add(panel2, BorderLayout.CENTER);
-        panel4.add(drawingPanel, BorderLayout.SOUTH);
-
-        contentPane.add(panel4, BorderLayout.SOUTH);
-
-        // ★ 버튼마다 필요한 컴포넌트를 넘겨 같은 리스너 클래스로 처리
-        button1.addActionListener(new EventActionListener(table));
-        button2.addActionListener(new EventActionListener(table, hakbun, irum, kor, eng, math));
-        button3.addActionListener(new EventActionListener(table));
-        button4.addActionListener(new EventActionListener(table, hakbun, kor, eng, math));
-        button5.addActionListener(new EventActionListener(table, drawingPanel));
-
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.pack();
-        frame.setVisible(true);
+    void setScores(int korean, int english, int math) {
+        this.korean = korean;
+        this.english = english;
+        this.math = math;
     }
 }
 ```
 
 ```java
+// 파일: EventActionListener.java
 /*
   create table sungjuk (
     hakbun varchar(4) primary key,
@@ -2133,37 +2085,91 @@ public class EventActionListener implements ActionListener {
 ```
 
 ```java
-import java.awt.*;
-import javax.swing.*;
+// 파일: GUIJDBCSungjuk.java
+import java.awt.BorderLayout;
+import java.awt.Container;
+import java.awt.Dimension;
 
-class DrawingPanel extends JPanel {
-    int korean, english, math;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableColumn;
 
-    public void paint(Graphics g) {
-        g.clearRect(0, 0, getWidth(), getHeight());
-        g.drawLine(50, 250, 350, 250);
-        for (int cnt = 1; cnt < 11; cnt++) {
-            g.drawString(cnt * 10 + "", 25, 255 - 20 * cnt);
-            g.drawLine(50, 250 - 20 * cnt, 350, 250 - 20 * cnt);
+public class GUIJDBCSungjuk {
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("성적 프로그램");
+        frame.setPreferredSize(new Dimension(450, 600));
+        frame.setLocation(300, 50);
+        Container contentPane = frame.getContentPane();
+
+        String[] colNames = { "학번", "이름", "국어", "영어", "수학", "총점", "평균", "등급" };
+        DefaultTableModel model = new DefaultTableModel(colNames, 0);
+        JTable table = new JTable(model);
+
+        int[] widths = {70, 70, 50, 50, 50, 50, 50, 50};
+        for (int i = 0; i < widths.length; i++) {
+            TableColumn column = table.getColumnModel().getColumn(i);
+            column.setPreferredWidth(widths[i]);
         }
-        g.drawLine(50, 20, 50, 250);
-        g.drawString("국어", 100, 270);
-        g.drawString("영어", 200, 270);
-        g.drawString("수학", 300, 270);
-        g.setColor(Color.RED);
-        // ★ 점수 × 2 높이의 막대(100점이면 200픽셀)
-        if (korean > 0)
-            g.fillRect(110, 250 - korean * 2, 10, korean * 2);
-        if (english > 0)
-            g.fillRect(210, 250 - english * 2, 10, english * 2);
-        if (math > 0)
-            g.fillRect(310, 250 - math * 2, 10, math * 2);
-    }
 
-    void setScores(int korean, int english, int math) {
-        this.korean = korean;
-        this.english = english;
-        this.math = math;
+        contentPane.add(new JScrollPane(table), BorderLayout.CENTER);
+
+        JTextField hakbun = new JTextField(5);
+        JTextField irum = new JTextField(5);
+        JTextField kor = new JTextField(3);
+        JTextField eng = new JTextField(3);
+        JTextField math = new JTextField(3);
+
+        JButton button1 = new JButton("조회");
+        JButton button2 = new JButton("추가");
+        JButton button3 = new JButton("삭제");
+        JButton button4 = new JButton("수정");
+        JButton button5 = new JButton("그래프");
+
+        JPanel panel1 = new JPanel();
+        panel1.add(new JLabel("학번"));
+        panel1.add(hakbun);
+        panel1.add(new JLabel(" 이름"));
+        panel1.add(irum);
+        panel1.add(new JLabel(" 국어"));
+        panel1.add(kor);
+        panel1.add(new JLabel(" 영어"));
+        panel1.add(eng);
+        panel1.add(new JLabel(" 수학"));
+        panel1.add(math);
+
+        JPanel panel2 = new JPanel();
+        panel2.add(button1);
+        panel2.add(button2);
+        panel2.add(button3);
+        panel2.add(button4);
+        panel2.add(button5);
+
+        DrawingPanel drawingPanel = new DrawingPanel();
+        drawingPanel.setPreferredSize(new Dimension(300, 300));
+
+        JPanel panel4 = new JPanel(new BorderLayout());
+        panel4.add(panel1, BorderLayout.NORTH);
+        panel4.add(panel2, BorderLayout.CENTER);
+        panel4.add(drawingPanel, BorderLayout.SOUTH);
+
+        contentPane.add(panel4, BorderLayout.SOUTH);
+
+        // ★ 버튼마다 필요한 컴포넌트를 넘겨 같은 리스너 클래스로 처리
+        button1.addActionListener(new EventActionListener(table));
+        button2.addActionListener(new EventActionListener(table, hakbun, irum, kor, eng, math));
+        button3.addActionListener(new EventActionListener(table));
+        button4.addActionListener(new EventActionListener(table, hakbun, kor, eng, math));
+        button5.addActionListener(new EventActionListener(table, drawingPanel));
+
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.pack();
+        frame.setVisible(true);
     }
 }
 ```
