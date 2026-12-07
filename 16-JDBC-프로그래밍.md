@@ -241,7 +241,7 @@ class JDBCExample2 {
             System.out.println("상품코드    상품명               가격  제조사");
             System.out.println("----------------------------------------------");
             while (rs.next()) { // ★ 다음 행이 없을 때(false)까지 한 행씩 읽음
-                String code = rs.getString("code");
+                String code = rs.getString("code"); // ★ 현재 행에서 열 이름으로 값을 읽음
                 String name = rs.getString("name");
                 int price = rs.getInt("price");
                 String maker = rs.getString("maker");

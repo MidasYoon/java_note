@@ -106,7 +106,7 @@ class ArrayListExample2 {
         list.add(2, "키위"); // ★ 인덱스 2에 삽입 → 포도, 딸기, 키위, 복숭아
         list.set(0, "오렌지"); // ★ 인덱스 0을 교체 → 오렌지, 딸기, 키위, 복숭아
         list.remove(1); // ★ 인덱스 1을 삭제 → 오렌지, 키위, 복숭아
-        list.remove("키위");
+        list.remove("키위"); // ★ 객체로 삭제 → 오렌지, 복숭아
         int num = list.size();
         for (int cnt = 0; cnt < num; cnt++) {
             String str = list.get(cnt);
