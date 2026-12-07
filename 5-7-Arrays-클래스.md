@@ -14,7 +14,7 @@
 
 ### 배열 항목 정렬 : sort(배열)
 
-> 💡 Comparable<Member>는 객체끼리 크기를 비교하는 기준(compareTo 메서드)을 정하는 인터페이스로, Arrays.sort()가 이 기준으로 객체 배열을 정렬한다. compareTo()는 자신이 앞이면 음수, 같으면 0, 뒤면 양수를 리턴하고, String의 compareTo()는 사전 순서로 비교한다. <Member> 같은 꺾쇠 표기는 제네릭으로 뒤에서 배운다.
+> 💡 Comparable<Member>는 객체끼리 크기를 비교하는 기준(compareTo 메서드)을 정하는 인터페이스로, Arrays.sort()가 이 기준으로 객체 배열을 정렬한다. compareTo()는 자신이 앞이면 음수, 같으면 0, 뒤면 양수를 리턴하고, String의 compareTo()는 사전 순서로 비교한다. <Member> 같은 꺾쇠 표기는 제네릭으로 8장에서 배운다.
 
 ```java
 // 파일: Member.java
