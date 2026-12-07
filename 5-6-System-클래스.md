@@ -22,7 +22,7 @@ System.in 필드는 표준 입력 처리, System.out 필드는 표준 출력에 
 
 표준 입력 필드 (타입은 InputStream)
 
-> 💡 InputStream, InputStreamReader, BufferedReader는 키보드 같은 장치에서 데이터를 읽어 오는 입출력 스트림 클래스(java.io 패키지)로 13장 「IO 기반 입출력」에서 배운다. 여기서는 System.in을 이렇게 감싸서 읽는다는 것만 알아 두자.
+> 💡 InputStream, InputStreamReader, BufferedReader는 키보드 같은 장치에서 데이터를 읽어 오는 입출력 스트림 클래스(java.io 패키지)로 12장 「IO 기반 입출력」에서 배운다. 여기서는 System.in을 이렇게 감싸서 읽는다는 것만 알아 두자.
 
 - 키보드로 입력을 받는 방법
     1. System.in 필드를 가지고 InputStreamReader 객체를 생성합니다.
@@ -315,7 +315,7 @@ public class SystemEnvExample {
     
     ![](5-6-System-%ED%81%B4%EB%9E%98%EC%8A%A4/6b208889-e42f-48b5-be83-247ba20a25b1.png)
     
-    > 💡 Properties는 키와 값을 문자열 쌍으로 저장하는 클래스이고, Set은 값을 중복 없이 모아 두는 컬렉션이다. 컬렉션은 11장 「컬렉션 프레임워크」에서 배운다.
+    > 💡 Properties는 키와 값을 문자열 쌍으로 저장하는 클래스이고, Set은 값을 중복 없이 모아 두는 컬렉션이다. 컬렉션은 10장 「컬렉션 프레임워크」에서 배운다.
     
     ```java
     import java.util.Properties;

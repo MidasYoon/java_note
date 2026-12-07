@@ -1,4 +1,4 @@
-# 13-5. PrintWriter/PrintStream
+# 12-5. PrintWriter/PrintStream
 
 데이터를 포맷해서 파일로 출력하는 클래스
 
@@ -8,7 +8,7 @@
 
 - PrintWriter 객체를 생성
     
-    ![](13-5-PrintWriter-PrintStream/a2c40c0f-d63b-4838-b1a3-59ce26c8af07.png)
+    ![](12-5-PrintWriter-PrintStream/a2c40c0f-d63b-4838-b1a3-59ce26c8af07.png)
     
 - print, println, printf 메서드 호출
     

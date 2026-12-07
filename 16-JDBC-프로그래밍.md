@@ -1,4 +1,4 @@
-# 17. JDBC 프로그래밍
+# 16. JDBC 프로그래밍
 
 ## 데이터베이스에 대하여
 
@@ -6,70 +6,70 @@
 
 - 데이터베이스 : 여러 프로그램이 필요로 하는 데이터를 한 곳에 모아놓고 통합 관리하는 곳
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/ddcc2aa6-9c2d-4891-8b06-8f4e6f0d67c7.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/ddcc2aa6-9c2d-4891-8b06-8f4e6f0d67c7.png)
     
 - 여러 종류의 데이터베이스
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/23d04153-845b-4e12-becc-50054edca498.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/23d04153-845b-4e12-becc-50054edca498.png)
     
 
 ### 테이블의 설계
 
 - 관계형 데이터베이스의 테이블에 저장할 수 있는 데이터
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/56fd675d-e57a-4e18-bcb2-0f1b0248b333.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/56fd675d-e57a-4e18-bcb2-0f1b0248b333.png)
     
 - 테이블을 생성하는 명령문
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/80fc4edd-cf1d-4458-aea5-b0f30b348f8e.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/80fc4edd-cf1d-4458-aea5-b0f30b348f8e.png)
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/17f2e1eb-9b07-4f29-9f36-bbfacf5186e6.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/17f2e1eb-9b07-4f29-9f36-bbfacf5186e6.png)
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/725ca52f-14b5-4ee5-a4cc-644732099bf8.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/725ca52f-14b5-4ee5-a4cc-644732099bf8.png)
     
 - 테이블을 생성하는 방법
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/6abfd1da-d884-45bd-9f8e-f5f173f6dbe2.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/6abfd1da-d884-45bd-9f8e-f5f173f6dbe2.png)
     
 
 ### 데이터의 저장
 
 - 테이블에 데이터를 저장하는 명령문
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/0156d7f8-f379-40ca-905d-4e64c344d9d6.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/0156d7f8-f379-40ca-905d-4e64c344d9d6.png)
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/bdfc8aea-d76b-4d09-83c5-077e0efbd18b.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/bdfc8aea-d76b-4d09-83c5-077e0efbd18b.png)
     
 
 ### 데이터의 조회
 
 - 테이블의 데이터를 읽어오는 명령문
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/6f1f0db1-e697-494e-a095-bd760d064aba.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/6f1f0db1-e697-494e-a095-bd760d064aba.png)
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/bb1fec52-9a02-45a3-81eb-a42ca1738fd8.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/bb1fec52-9a02-45a3-81eb-a42ca1738fd8.png)
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/86fc1d11-495f-44de-8ea8-a48a4536bb6f.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/86fc1d11-495f-44de-8ea8-a48a4536bb6f.png)
     
 - 테이블에 있는 데이터를 조회하는 방법
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/96695f37-bcf6-4e86-a752-6a7e122b8277.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/96695f37-bcf6-4e86-a752-6a7e122b8277.png)
     
 
 ### 데이터의 수정
 
 - 테이블의 데이터를 수정하는 명령문
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/56a9f82c-9206-4cc6-a4e5-cad85ffaaad0.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/56a9f82c-9206-4cc6-a4e5-cad85ffaaad0.png)
     
 
 ### 데이터의 삭제
 
 - 테이블의 데이터를 삭제하는 방법
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/b2fd626a-0e24-45c0-957e-81c360191855.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/b2fd626a-0e24-45c0-957e-81c360191855.png)
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/5923ca75-ef1a-4b73-ad06-bd6d8e0f8cb6.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/5923ca75-ef1a-4b73-ad06-bd6d8e0f8cb6.png)
     
 
 ## JDBC를 이용한 프로그램 작성하기
@@ -78,23 +78,23 @@
 
 - 자바 프로그램에서 데이터베이스를 사용하는 4단계의 과정
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/bdab44fc-9936-4bdf-8393-ace016122580.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/bdab44fc-9936-4bdf-8393-ace016122580.png)
     
 - JDBC 드라이버의 로드
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/de84ad81-7e80-45be-9e9d-f8079931b075.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/de84ad81-7e80-45be-9e9d-f8079931b075.png)
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/49cd88ce-f0a2-4afc-8f07-4eaaa0a2d742.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/49cd88ce-f0a2-4afc-8f07-4eaaa0a2d742.png)
     
     > 💡 위 그림의 `com.mysql.jdbc.Driver`는 옛 MySQL 드라이버 이름이다. 이 노트의 예제는 MySQL Connector/J 8의 `com.mysql.cj.jdbc.Driver`를 쓴다. 오라클은 `Class.forName("oracle.jdbc.driver.OracleDriver");`를 사용한다(아래 「(참고) 오라클을 쓸 때」).
     
 - 데이터베이스로의 연결
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/1843f15b-8ab8-46af-b814-99fdae0f39a5.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/1843f15b-8ab8-46af-b814-99fdae0f39a5.png)
     
 - 데이터베이스 연결 끊기
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/7afff882-0b7c-4a1a-b8a3-ff694042a923.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/7afff882-0b7c-4a1a-b8a3-ff694042a923.png)
     
 
 - 실습 준비 : 이 장의 예제는 MySQL(MariaDB)의 malldb 데이터베이스를 사용한다. 예제를 실행하기 전에 아래 SQL로 데이터베이스와 테이블을 만들어 둔다. goodsinfo는 앞 절 「데이터베이스에 대하여」에서 만든 상품 정보 테이블이고, member는 아래 「Statement의 종류」 절의 예제에서 쓴다.
@@ -198,29 +198,29 @@ class JDBCExample1 {
 
 1. Statement 객체를 얻는다.
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/b4113c56-5555-4b00-84c3-b3eb0e28183d.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/b4113c56-5555-4b00-84c3-b3eb0e28183d.png)
     
 2. executeQuery 메서드를 호출
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/62c83752-0b89-4731-974d-814c42eba24a.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/62c83752-0b89-4731-974d-814c42eba24a.png)
     
 3. next 메서드를 호출
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/f972cd1e-c1d8-4065-ad1c-10f0996207ec.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/f972cd1e-c1d8-4065-ad1c-10f0996207ec.png)
     
 4. getInt, getString, getFloat 메서드를 호출하여 특정 컬럼의 값을 가져온다.
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/44cd62db-90df-4246-a896-c8157aa9dd3e.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/44cd62db-90df-4246-a896-c8157aa9dd3e.png)
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/3e5f2a78-9fec-4825-9f17-97dc8cb33cee.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/3e5f2a78-9fec-4825-9f17-97dc8cb33cee.png)
     
 5. ResultSet 객체에 대해 close 메서드를 호출
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/7dbc17e3-e1bd-496b-af7d-1b2ef9f2298c.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/7dbc17e3-e1bd-496b-af7d-1b2ef9f2298c.png)
     
 6. Statement 객체에 대해 close 메서드를 호출
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/c35855ad-dc0f-474f-9b64-b2c79b1dfef0.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/c35855ad-dc0f-474f-9b64-b2c79b1dfef0.png)
     
 
 ```java
@@ -355,11 +355,11 @@ public class JDBCExample3 {
 
 1. Statement 객체를 얻는다.
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/db3df583-ad45-4861-91ac-6ea0a858e44f.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/db3df583-ad45-4861-91ac-6ea0a858e44f.png)
     
 2. executeUpdate 메서드를 호출
     
-    ![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/faeb3a0c-970f-43e6-bcd0-48b284953c2e.png)
+    ![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/faeb3a0c-970f-43e6-bcd0-48b284953c2e.png)
     
 
 ```java
@@ -1227,7 +1227,7 @@ hakbun  name    addr    phone
 
 ## 연습문제
 
-성적 처리 시리즈 ⑦ — 13-4와 달라진 점: 성적을 파일 대신 데이터베이스(malldb의 sungjuk 테이블)에 저장하고, PreparedStatement로 입력·출력·조회·수정·삭제한다(SungjukJDBCEx). 이어서 같은 기능을 창 화면으로 만들고 막대그래프도 그린다(GUIJDBCSungjuk).
+성적 처리 시리즈 ⑦ — 12-4와 달라진 점: 성적을 파일 대신 데이터베이스(malldb의 sungjuk 테이블)에 저장하고, PreparedStatement로 입력·출력·조회·수정·삭제한다(SungjukJDBCEx). 이어서 같은 기능을 창 화면으로 만들고 막대그래프도 그린다(GUIJDBCSungjuk).
 
 ```sql
 create table sungjuk (
@@ -2197,8 +2197,8 @@ sql : update sungjuk set kor = ?, eng = ?, math = ?, tot = ?, avg = ?, grade = ?
 
 ↳ 실행 화면 (0001 홍길동 90 80 70 추가 → 조회 후)
 
-![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/gui-sungjuk-select.png)
+![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/gui-sungjuk-select.png)
 
 ↳ 실행 화면 (95 85 75로 수정 → 표에서 행 선택 → 그래프 클릭 후)
 
-![](17-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/gui-sungjuk-graph.png)
+![](16-JDBC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/gui-sungjuk-graph.png)
