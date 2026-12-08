@@ -503,15 +503,15 @@ public class PredicateExample {
 
 ### andThen()과 compose() 디폴트 메서드
 
-- andThen()과 compose()
-    - 두 개의 함수적 인터페이스를 순차적으로 연결하고, 첫 번째 처리 결과를 두 번째 매개값으로 제공해서 최종 결과값을 얻을 때 사용
+- andThen(), compose()
     - Consumer, Function, Operator 종류의 함수적 인터페이스가 가지고 있는 디폴트 메서드
-    - 차이점 : 처리 순서 (andThen()은 호출한 인터페이스부터, compose()는 매개값으로 준 인터페이스부터 처리)
+    - 두 개의 함수적 인터페이스를 순차적으로 연결하고, 첫 번째 처리 결과를 두 번째 매개값으로 제공해서 최종 결과값을 얻을 때 사용
 
-        | andThen() | compose() |
-        | --- | --- |
-        | 호출한 인터페이스부터 처리 | 매개값으로 준 인터페이스부터 처리 |
-        |  ![](9-2-%ED%91%9C%EC%A4%80-API%EC%9D%98-%ED%95%A8%EC%88%98%EC%A0%81-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4/02-andThen-%EC%97%B0%EA%B2%B0.jpg) |     ![](9-2-%ED%91%9C%EC%A4%80-API%EC%9D%98-%ED%95%A8%EC%88%98%EC%A0%81-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4/03-compose-%EC%97%B0%EA%B2%B0.jpg) |
+    | 메서드 | 처리 순서 | 그림 |
+    | --- | --- | --- |
+    | andThen() | 호출한 인터페이스부터 처리 | ![](9-2-%ED%91%9C%EC%A4%80-API%EC%9D%98-%ED%95%A8%EC%88%98%EC%A0%81-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4/02-andThen-%EC%97%B0%EA%B2%B0.jpg) |
+    | compose() | 매개값으로 준 인터페이스부터 처리 |     ![](9-2-%ED%91%9C%EC%A4%80-API%EC%9D%98-%ED%95%A8%EC%88%98%EC%A0%81-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4/03-compose-%EC%97%B0%EA%B2%B0.jpg) |
+
 
     | 종류 | 함수적 인터페이스 | andThen() | compose() |
     | --- | --- | --- | --- |
@@ -677,74 +677,77 @@ public class PredicateExample {
 
 ### and(), or(), negate() 디폴트 메서드와 isEqual() 정적 메서드
 
-- **Predicate 종류의 함수적 인터페이스는 and(), or(), negate() 디폴트 메서드를 가지고 있음**
-    - 이 메서드들은 각각 논리 연산자인 `&&`, `||`, `!`과 대응된다고 볼 수 있음
-    - and() 메서드는 두 Predicate가 모두 true를 리턴하면 최종적으로 true를 리턴하는 Predicate를 생성함
-    - or()는 두 Predicate 중 하나만 true를 리턴하더라도 최종적으로 true를 리턴하는 Predicate를 생성함
-    - negate()는 원래 Predicate의 결과가 true이면 false로, false이면 true를 리턴하는 새로운 Predicate를 생성함
-- 다음은 and(), or(), negate() 디폴트 메서드를 제공하는 Predicate 함수적 인터페이스들임
+- and(), or(), negate()
+    - Predicate 종류의 함수적 인터페이스가 가지고 있는 디폴트 메서드
+    - 각각 논리 연산자인 `&&`, `||`, `!`과 대응
 
+    | 메서드 | 설명 |
+    | --- | --- |
+    | and() | 두 Predicate가 모두 true를 리턴하면 최종적으로 true를 리턴하는 Predicate를 생성 | 
+    | or() | 두 Predicate 중 하나만 true를 리턴하더라도 최종적으로 true를 리턴하는 Predicate를 생성 | 
+    | negate() | 원래 Predicate의 결과가 true이면 false로, false이면 true를 리턴하는 새로운 Predicate를 생성 |
+ 
     | 종류 | 함수적 인터페이스 | and() | or() | negate() |
     | --- | --- | --- | --- | --- |
     | Predicate | `Predicate<T>` | O | O | O |
     | Predicate | `BiPredicate<T, U>` | O | O | O |
-    | Predicate | DoublePredicate | O | O | O |
-    | Predicate | IntPredicate | O | O | O |
-    | Predicate | LongPredicate | O | O | O |
+    | Predicate | `DoublePredicate` | O | O | O |
+    | Predicate | `IntPredicate` | O | O | O |
+    | Predicate | `LongPredicate` | O | O | O |
 
-- 다음 예제는 2의 배수와 3의 배수를 조사하는 두 Predicate를 논리 연산한 새로운 Predicate를 생성함
 
-```java
-// 파일: PredicateAndOrNegateExample.java
-// Predicate 간의 논리 연산
-import java.util.function.IntPredicate;
+    ```java
+    // 파일: PredicateAndOrNegateExample.java
+    // Predicate 간의 논리 연산
+    import java.util.function.IntPredicate;
 
-public class PredicateAndOrNegateExample {
-    public static void main(String[] args) {
-        // 2의 배수 검사
-        IntPredicate predicateA = a -> a % 2 == 0;
+    public class PredicateAndOrNegateExample {
+        public static void main(String[] args) {
+            // 2의 배수 검사
+            IntPredicate predicateA = a -> a % 2 == 0;
 
-        // 3의 배수 검사
-        IntPredicate predicateB = (a) -> a % 3 == 0;
+            // 3의 배수 검사
+            IntPredicate predicateB = (a) -> a % 3 == 0;
 
-        IntPredicate predicateAB;
-        boolean result;
+            IntPredicate predicateAB;
+            boolean result;
 
-        // and()
-        predicateAB = predicateA.and(predicateB); // ★ &&와 대응: 9는 2의 배수가 아니므로 false
-        result = predicateAB.test(9);
-        System.out.println("9는 2와 3의 배수입니까? " + result);
+            // and()
+            predicateAB = predicateA.and(predicateB); // ★ &&와 대응: 9는 2의 배수가 아니므로 false
+            result = predicateAB.test(9);
+            System.out.println("9는 2와 3의 배수입니까? " + result);
 
-        // or()
-        predicateAB = predicateA.or(predicateB); // ★ ||와 대응: 9는 3의 배수이므로 true
-        result = predicateAB.test(9);
-        System.out.println("9는 2 또는 3의 배수입니까? " + result);
+            // or()
+            predicateAB = predicateA.or(predicateB); // ★ ||와 대응: 9는 3의 배수이므로 true
+            result = predicateAB.test(9);
+            System.out.println("9는 2 또는 3의 배수입니까? " + result);
 
-        // negate()
-        predicateAB = predicateA.negate(); // ★ !와 대응: 2의 배수가 아니면 true
-        result = predicateAB.test(9);
-        System.out.println("9는 홀수입니까? " + result);
+            // negate()
+            predicateAB = predicateA.negate(); // ★ !와 대응: 2의 배수가 아니면 true
+            result = predicateAB.test(9);
+            System.out.println("9는 홀수입니까? " + result);
+        }
     }
-}
-```
+    ```
 
-↳ 실행 결과
+    ↳ 실행 결과
 
-```text
-9는 2와 3의 배수입니까? false
-9는 2 또는 3의 배수입니까? true
-9는 홀수입니까? true
-```
+    ```text
+    9는 2와 3의 배수입니까? false
+    9는 2 또는 3의 배수입니까? true
+    9는 홀수입니까? true
+    ```
 
-- **`Predicate<T>` 함수적 인터페이스는 and(), or(), negate() 디폴트 메서드 이외에 isEqual() 정적 메서드를 추가로 제공함**
-    - isEqual() 메서드는 test() 매개값인 sourceObject와 isEqual()의 매개값인 targetObject를 java.util.Objects 클래스의 equals()의 매개값으로 제공하고, Objects.equals(sourceObject, targetObject)의 리턴값을 얻어 새로운 `Predicate<T>`를 생성함
+- isEqual() 정적 메서드
+    - Predicate 종류의 함수적 인터페이스가 가지고 있는 정적 메서드
+    - test() 매개값인 sourceObject와 isEqual()의 매개값인 targetObject를 java.util.Objects 클래스의 equals()의 매개값으로 제공하고, Objects.equals(sourceObject, targetObject)의 리턴값을 얻어 새로운 `Predicate<T>`를 생성
 
         ```java
         Predicate<Object> predicate = Predicate.isEqual(targetObject);
         boolean result = predicate.test(sourceObject); // ★ 동등 비교: Objects.equals(sourceObject, targetObject) 실행
         ```
 
-    - Objects.equals(sourceObject, targetObject)는 다음과 같은 리턴값을 제공함
+    - Objects.equals(sourceObject, targetObject)의 리턴값
 
         | sourceObject | targetObject | 리턴값 |
         | --- | --- | --- |
@@ -753,57 +756,57 @@ public class PredicateAndOrNegateExample {
         | null | not null | false |
         | not null | not null | sourceObject.equals(targetObject)의 리턴값 |
 
-- 다음 예제는 두 문자열을 비교하기 위해 Predicate의 isEqual() 정적 메서드를 사용했음
 
-```java
-// 파일: PredicateIsEqualExample.java
-// isEqual() 정적 메서드
-import java.util.function.Predicate;
+    ```java
+    // 파일: PredicateIsEqualExample.java
+    // isEqual() 정적 메서드
+    import java.util.function.Predicate;
 
-public class PredicateIsEqualExample {
-    public static void main(String[] args) {
-        Predicate<String> predicate;
+    public class PredicateIsEqualExample {
+        public static void main(String[] args) {
+            Predicate<String> predicate;
 
-        // ★ isEqual()의 매개값이 targetObject, test()의 매개값이 sourceObject
-        predicate = Predicate.isEqual(null);
-        System.out.println("null, null: " + predicate.test(null));
+            // ★ isEqual()의 매개값이 targetObject, test()의 매개값이 sourceObject
+            predicate = Predicate.isEqual(null);
+            System.out.println("null, null: " + predicate.test(null));
 
-        predicate = Predicate.isEqual("Java8");
-        System.out.println("null, Java8: " + predicate.test(null));
+            predicate = Predicate.isEqual("Java8");
+            System.out.println("null, Java8: " + predicate.test(null));
 
-        predicate = Predicate.isEqual(null);
-        System.out.println("Java8, null: " + predicate.test("Java8"));
+            predicate = Predicate.isEqual(null);
+            System.out.println("Java8, null: " + predicate.test("Java8"));
 
-        predicate = Predicate.isEqual("Java8");
-        System.out.println("Java8, Java8: " + predicate.test("Java8")); // ★ 둘 다 not null → "Java8".equals("Java8") = true
+            predicate = Predicate.isEqual("Java8");
+            System.out.println("Java8, Java8: " + predicate.test("Java8")); // ★ 둘 다 not null → "Java8".equals("Java8") = true
 
-        predicate = Predicate.isEqual("Java8");
-        System.out.println("Java7, Java8: " + predicate.test("Java7"));
+            predicate = Predicate.isEqual("Java8");
+            System.out.println("Java7, Java8: " + predicate.test("Java7"));
+        }
     }
-}
-```
+    ```
 
-↳ 실행 결과
+    ↳ 실행 결과
 
-```text
-null, null: true
-null, Java8: false
-Java8, null: false
-Java8, Java8: true
-Java7, Java8: false
-```
+    ```text
+    null, null: true
+    null, Java8: false
+    Java8, null: false
+    Java8, Java8: true
+    Java7, Java8: false
+    ```
 
 ### minBy(), maxBy() 정적 메서드
 
-- **`BinaryOperator<T>` 함수적 인터페이스는 minBy()와 maxBy() 정적 메서드를 제공함**
-    - 이 두 메서드는 **매개값으로 제공되는 Comparator를 이용해서 최대 T와 최소 T를 얻는 `BinaryOperator<T>`를 리턴함**
+- minBy(), maxBy()
+    - `BinaryOperator<T>` 함수적 인터페이스가 가지고 있는 정적 메서드
+    - 매개값으로 제공되는 Comparator를 이용해서 최대 T와 최소 T를 얻는 `BinaryOperator<T>`를 리턴
 
     | 리턴 타입 | 정적 메서드 |
     | --- | --- |
     | `BinaryOperator<T>` | `minBy(Comparator<? super T> comparator)` |
     | `BinaryOperator<T>` | `maxBy(Comparator<? super T> comparator)` |
 
-- `Comparator<T>`는 다음과 같이 선언된 함수적 인터페이스임
+- `Comparator<T>`
     - o1과 o2를 비교해서 o1이 작으면 음수를, o1과 o2가 동일하면 0을, o1이 크면 양수를 리턴하는 compare() 메서드가 선언되어 있음
 
     ```java
@@ -813,20 +816,13 @@ Java7, Java8: false
     }
     ```
 
-- `Comparator<T>`를 타겟 타입으로 하는 람다식은 다음과 같이 작성할 수 있음
-
     ```java
+    // `Comparator<T>`를 타겟 타입으로 하는 람다식의 작성
     (o1, o2) -> { ...; return int값; }
-    ```
 
-- 만약 o1과 o2가 int 타입이라면 다음과 같이 Integer.compare(int, int) 메서드를 이용할 수 있음
-    - Integer.compare()는 첫 번째 매개값이 두 번째 매개값보다 작으면 음수, 같으면 0, 크면 양수를 리턴함
-
-    ```java
+    // o1과 o2가 int 타입이라면 Integer.compare(int, int) 메서드를 이용할 수 있음
     (o1, o2) -> Integer.compare(o1, o2);
     ```
-
-- 다음 예제는 두 과일의 값을 비교해서 값이 낮거나 높은 과일을 얻어냄
 
 ```java
 // 파일: Fruit.java
