@@ -914,7 +914,7 @@ false
 
 - (심화) requireNonNull()과 예외 메시지
     
-    > 💡 try { ... } catch (Exception e) { ... }는 예외가 발생해도 프로그램을 멈추지 않고 예외 메시지(e.getMessage())를 출력하려고 쓴 예외 처리 문법으로 6장에서 배운다. `() -> "..."`는 람다식으로 뒤에서 배운다.
+    > 💡 try { ... } catch (Exception e) { ... }는 예외가 발생해도 프로그램을 멈추지 않고 예외 메시지(e.getMessage())를 출력하려고 쓴 예외 처리 문법으로 6장에서 배운다. `() -> "..."`는 람다식으로 9-1에서 배운다.
     
     ```java
     import java.util.Objects;
