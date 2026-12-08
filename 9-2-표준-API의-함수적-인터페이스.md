@@ -56,7 +56,6 @@
     ObjIntConsumer<String> consumer = (t, i) -> { t와 i를 소비하는 실행문; }
     ```
 
-
 ```java
 // 파일: ConsumerExample.java
 // Consumer 함수적 인터페이스
@@ -94,7 +93,7 @@ Java8
 ### Supplier 함수적 인터페이스
 
 - 특징 : 매개변수가 없고 리턴값이 있는 getXXX() 메서드를 가짐
-    -  getXXX() 메서드는 실행 후 호출한 곳으로 데이터를 리턴(공급)하는 역할을 함
+    - getXXX() 메서드는 실행 후 호출한 곳으로 데이터를 리턴(공급)하는 역할을 함
 
         ```text
         Supplier → 리턴값
@@ -111,15 +110,14 @@ Java8
     | `LongSupplier` | `long getAsLong()` | long 값을 리턴 |
 
     ```java
-    // get() 메서드가 매개값을 가지지 않으므로 람다식도 `()`를 사용
-    // 람다식의 중괄호 `{}`는 반드시 한 개의 T 객체를 리턴
+    // get() 메서드가 매개값을 가지지 않으므로 람다식도 ()를 사용
+    // 람다식의 중괄호 {}는 반드시 한 개의 T 객체를 리턴
     Supplier<String> supplier = () -> { ...; return "문자열"; }
     
-    // getAsInt() 메서드가 매개값을 가지지 않으므로 람다식도 `()`를 사용
-    // 람다식의 중괄호 `{}`는 반드시 int 값을 리턴
+    // getAsInt() 메서드가 매개값을 가지지 않으므로 람다식도 ()를 사용
+    // 람다식의 중괄호 {}는 반드시 int 값을 리턴
     IntSupplier supplier = () -> { ...; return int값; }
     ```
-
 
 ```java
 // 파일: SupplierExample.java
@@ -178,13 +176,13 @@ public class SupplierExample {
 
     ```java
     // apply() 메서드는 매개값으로 T 객체 하나를 가지므로 람다식도 한 개의 매개변수를 사용
-    // apply() 메서드의 리턴 타입이 R이므로 람다식 중괄호 `{}`의 리턴값은 R 객체
+    // apply() 메서드의 리턴 타입이 R이므로 람다식 중괄호 {}의 리턴값은 R 객체
     Function<Student, String> function = t -> { return t.getName(); }
     // 또는
     Function<Student, String> function = t -> t.getName();
 
     // applyAsInt() 메서드는 매개값으로 T 객체 하나를 가지므로 람다식도 한 개의 매개변수를 사용
-    // applyAsInt() 메서드의 리턴 타입이 int이므로 람다식 중괄호 `{}`의 리턴값은 int
+    // applyAsInt() 메서드의 리턴 타입이 int이므로 람다식 중괄호 {}의 리턴값은 int
     ToIntFunction<Student> function = t -> { return t.getScore(); }
     // 또는
     ToIntFunction<Student> function = t -> t.getScore();
@@ -300,8 +298,8 @@ import java.util.function.ToIntFunction;
 
 public class FunctionExample2 {
     private static List<Student> list = Arrays.asList(
-        new Student("홍길동", 90, 96),
-        new Student("한별솔", 95, 93)
+            new Student("홍길동", 90, 96),
+            new Student("한별솔", 95, 93)
     );
 
     public static double avg(ToIntFunction<Student> function) { // ★ ToIntFunction<Student> 인스턴스 대입
@@ -356,7 +354,7 @@ public class FunctionExample2 {
 
     ```java
     // applyAsInt() 메서드는 매개값으로 두 개의 int를 가지므로 람다식도 두 개의 int 매개변수 a와 b를 사용
-    // applyAsInt() 메서드의 리턴 타입이 int이므로 람다식의 중괄호 `{}`의 리턴값은 int
+    // applyAsInt() 메서드의 리턴 타입이 int이므로 람다식의 중괄호 {}의 리턴값은 int
     IntBinaryOperator operator = (a, b) -> { ...; return int값; }
     ```
 
@@ -424,10 +422,9 @@ public class OperatorExample {
     | `IntPredicate` | `boolean test(int value)` | int 값을 조사 |
     | `LongPredicate` | `boolean test(long value)` | long 값을 조사 |
 
-
     ```java
     // test() 메서드는 매개값으로 T 객체 하나를 가지므로 람다식도 한 개의 매개변수를 사용
-    // test() 메서드의 리턴 타입이 boolean이므로 람다식 중괄호 `{}`의 리턴값은 boolean
+    // test() 메서드의 리턴 타입이 boolean이므로 람다식 중괄호 {}의 리턴값은 boolean
     Predicate<Student> predicate = t -> { return t.getSex().equals("남자"); }
     // 또는
     Predicate<Student> predicate = t -> t.getSex().equals("남자");
@@ -510,8 +507,7 @@ public class PredicateExample {
     | 메서드 | 처리 순서 | 그림 |
     | --- | --- | --- |
     | andThen() | 호출한 인터페이스부터 처리 | ![](9-2-%ED%91%9C%EC%A4%80-API%EC%9D%98-%ED%95%A8%EC%88%98%EC%A0%81-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4/02-andThen-%EC%97%B0%EA%B2%B0.jpg) |
-    | compose() | 매개값으로 준 인터페이스부터 처리 |     ![](9-2-%ED%91%9C%EC%A4%80-API%EC%9D%98-%ED%95%A8%EC%88%98%EC%A0%81-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4/03-compose-%EC%97%B0%EA%B2%B0.jpg) |
-
+    | compose() | 매개값으로 준 인터페이스부터 처리 | ![](9-2-%ED%91%9C%EC%A4%80-API%EC%9D%98-%ED%95%A8%EC%88%98%EC%A0%81-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4/03-compose-%EC%97%B0%EA%B2%B0.jpg) |
 
     | 종류 | 함수적 인터페이스 | andThen() | compose() |
     | --- | --- | --- | --- |
@@ -674,7 +670,6 @@ public class PredicateExample {
     거주 도시: 서울
     ```
 
-
 ### and(), or(), negate() 디폴트 메서드와 isEqual() 정적 메서드
 
 - and(), or(), negate()
@@ -683,10 +678,10 @@ public class PredicateExample {
 
     | 메서드 | 설명 |
     | --- | --- |
-    | and() | 두 Predicate가 모두 true를 리턴하면 최종적으로 true를 리턴하는 Predicate를 생성 | 
-    | or() | 두 Predicate 중 하나만 true를 리턴하더라도 최종적으로 true를 리턴하는 Predicate를 생성 | 
+    | and() | 두 Predicate가 모두 true를 리턴하면 최종적으로 true를 리턴하는 Predicate를 생성 |
+    | or() | 두 Predicate 중 하나만 true를 리턴하더라도 최종적으로 true를 리턴하는 Predicate를 생성 |
     | negate() | 원래 Predicate의 결과가 true이면 false로, false이면 true를 리턴하는 새로운 Predicate를 생성 |
- 
+
     | 종류 | 함수적 인터페이스 | and() | or() | negate() |
     | --- | --- | --- | --- | --- |
     | Predicate | `Predicate<T>` | O | O | O |
@@ -694,7 +689,6 @@ public class PredicateExample {
     | Predicate | `DoublePredicate` | O | O | O |
     | Predicate | `IntPredicate` | O | O | O |
     | Predicate | `LongPredicate` | O | O | O |
-
 
     ```java
     // 파일: PredicateAndOrNegateExample.java
@@ -756,7 +750,6 @@ public class PredicateExample {
         | null | not null | false |
         | not null | not null | sourceObject.equals(targetObject)의 리턴값 |
 
-
     ```java
     // 파일: PredicateIsEqualExample.java
     // isEqual() 정적 메서드
@@ -817,7 +810,7 @@ public class PredicateExample {
     ```
 
     ```java
-    // `Comparator<T>`를 타겟 타입으로 하는 람다식의 작성
+    // Comparator<T>를 타겟 타입으로 하는 람다식의 작성
     (o1, o2) -> { ...; return int값; }
 
     // o1과 o2가 int 타입이라면 Integer.compare(int, int) 메서드를 이용할 수 있음
