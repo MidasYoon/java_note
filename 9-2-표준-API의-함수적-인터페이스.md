@@ -523,6 +523,8 @@ public class PredicateExample {
     | Operator | `IntUnaryOperator` | O | O |
     | Operator | `LongUnaryOperator` | O | O |
 
+    > 표에는 없지만 `UnaryOperator<T>`도 `Function<T, T>`를 상속하므로 andThen()과 compose()를 모두 가진다.
+
 - Consumer의 순차적 연결
     - Consumer 종류의 함수적 인터페이스는 처리 결과를 리턴하지 않기 때문에 andThen() 디폴트 메서드는 함수적 인터페이스의 호출 순서만 정함
 
@@ -749,6 +751,8 @@ public class PredicateExample {
         | not null | null | false |
         | null | not null | false |
         | not null | not null | sourceObject.equals(targetObject)의 리턴값 |
+
+        > 실제 JDK의 isEqual()은 targetObject가 null이면 `Objects.isNull(sourceObject)`, 아니면 `targetObject.equals(sourceObject)`로 비교한다. 즉 마지막 행은 `targetObject.equals(sourceObject)`이고, equals()가 대칭으로 구현되어 있으면 결과는 표와 같다.
 
     ```java
     // 파일: PredicateIsEqualExample.java
