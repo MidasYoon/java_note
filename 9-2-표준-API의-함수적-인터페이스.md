@@ -69,8 +69,8 @@ public class ConsumerExample {
         Consumer<String> consumer = t -> System.out.println(t + "8"); // ★ 매개값 t 하나를 받아 소비(리턴값 없음)
         consumer.accept("java");
 
-        BiConsumer<String, String> bigConsumer = (t, u) -> System.out.println(t + u); // ★ 매개값 t, u 두 개를 받아 소비
-        bigConsumer.accept("Java", "8");
+        BiConsumer<String, String> biConsumer = (t, u) -> System.out.println(t + u); // ★ 매개값 t, u 두 개를 받아 소비
+        biConsumer.accept("Java", "8");
 
         DoubleConsumer doubleConsumer = d -> System.out.println("Java" + d);
         doubleConsumer.accept(8.0); // ★ d는 고정적으로 double 타입 → "Java8.0"
